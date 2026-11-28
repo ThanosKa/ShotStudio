@@ -4,17 +4,17 @@ Worktree: `C:/Users/thaka/Local/Cursor/ShotStudio-seo`. Nothing is pushed or dep
 
 ## What changed, in one view
 
-| Area | Old | New |
-|---|---|---|
-| Sitemap | 54 URLs | **22 URLs** (54 - 31 categories - 2 competitors + 1 new tool page) |
-| `/screenshots-for/*` | 40 indexable | 9 indexable, 31 `noindex, follow` |
-| `/alternatives/*` | 5 indexable | 3 indexable, 2 `noindex, follow` |
-| Homepage title | "ShotStudio — App Store screenshots in under a minute" | "ShotStudio: AI App Store Screenshot Generator" (45 chars) |
-| Organization JSON-LD email | personal Gmail | hello@shotstudio.dev |
-| Social metadata | /pricing and hubs had no og:image, inherited homepage twitter text | og:image + per-page twitter on /pricing, /screenshots-for, /alternatives, /blog, /privacy, /terms, new tool page |
-| Images | showcase PNGs served raw (about 8 MB on home); og-default.png 1.17 MB | showcase and hero use next/image optimisation with `sizes`; og-default.png 108 KB, same 1731x909 |
-| Blog snippets | titles 60 and 75 chars, descriptions 168 and 224 | titles 46 and 43, descriptions 150 and 147 (title budget includes the " — ShotStudio" suffix) |
-| New | - | IndexNow key + script; free screenshot size checker at `/tools/app-store-screenshot-sizes` |
+| Area                       | Old                                                                   | New                                                                                                              |
+| -------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Sitemap                    | 54 URLs                                                               | **22 URLs** (54 - 31 categories - 2 competitors + 1 new tool page)                                               |
+| `/screenshots-for/*`       | 40 indexable                                                          | 9 indexable, 31 `noindex, follow`                                                                                |
+| `/alternatives/*`          | 5 indexable                                                           | 3 indexable, 2 `noindex, follow`                                                                                 |
+| Homepage title             | "ShotStudio — App Store screenshots in under a minute"                | "ShotStudio: AI App Store Screenshot Generator" (45 chars)                                                       |
+| Organization JSON-LD email | personal Gmail                                                        | hello@shotstudio.dev                                                                                             |
+| Social metadata            | /pricing and hubs had no og:image, inherited homepage twitter text    | og:image + per-page twitter on /pricing, /screenshots-for, /alternatives, /blog, /privacy, /terms, new tool page |
+| Images                     | showcase PNGs served raw (about 8 MB on home); og-default.png 1.17 MB | showcase and hero use next/image optimisation with `sizes`; og-default.png 108 KB, same 1731x909                 |
+| Blog snippets              | titles 60 and 75 chars, descriptions 168 and 224                      | titles 46 and 43, descriptions 150 and 147 (title budget includes the " — ShotStudio" suffix)                    |
+| New                        | -                                                                     | IndexNow key + script; free screenshot size checker at `/tools/app-store-screenshot-sizes`                       |
 
 ## How pruning works (and how to revert)
 
@@ -41,45 +41,47 @@ Reason (competitors): below threshold, no clicks, no impressions to defend (scre
 GSC columns: clicks = both exports combined; impressions = 2026-10-01 export (2026-06-29 to 2026-09-28).
 
 ### /screenshots-for (31)
-| URL | Clicks | Impressions |
-|---|---|---|
-| `/screenshots-for/productivity-apps` | 0 | 0 |
-| `/screenshots-for/indie-games` | 0 | 7 |
-| `/screenshots-for/dev-tools` | 0 | 0 |
-| `/screenshots-for/meditation-apps` | 0 | 4 |
-| `/screenshots-for/budgeting-apps` | 0 | 2 |
-| `/screenshots-for/note-taking-apps` | 0 | 0 |
-| `/screenshots-for/language-learning-apps` | 0 | 0 |
-| `/screenshots-for/social-apps` | 0 | 0 |
-| `/screenshots-for/dating-apps` | 0 | 2 |
-| `/screenshots-for/ecommerce-apps` | 0 | 1 |
-| `/screenshots-for/ai-apps` | 0 | 5 |
-| `/screenshots-for/kids-apps` | 0 | 0 |
-| `/screenshots-for/travel-apps` | 0 | 0 |
-| `/screenshots-for/food-delivery-apps` | 0 | 1 |
-| `/screenshots-for/habit-tracker-apps` | 0 | 4 |
-| `/screenshots-for/photo-editing-apps` | 0 | 1 |
-| `/screenshots-for/podcast-apps` | 0 | 0 |
-| `/screenshots-for/crypto-apps` | 0 | 0 |
-| `/screenshots-for/sleep-apps` | 0 | 0 |
-| `/screenshots-for/recipe-apps` | 0 | 9 |
-| `/screenshots-for/journaling-apps` | 0 | 4 |
-| `/screenshots-for/task-management-apps` | 0 | 6 |
-| `/screenshots-for/health-tracking-apps` | 0 | 4 |
-| `/screenshots-for/real-estate-apps` | 0 | 3 |
-| `/screenshots-for/shopping-list-apps` | 0 | 3 |
-| `/screenshots-for/parenting-apps` | 0 | 0 |
-| `/screenshots-for/scanner-apps` | 0 | 2 |
-| `/screenshots-for/language-translation-apps` | 0 | 7 |
-| `/screenshots-for/invoicing-apps` | 0 | 0 |
-| `/screenshots-for/ar-apps` | 0 | 0 |
-| `/screenshots-for/ebook-reader-apps` | 0 | 3 |
+
+| URL                                          | Clicks | Impressions |
+| -------------------------------------------- | ------ | ----------- |
+| `/screenshots-for/productivity-apps`         | 0      | 0           |
+| `/screenshots-for/indie-games`               | 0      | 7           |
+| `/screenshots-for/dev-tools`                 | 0      | 0           |
+| `/screenshots-for/meditation-apps`           | 0      | 4           |
+| `/screenshots-for/budgeting-apps`            | 0      | 2           |
+| `/screenshots-for/note-taking-apps`          | 0      | 0           |
+| `/screenshots-for/language-learning-apps`    | 0      | 0           |
+| `/screenshots-for/social-apps`               | 0      | 0           |
+| `/screenshots-for/dating-apps`               | 0      | 2           |
+| `/screenshots-for/ecommerce-apps`            | 0      | 1           |
+| `/screenshots-for/ai-apps`                   | 0      | 5           |
+| `/screenshots-for/kids-apps`                 | 0      | 0           |
+| `/screenshots-for/travel-apps`               | 0      | 0           |
+| `/screenshots-for/food-delivery-apps`        | 0      | 1           |
+| `/screenshots-for/habit-tracker-apps`        | 0      | 4           |
+| `/screenshots-for/photo-editing-apps`        | 0      | 1           |
+| `/screenshots-for/podcast-apps`              | 0      | 0           |
+| `/screenshots-for/crypto-apps`               | 0      | 0           |
+| `/screenshots-for/sleep-apps`                | 0      | 0           |
+| `/screenshots-for/recipe-apps`               | 0      | 9           |
+| `/screenshots-for/journaling-apps`           | 0      | 4           |
+| `/screenshots-for/task-management-apps`      | 0      | 6           |
+| `/screenshots-for/health-tracking-apps`      | 0      | 4           |
+| `/screenshots-for/real-estate-apps`          | 0      | 3           |
+| `/screenshots-for/shopping-list-apps`        | 0      | 3           |
+| `/screenshots-for/parenting-apps`            | 0      | 0           |
+| `/screenshots-for/scanner-apps`              | 0      | 2           |
+| `/screenshots-for/language-translation-apps` | 0      | 7           |
+| `/screenshots-for/invoicing-apps`            | 0      | 0           |
+| `/screenshots-for/ar-apps`                   | 0      | 0           |
+| `/screenshots-for/ebook-reader-apps`         | 0      | 3           |
 
 ### /alternatives (2)
-| URL | Clicks | Impressions |
-|---|---|---|
-| `/alternatives/screenshots-pro` | 0 | 0 |
-| `/alternatives/rotato` | 0 | 0 |
+
+| URL                             | Clicks | Impressions |
+| ------------------------------- | ------ | ----------- |
+| `/alternatives/screenshots-pro` | 0      | 0           |
+| `/alternatives/rotato`          | 0      | 0           |
 
 Note: /screenshots-for/indie-games (37 impressions in July, 7 now, 0 clicks) and /alternatives/screenshots-pro fall under the rule and are pruned. If you want either back, delete the line.
 

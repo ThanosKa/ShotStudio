@@ -2,7 +2,10 @@ import type { NextRequest } from "next/server";
 import type { Logger } from "pino";
 import type Stripe from "stripe";
 import { runCheckoutFulfillment } from "@/lib/billing/checkout";
-import { type DeliveryResult, runStripeEventOnce } from "@/lib/billing/stripe-event-once";
+import {
+  type DeliveryResult,
+  runStripeEventOnce,
+} from "@/lib/billing/stripe-event-once";
 import { logger } from "@/lib/logger";
 import { stripe } from "@/lib/stripe";
 
@@ -102,7 +105,10 @@ async function handleEvent({
         scoped.error({ packageId: outcome.packageId }, "unknown package");
         return new Response("OK", { status: 200 });
       case "user_not_ready":
-        scoped.warn({ userId: outcome.userId }, "user not ready — letting Stripe retry");
+        scoped.warn(
+          { userId: outcome.userId },
+          "user not ready — letting Stripe retry",
+        );
         return new Response("User not ready", { status: 500 });
     }
   } else {

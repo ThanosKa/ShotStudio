@@ -10,9 +10,18 @@ const clerk = vi.hoisted(() => ({
 }));
 vi.mock("@clerk/nextjs/server", () => clerk);
 
-const allowed = { success: true, limit: 10, remaining: 9, reset: Date.now() + 60_000 };
+const allowed = {
+  success: true,
+  limit: 10,
+  remaining: 9,
+  reset: Date.now() + 60_000,
+};
 
-function limiter(result: typeof allowed | { success: false; limit: number; remaining: number; reset: number }) {
+function limiter(
+  result:
+    | typeof allowed
+    | { success: false; limit: number; remaining: number; reset: number },
+) {
   return { limit: vi.fn(async () => result) };
 }
 
@@ -35,7 +44,11 @@ describe("withAuthenticatedUser", () => {
     clerk.auth.mockResolvedValue({ userId: null });
     const handler = vi.fn();
 
-    const res = await withAuthenticatedUser({ action: "t", rateLimit: limiter(allowed), handler });
+    const res = await withAuthenticatedUser({
+      action: "t",
+      rateLimit: limiter(allowed),
+      handler,
+    });
 
     expect(res.status).toBe(401);
     expect(handler).not.toHaveBeenCalled();
@@ -55,7 +68,9 @@ describe("withAuthenticatedUser", () => {
     expect(res.status).toBe(429);
     expect(res.headers.get("X-RateLimit-Limit")).toBe("5");
     expect(res.headers.get("X-RateLimit-Remaining")).toBe("0");
-    expect(res.headers.get("X-RateLimit-Reset")).toBe(String(Math.ceil(reset / 1000)));
+    expect(res.headers.get("X-RateLimit-Reset")).toBe(
+      String(Math.ceil(reset / 1000)),
+    );
     const retryAfter = Number(res.headers.get("Retry-After"));
     expect(retryAfter).toBeGreaterThan(0);
     expect(retryAfter).toBeLessThanOrEqual(30);
@@ -69,13 +84,21 @@ describe("withAuthenticatedUser", () => {
     clerk.currentUser.mockResolvedValue(clerkUser("a@test"));
     const handler = vi.fn(async () => new Response("ok"));
 
-    const res = await withAuthenticatedUser({ action: "t", rateLimit: limiter(allowed), handler });
+    const res = await withAuthenticatedUser({
+      action: "t",
+      rateLimit: limiter(allowed),
+      handler,
+    });
 
     expect(res.status).toBe(200);
     expect(handler).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "u_2", email: "a@test" }),
     );
-    expect(await rowOf("u_2")).toMatchObject({ id: "u_2", email: "a@test", credits: 0 });
+    expect(await rowOf("u_2")).toMatchObject({
+      id: "u_2",
+      email: "a@test",
+      credits: 0,
+    });
   });
 
   it("keeps Clerk's primary address when it is not the first", async () => {
@@ -89,9 +112,15 @@ describe("withAuthenticatedUser", () => {
     });
     const handler = vi.fn(async () => new Response("ok"));
 
-    await withAuthenticatedUser({ action: "t", rateLimit: limiter(allowed), handler });
+    await withAuthenticatedUser({
+      action: "t",
+      rateLimit: limiter(allowed),
+      handler,
+    });
 
-    expect(handler).toHaveBeenCalledWith(expect.objectContaining({ userId: "u_4", email: "primary@test" }));
+    expect(handler).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "u_4", email: "primary@test" }),
+    );
     expect(await rowOf("u_4")).toMatchObject({ email: "primary@test" });
   });
 
@@ -100,9 +129,15 @@ describe("withAuthenticatedUser", () => {
     clerk.currentUser.mockResolvedValue(clerkUser());
     const handler = vi.fn(async () => new Response("ok"));
 
-    await withAuthenticatedUser({ action: "t", rateLimit: limiter(allowed), handler });
+    await withAuthenticatedUser({
+      action: "t",
+      rateLimit: limiter(allowed),
+      handler,
+    });
 
-    expect(handler).toHaveBeenCalledWith(expect.objectContaining({ userId: "u_3", email: null }));
+    expect(handler).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "u_3", email: null }),
+    );
     expect(await rowOf("u_3")).toBeUndefined();
   });
 });

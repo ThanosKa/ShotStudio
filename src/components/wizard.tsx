@@ -42,7 +42,11 @@ const CATEGORIES = Object.keys(CATEGORY_DEFAULT_PRESET);
 
 const LAST_STEP = WIZARD_STEPS.length - 1;
 
-const SHOT_LABELS = ["Hero feature", "Differentiator", "Another feature"] as const;
+const SHOT_LABELS = [
+  "Hero feature",
+  "Differentiator",
+  "Another feature",
+] as const;
 
 type Status = "idle" | "submitting" | "done" | "error";
 type Step = number;
@@ -181,7 +185,8 @@ export function Wizard() {
     }
     if (s === 1) {
       for (let i = 0; i < 3; i++) {
-        if (shots[i].compressing) return `Screenshot ${i + 1} is processing. Please wait.`;
+        if (shots[i].compressing)
+          return `Screenshot ${i + 1} is processing. Please wait.`;
         if (!shots[i].file) return `Please upload screenshot ${i + 1}.`;
       }
       return null;
@@ -246,7 +251,9 @@ export function Wizard() {
       }
       const ok = generationResponseSchema.safeParse(data);
       if (!ok.success || !ok.data.imageUrls?.length) {
-        throw new Error("Couldn't generate your screenshots. Please try again.");
+        throw new Error(
+          "Couldn't generate your screenshots. Please try again.",
+        );
       }
       setImages(ok.data.imageUrls);
       setStatus("done");
@@ -408,7 +415,9 @@ function StepApp({
           >
             <ComboboxInput id="category" placeholder="Select a category" />
             <ComboboxContent className="dark">
-              <ComboboxEmpty>No matching categories. Try a different search.</ComboboxEmpty>
+              <ComboboxEmpty>
+                No matching categories. Try a different search.
+              </ComboboxEmpty>
               <ComboboxList>
                 {(item) => (
                   <ComboboxItem key={item} value={item}>
@@ -429,7 +438,9 @@ function StepApp({
               "font-mono text-[10px] uppercase tracking-widest",
               pitchChars === 0 && "text-muted-foreground",
               pitchInvalid && "text-red-400",
-              !pitchInvalid && pitchChars >= PITCH_MIN_CHARS && "text-emerald-400",
+              !pitchInvalid &&
+                pitchChars >= PITCH_MIN_CHARS &&
+                "text-emerald-400",
             )}
           >
             {pitchChars}/{PITCH_MAX_CHARS}
@@ -444,7 +455,8 @@ function StepApp({
           maxLength={PITCH_MAX_CHARS + 50}
         />
         <p className="text-xs text-muted-foreground">
-          What problem does it solve? One sentence is plenty — we&apos;ll write the headline for you.
+          What problem does it solve? One sentence is plenty — we&apos;ll write
+          the headline for you.
         </p>
       </div>
 
@@ -497,8 +509,7 @@ function StepScreenshots({
             <span className="text-muted-foreground"> / 3</span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            PNG or JPEG. Each role tells the AI which feature
-            to highlight.
+            PNG or JPEG. Each role tells the AI which feature to highlight.
           </p>
         </div>
         <Button asChild variant="outline" disabled={allFilled}>
@@ -559,7 +570,7 @@ function ScreenshotTile({
           )}
         >
           {shot.previewUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
+            // oxlint-disable-next-line nextjs/no-img-element
             <img
               src={shot.previewUrl}
               alt=""
@@ -633,9 +644,7 @@ function StepStyle({
               )}
             >
               <div className="font-medium">{p.label}</div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {p.voice}
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.voice}</p>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 {p.typography}
               </p>
@@ -717,4 +726,3 @@ function GeneratingTile({ index, label }: { index: number; label: string }) {
     </div>
   );
 }
-

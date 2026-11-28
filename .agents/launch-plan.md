@@ -1,6 +1,6 @@
 # ShotStudio Launch Plan
 
-*Generated 2026-05-13. Today is Wednesday. Recommended Product Hunt launch: **Tuesday 2026-05-19, 00:01 PT.***
+_Generated 2026-05-13. Today is Wednesday. Recommended Product Hunt launch: **Tuesday 2026-05-19, 00:01 PT.**_
 
 This is a concrete, dated execution playbook — not a framework. Read top-to-bottom once, then work down it.
 
@@ -8,9 +8,10 @@ This is a concrete, dated execution playbook — not a framework. Read top-to-bo
 
 ## Strategic Frame
 
-**Phase:** You've launched the site. Now you're in Phase 5 (Full Launch) of the ORB framework — what's missing is concentrated *distribution moments* to compound the launch into noticed traffic.
+**Phase:** You've launched the site. Now you're in Phase 5 (Full Launch) of the ORB framework — what's missing is concentrated _distribution moments_ to compound the launch into noticed traffic.
 
 **Audience:** Indie iOS developers (also indie hackers, freelancers, two-person studios). They cluster on:
+
 - **Twitter/X** — the primary indie iOS / build-in-public watering hole
 - **Reddit** — r/iOSProgramming, r/swift, r/SideProject, r/indiehackers, r/iosdev
 - **Hacker News** — Show HN
@@ -19,9 +20,10 @@ This is a concrete, dated execution playbook — not a framework. Read top-to-bo
 - **iOS Dev Weekly newsletter** — Dave Verwer reaches every serious indie iOS dev
 
 **ORB allocation right now:**
+
 - **Rented (90%)** — most of the launch week is rented channels (PH, HN, Reddit, X). That's correct: speed-to-noticed beats owned channels you don't have yet.
 - **Borrowed (10%)** — light outreach to iOS Dev Weekly and 1–2 indie iOS YouTubers in week 2.
-- **Owned (build during the run)** — every visitor should get pulled into an email capture or X follow. You're trying to convert *rented* attention into *owned* relationships.
+- **Owned (build during the run)** — every visitor should get pulled into an email capture or X follow. You're trying to convert _rented_ attention into _owned_ relationships.
 
 **The launch hook (use this everywhere — vary the prose, not the substance):**
 
@@ -36,21 +38,25 @@ This single sentence has every wedge: speed (1 min), output (3 shots, 1290×2796
 ### Day 0 — Wed May 13 (today): Asset prep + hunter outreach
 
 **1. Lock the Product Hunt launch date: Tue May 19, 00:01 PT.**
+
 - Tue–Thu are the right days. Avoid weekends (low traffic) and Mondays (Apple keynote / news days crowd you out).
 - Create the PH listing now in draft, schedule for 00:01 PT Tue. (You're in the US; if you're not, set an alarm.)
 
 **2. Find a hunter.**
+
 - A hunter with their own followers gives a ranking bump. If you have someone who's hunted #1 or #2 before, ideal. If not, you can hunt yourself — it's no longer the penalty it used to be.
 - DM @chrismessina (the original PH hunter) or @kevinwilliam — both still active. Worst case: hunt yourself.
 
 **3. Prep PH assets:**
+
 - [ ] **Tagline** (60 chars max): "App Store screenshots in under a minute, $7 once"
 - [ ] **Description** (260 chars): Use the launch hook above
 - [ ] **Gallery (4 images)**: (1) hero — before/after of a real generation; (2) the 1-min flow as a 3-panel GIF; (3) the 3-shot output side-by-side with a real App Store listing; (4) pricing — $7 once, no subscription
 - [ ] **Demo video (60s max)**: Screen-record one real generation. Show: upload → ~60s wait (cut to 8s) → 3 polished shots. Caption text only, no voiceover.
-- [ ] **First comment** (write it now, paste it at 00:02 PT): Why you built it, what's behind the privacy commitment, what's *not* in v1 (Android, video, subscriptions). Indies trust founders who admit gaps.
+- [ ] **First comment** (write it now, paste it at 00:02 PT): Why you built it, what's behind the privacy commitment, what's _not_ in v1 (Android, video, subscriptions). Indies trust founders who admit gaps.
 
 **4. Prep the Show HN post:**
+
 - [ ] **Title**: "Show HN: ShotStudio – AI-generated App Store screenshots, $7 one-time"
 - [ ] **Body** (HN rewards plain text, technical detail): Tech stack (Next.js, OpenRouter gpt-image, Clerk, Stripe), the privacy architecture (no images table, in-memory pass-through, why), the credit accounting model (debit-before-AI, refund-on-failure). HN respects engineering honesty.
 - [ ] Post Thursday May 21 at 9am PT (not the same day as PH — splits attention). HN front-page peak is 9am–11am PT weekdays.
@@ -72,7 +78,7 @@ Indie iOS devs — this is for the night before submission. ↓
 
 Continue with: pricing breakdown, privacy architecture (the "no images table" detail is sticky), failed-gen auto-refund, the 4 personality presets, what's NOT in v1, what's next, CTA.
 
-**Brand voice (per product context):** dry, declarative, specific numbers. *Avoid* "AI-powered," "platform," "users." *Use* indie, ship, three shots, 1290×2796.
+**Brand voice (per product context):** dry, declarative, specific numbers. _Avoid_ "AI-powered," "platform," "users." _Use_ indie, ship, three shots, 1290×2796.
 
 ### Day 1 — Thu May 14: Reddit + Indie Hackers prep
 
@@ -80,16 +86,16 @@ Don't post yet — Reddit punishes new accounts hard. Today: warm them up.
 
 - [ ] Comment substantively on 5 posts in r/iOSProgramming, r/swift, r/SideProject, r/indiehackers. Be useful, not promotional. Build karma.
 - [ ] Draft your **Indie Hackers** milestone post: "I launched my $7 one-time pay App Store screenshot generator." IH rewards revenue numbers and lessons — share the credit-pack pricing math, the OpenRouter cost-per-image margin, what worked and didn't in build.
-- [ ] Draft **r/SideProject** post (separate from launch — softer pitch): "I built a $7 App Store screenshot generator — feedback wanted." This subreddit *loves* indie tools and tolerates founders posting their own work.
+- [ ] Draft **r/SideProject** post (separate from launch — softer pitch): "I built a $7 App Store screenshot generator — feedback wanted." This subreddit _loves_ indie tools and tolerates founders posting their own work.
 
 ### Day 2 — Fri May 15: Build-in-public X posts (warm-up sequence)
 
-Start posting on X *now* — don't wait for launch day. The PH bump is bigger when followers are already primed.
+Start posting on X _now_ — don't wait for launch day. The PH bump is bigger when followers are already primed.
 
 Three posts, spaced through the day:
 
 1. **Morning**: "Spent the weekend rebuilding our pricing page after realizing $7 doesn't read as 'serious enough.' Kept it at $7 anyway. Indies don't want $29 entry, they want $7 entry." (+ screenshot of pricing page)
-2. **Midday**: A specific build detail — "ShotStudio doesn't store images. No table, no S3 bucket, no thumbnail cache. The model gets bytes from memory, generates, returns, and we drop the buffer. That's the *only* way 'privacy' is a feature, not a marketing claim." (+ screenshot of relevant code or arch diagram)
+2. **Midday**: A specific build detail — "ShotStudio doesn't store images. No table, no S3 bucket, no thumbnail cache. The model gets bytes from memory, generates, returns, and we drop the buffer. That's the _only_ way 'privacy' is a feature, not a marketing claim." (+ screenshot of relevant code or arch diagram)
 3. **Evening**: A before/after example of one real generation.
 
 ### Day 3–4 — Sat May 16 + Sun May 17: Quiet weekend, sharpen assets
@@ -124,6 +130,7 @@ Three posts, spaced through the day:
 The PH spike lasts ~36 hours. The job in week 2 is converting curious visitors into owned-channel relationships.
 
 ### Wed May 20: Show HN
+
 - 9:00 AM PT post (see Day 0 prep)
 - Same engagement rule: reply to every comment, fast. HN especially rewards engineering substance.
 
@@ -131,29 +138,30 @@ The PH spike lasts ~36 hours. The job in week 2 is converting curious visitors i
 
 Submit to these in priority order (free unless noted). Each takes 5–15 min:
 
-| Directory | URL | Notes |
-|---|---|---|
-| There's An AI For That | theresanaiforthat.com | Massive AI-tool aggregator |
-| Futurepedia | futurepedia.io | Top AI tool directory by traffic |
-| Toolify | toolify.ai | AI tool listing |
-| AI Tools Directory | aitoolsdirectory.com | Submission queue |
-| Future Tools | futuretools.io | Curated, slower review |
-| Insidr | insidr.ai | AI tool roundup site |
-| There's An AI | theresanaifor.com | Different from #1 |
+| Directory              | URL                   | Notes                            |
+| ---------------------- | --------------------- | -------------------------------- |
+| There's An AI For That | theresanaiforthat.com | Massive AI-tool aggregator       |
+| Futurepedia            | futurepedia.io        | Top AI tool directory by traffic |
+| Toolify                | toolify.ai            | AI tool listing                  |
+| AI Tools Directory     | aitoolsdirectory.com  | Submission queue                 |
+| Future Tools           | futuretools.io        | Curated, slower review           |
+| Insidr                 | insidr.ai             | AI tool roundup site             |
+| There's An AI          | theresanaifor.com     | Different from #1                |
 
 ### Fri May 22: Directory submissions wave 2 — indie launch sites
 
-| Directory | URL | Notes |
-|---|---|---|
-| BetaList | betalist.com | Long-running indie launch site |
-| Peerlist | peerlist.io/launch | Strong indie/dev audience |
-| Tiny Launch | tinylaunch.com | New, hungry for submissions |
-| Uneed | uneed.best | Curated weekly |
-| Fazier | fazier.com | Weekly leaderboard |
-| Launching Next | launchingnext.com | Free |
-| AppSumo Sumo Day | (skip — not a fit for one-time SaaS) | |
+| Directory        | URL                                  | Notes                          |
+| ---------------- | ------------------------------------ | ------------------------------ |
+| BetaList         | betalist.com                         | Long-running indie launch site |
+| Peerlist         | peerlist.io/launch                   | Strong indie/dev audience      |
+| Tiny Launch      | tinylaunch.com                       | New, hungry for submissions    |
+| Uneed            | uneed.best                           | Curated weekly                 |
+| Fazier           | fazier.com                           | Weekly leaderboard             |
+| Launching Next   | launchingnext.com                    | Free                           |
+| AppSumo Sumo Day | (skip — not a fit for one-time SaaS) |                                |
 
 ### Mon May 26: iOS Dev Weekly outreach
+
 - Email Dave Verwer (publisher of iOS Dev Weekly): contact@iosdevweekly.com
 - Subject: "Tool submission — ShotStudio (1-min App Store screenshots)"
 - Body: 3 sentences. What it is, who it's for, the privacy commitment (he cares). Link.
@@ -173,12 +181,12 @@ Post to one subreddit at a time, spaced 3–4 days apart. **Different framing pe
 
 ### iOS YouTubers / Newsletters — light outreach
 
-| Person | Where | Approach |
-|---|---|---|
-| Sean Allen | YouTube (indie iOS) | DM or email — offer free credits + the architecture story |
-| Paul Hudson (Hacking with Swift) | hackingwithswift.com | He runs sponsorships — pitch a one-week sponsored slot at indie-friendly rates |
-| Antoine van der Lee (SwiftLee) | swiftlee.com | Newsletter; pitch with the privacy angle |
-| Dominik Hauser (continued learning) | YouTube | Smaller audience but indie-aligned |
+| Person                              | Where                | Approach                                                                       |
+| ----------------------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| Sean Allen                          | YouTube (indie iOS)  | DM or email — offer free credits + the architecture story                      |
+| Paul Hudson (Hacking with Swift)    | hackingwithswift.com | He runs sponsorships — pitch a one-week sponsored slot at indie-friendly rates |
+| Antoine van der Lee (SwiftLee)      | swiftlee.com         | Newsletter; pitch with the privacy angle                                       |
+| Dominik Hauser (continued learning) | YouTube              | Smaller audience but indie-aligned                                             |
 
 **Outreach script (use verbatim, vary names):**
 
@@ -197,7 +205,9 @@ Send 5–10 of these total. Don't follow up if no reply.
 ## Week 4+ — Ongoing Cadence
 
 ### Twitter/X — sustained build-in-public
+
 3 posts/week. Specific, technical, with screenshots. Topics:
+
 - Real generations (anonymized) — before/after
 - A pricing math post — "$7 entry: here's the unit economics"
 - A privacy architecture deep-dive
@@ -206,11 +216,14 @@ Send 5–10 of these total. Don't follow up if no reply.
 - A roadmap-from-revenue thread once you have purchases
 
 ### Email capture
+
 - Add a single-input email capture to the homepage footer ("Get notified when Android support ships"). Even 20–50 emails is the start of an owned channel.
 - Send one launch-week recap email to whoever signs up. Then go quiet until you have something to say.
 
 ### Comparison pages → traffic loop
-The `/alternatives/*` pages you have are *passive* SEO assets. To get them ranking faster:
+
+The `/alternatives/*` pages you have are _passive_ SEO assets. To get them ranking faster:
+
 - Each PH/HN/Reddit/Twitter post should occasionally link to the most relevant alternative page (not the homepage). This sends Google a backlink signal that those pages matter.
 - Add the `/alternatives` hub to your site nav if it's not already.
 
@@ -231,14 +244,14 @@ The `/alternatives/*` pages you have are *passive* SEO assets. To get them ranki
 
 Most launches do less than founders expect. Realistic for a $7 indie tool with no existing audience:
 
-| Channel | Realistic 30-day | Stretch |
-|---|---|---|
-| Product Hunt | 200–500 upvotes, top 10–20 of day | Top 5 of day |
-| Show HN | 50–150 points if it hits front page; 0–10 if it doesn't | Front-page top 10 |
-| Reddit (across subs) | 200–800 total upvotes, 2k–10k visits | 20k+ visits |
-| Twitter | 50–300 new followers, 5–50k thread impressions | 100k+ thread |
-| Direct purchases from launch week | 20–80 paid conversions ($140–$560) | 200+ |
-| Email captures | 100–500 | 2k+ |
+| Channel                           | Realistic 30-day                                        | Stretch           |
+| --------------------------------- | ------------------------------------------------------- | ----------------- |
+| Product Hunt                      | 200–500 upvotes, top 10–20 of day                       | Top 5 of day      |
+| Show HN                           | 50–150 points if it hits front page; 0–10 if it doesn't | Front-page top 10 |
+| Reddit (across subs)              | 200–800 total upvotes, 2k–10k visits                    | 20k+ visits       |
+| Twitter                           | 50–300 new followers, 5–50k thread impressions          | 100k+ thread      |
+| Direct purchases from launch week | 20–80 paid conversions ($140–$560)                      | 200+              |
+| Email captures                    | 100–500                                                 | 2k+               |
 
 **The goal of launch week is not revenue.** It's: (a) get the alternatives + pSEO pages indexed and linked, (b) capture a small list, (c) generate the first 5–10 testimonials, (d) learn what messaging actually converts.
 

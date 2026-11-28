@@ -54,7 +54,10 @@ function groupByDisplay(): DisplayGroup[] {
   return [...groups.values()];
 }
 
-const ORIENTATIONS: readonly AppleSize["orientation"][] = ["portrait", "landscape"];
+const ORIENTATIONS: readonly AppleSize["orientation"][] = [
+  "portrait",
+  "landscape",
+];
 
 const linkClass =
   "text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground";
@@ -107,7 +110,10 @@ export default function ScreenshotSizesToolPage() {
             Connect and Google Play will accept them. Pad or crop to a required
             size and download a zip. Nothing is uploaded: the check and the
             resize run in your browser. The{" "}
-            <Link href="/blog/app-store-screenshot-sizes-2026" className={linkClass}>
+            <Link
+              href="/blog/app-store-screenshot-sizes-2026"
+              className={linkClass}
+            >
               App Store screenshot sizes 2026 guide
             </Link>{" "}
             explains which size to design for first.
@@ -160,14 +166,15 @@ export default function ScreenshotSizesToolPage() {
                 {GOOGLE_PLAY_RULES.maxSide}px.
               </li>
               <li>
-                The longer side can be at most {GOOGLE_PLAY_RULES.maxAspectRatio}
-                × the shorter side. That rules out the tall iPhone 1290×2796
-                shot as it is; pad it.
+                The longer side can be at most{" "}
+                {GOOGLE_PLAY_RULES.maxAspectRatio}× the shorter side. That rules
+                out the tall iPhone 1290×2796 shot as it is; pad it.
               </li>
               <li>
                 Up to {GOOGLE_PLAY_RULES.maxPerDeviceType} screenshots per
-                device type, and at least {GOOGLE_PLAY_RULES.minTotalScreenshots}{" "}
-                across device types to publish.
+                device type, and at least{" "}
+                {GOOGLE_PLAY_RULES.minTotalScreenshots} across device types to
+                publish.
               </li>
               <li>
                 For larger promotion, add at least {promo.minScreenshots}{" "}
@@ -194,8 +201,8 @@ export default function ScreenshotSizesToolPage() {
             rel="noopener"
           >
             Play Console screenshot requirements
-          </a>
-          {" "}(checked 1 October 2026). This tool covers iPhone (including both
+          </a>{" "}
+          (checked 1 October 2026). This tool covers iPhone (including both
           iPhone Duo displays), iPad, and Google Play phone and tablet
           screenshots; Mac, TV, Vision Pro and Watch have their own sizes on
           Apple&apos;s page.
@@ -214,9 +221,15 @@ export default function ScreenshotSizesToolPage() {
             </caption>
             <thead>
               <tr className="border-b">
-                <th scope="col" className="py-3 pr-4 font-semibold">Display</th>
-                <th scope="col" className="py-3 pr-4 font-semibold">Portrait (px)</th>
-                <th scope="col" className="py-3 font-semibold">Landscape (px)</th>
+                <th scope="col" className="py-3 pr-4 font-semibold">
+                  Display
+                </th>
+                <th scope="col" className="py-3 pr-4 font-semibold">
+                  Portrait (px)
+                </th>
+                <th scope="col" className="py-3 font-semibold">
+                  Landscape (px)
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -226,7 +239,10 @@ export default function ScreenshotSizesToolPage() {
                     {g.family} {g.display}
                   </th>
                   {ORIENTATIONS.map((orientation) => (
-                    <td key={orientation} className="py-3 pr-4 text-muted-foreground">
+                    <td
+                      key={orientation}
+                      className="py-3 pr-4 text-muted-foreground"
+                    >
                       {g.sizes
                         .filter((s) => s.orientation === orientation)
                         .map((s) => (
@@ -246,9 +262,9 @@ export default function ScreenshotSizesToolPage() {
           </table>
         </div>
         <p className="mt-8 text-body-lg text-muted-foreground">
-          Resizing fixes the size, not the story. ShotStudio turns three raw
-          app screenshots into a polished three-shot set at the App Store size
-          for a one-time $7: see the{" "}
+          Resizing fixes the size, not the story. ShotStudio turns three raw app
+          screenshots into a polished three-shot set at the App Store size for a
+          one-time $7: see the{" "}
           <Link href="/pricing" className={linkClass}>
             ShotStudio pricing page
           </Link>

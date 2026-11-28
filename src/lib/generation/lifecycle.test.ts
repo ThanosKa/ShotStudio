@@ -45,10 +45,7 @@ describe("runGeneration", () => {
 
   test("happy path: balance −1, one usage row, generation complete, three image URLs", async () => {
     await ensureUser({ userId: "u_ok", email: "u_ok@test" });
-    await db
-      .update(users)
-      .set({ credits: 3 })
-      .where(eq(users.id, "u_ok"));
+    await db.update(users).set({ credits: 3 }).where(eq(users.id, "u_ok"));
 
     const outcome = await runGeneration(inputFor("u_ok"));
 
@@ -83,10 +80,7 @@ describe("runGeneration", () => {
 
   test("when shots fail: balance restored, matched usage+refund pair, generation failed", async () => {
     await ensureUser({ userId: "u_fail", email: "u_fail@test" });
-    await db
-      .update(users)
-      .set({ credits: 5 })
-      .where(eq(users.id, "u_fail"));
+    await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_fail"));
 
     vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
 
@@ -140,10 +134,7 @@ describe("runGeneration", () => {
 
   test("rejects oversized screenshot before any debit", async () => {
     await ensureUser({ userId: "u_big", email: "u_big@test" });
-    await db
-      .update(users)
-      .set({ credits: 5 })
-      .where(eq(users.id, "u_big"));
+    await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_big"));
 
     const tooBig = makeFile("big.png", "image/png", 6 * 1024 * 1024);
     const outcome = await runGeneration({
@@ -168,18 +159,11 @@ describe("runGeneration", () => {
 
   test("rejects screenshot with disallowed MIME before any debit", async () => {
     await ensureUser({ userId: "u_mime", email: "u_mime@test" });
-    await db
-      .update(users)
-      .set({ credits: 5 })
-      .where(eq(users.id, "u_mime"));
+    await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_mime"));
 
     const outcome = await runGeneration({
       ...inputFor("u_mime"),
-      screenshots: [
-        makeFile("bad.gif", "image/gif"),
-        makeFile(),
-        makeFile(),
-      ],
+      screenshots: [makeFile("bad.gif", "image/gif"), makeFile(), makeFile()],
     });
 
     expect(outcome.kind).toBe("invalid_input");
@@ -260,7 +244,10 @@ describe("refundAbandonedGenerations", () => {
     expect(refunds).toHaveLength(1);
     expect(refunds[0].amount).toBe(1);
     expect(refunds[0].metadata).toMatchObject({ generationId });
-    const [gen] = await db.select().from(generations).where(eq(generations.id, generationId));
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, generationId));
     expect(gen.status).toBe("failed");
     expect(gen.failureReason).toBeTruthy();
   });
@@ -286,7 +273,9 @@ describe("refundAbandonedGenerations", () => {
 
     const run = runGeneration(inputFor("u_race"));
     await vi.waitFor(async () => expect(await creditsOf("u_race")).toBe(0));
-    expect(await refundAbandonedGenerations(new Date(Date.now() + 60_000))).toBe(1);
+    expect(
+      await refundAbandonedGenerations(new Date(Date.now() + 60_000)),
+    ).toBe(1);
     failShots();
     await run;
 

@@ -10,7 +10,11 @@ if (!apiKey) {
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i++) {
   const a = process.argv[i];
-  if (a.startsWith("--") && process.argv[i + 1] && !process.argv[i + 1].startsWith("--")) {
+  if (
+    a.startsWith("--") &&
+    process.argv[i + 1] &&
+    !process.argv[i + 1].startsWith("--")
+  ) {
     args.set(a.slice(2), process.argv[i + 1]);
     i++;
   }
@@ -22,7 +26,9 @@ const model = args.get("model") || "openai/gpt-image-2.5-sunburst";
 const aspectRatio = args.get("aspect-ratio");
 
 if (!prompt || !output) {
-  console.error("Usage: tsx generate-shot.ts --prompt \"...\" --output path.png [--model id] [--aspect-ratio 9:16]");
+  console.error(
+    'Usage: tsx generate-shot.ts --prompt "..." --output path.png [--model id] [--aspect-ratio 9:16]',
+  );
   process.exit(1);
 }
 
@@ -53,11 +59,17 @@ async function main() {
 
   const json: unknown = await res.json();
   const first =
-    typeof json === "object" && json !== null && "data" in json && Array.isArray(json.data)
+    typeof json === "object" &&
+    json !== null &&
+    "data" in json &&
+    Array.isArray(json.data)
       ? json.data[0]
       : undefined;
   const base64 =
-    typeof first === "object" && first !== null && "b64_json" in first && typeof first.b64_json === "string"
+    typeof first === "object" &&
+    first !== null &&
+    "b64_json" in first &&
+    typeof first.b64_json === "string"
       ? first.b64_json
       : undefined;
   if (!base64) {
@@ -72,7 +84,9 @@ async function main() {
   writeFileSync(outputAbs, buffer);
 
   console.error(`✓ Saved ${buffer.length} bytes to ${outputAbs}`);
-  console.log(JSON.stringify({ model, output: outputAbs, bytes: buffer.length }, null, 2));
+  console.log(
+    JSON.stringify({ model, output: outputAbs, bytes: buffer.length }, null, 2),
+  );
 }
 
 main().catch((err) => {

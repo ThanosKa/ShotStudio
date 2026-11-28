@@ -58,10 +58,12 @@ export function LandingPricing() {
         !("checkoutUrl" in data) ||
         typeof data.checkoutUrl !== "string"
       ) {
-        setError(parseApiError({
+        setError(
+          parseApiError({
             data,
             fallback: "Couldn't start checkout. Please try again.",
-          }));
+          }),
+        );
         setBusy(null);
         return;
       }
@@ -94,14 +96,17 @@ export function LandingPricing() {
               <div className="flex items-baseline justify-between">
                 <h3 className="text-heading-sm font-semibold">{pack.name}</h3>
                 <span className="font-mono text-caption uppercase tracking-wider text-muted-foreground">
-                  {pack.credits} {pluralize({ n: pack.credits, singular: "set" })}
+                  {pack.credits}{" "}
+                  {pluralize({ n: pack.credits, singular: "set" })}
                 </span>
               </div>
               <div className="mt-4 flex items-baseline gap-1.5">
                 <span className="text-heading-lg font-semibold">{price}</span>
                 <span className="text-body-lg text-muted-foreground">once</span>
               </div>
-              <p className="mt-3 text-body-lg text-muted-foreground">{copy.blurb}</p>
+              <p className="mt-3 text-body-lg text-muted-foreground">
+                {copy.blurb}
+              </p>
               <ul className="mt-6 flex flex-1 flex-col gap-2 text-body-lg">
                 {copy.perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-2">

@@ -15,11 +15,7 @@ const brief: Brief = {
   referenceScreenshots: ["data:ref-0", "data:ref-1", "data:ref-2"],
 };
 
-const PURPOSES = [
-  "the hook",
-  "the journey",
-  "the closer",
-] as const;
+const PURPOSES = ["the hook", "the journey", "the closer"] as const;
 
 type Call = { prompt: string; referenceImages: string[] };
 
@@ -169,10 +165,12 @@ describe("generateSet", () => {
     "the wait between the first and second attempt is between 0.5 and 1 s (random %s)",
     async (random, waitMs) => {
       vi.spyOn(Math, "random").mockReturnValue(random);
-      vi.mocked(generateImage).mockImplementation(async ({ referenceImages }) => {
-        if (referenceImages![0] === "data:ref-1") throw new Error("down");
-        return solidPng();
-      });
+      vi.mocked(generateImage).mockImplementation(
+        async ({ referenceImages }) => {
+          if (referenceImages![0] === "data:ref-1") throw new Error("down");
+          return solidPng();
+        },
+      );
       void generateSet({ brief, log });
 
       await vi.advanceTimersByTimeAsync(Math.floor(waitMs) - 1);

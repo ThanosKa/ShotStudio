@@ -14,30 +14,30 @@ The App Store screenshot tools market splits into three clear groups:
 2. **Free template editors** — AppMockUp (free forever, donation-funded). Maximum-friction-removal on price; maximum-friction in the manual editing workflow.
 3. **Premium one-time desktop apps** — Rotato (~$59–$199), Previewed Plus ($9.99). One-time payments but heavy tools optimized for designers/3D work, not "ship tonight" indies.
 
-**The pattern**: every existing tool is a *template editor*. None generate the screenshot from scratch. None write the headlines. None auto-match the user's app palette. The user is still doing the design work — they're just doing it inside a friendlier UI.
+**The pattern**: every existing tool is a _template editor_. None generate the screenshot from scratch. None write the headlines. None auto-match the user's app palette. The user is still doing the design work — they're just doing it inside a friendlier UI.
 
-**ShotStudio's wedge**: It's the only tool that runs the screenshot *generation*, not screenshot *editing*. The competitor set has not yet adopted gpt-image-class generation as a primary workflow. This window is the moat.
+**ShotStudio's wedge**: It's the only tool that runs the screenshot _generation_, not screenshot _editing_. The competitor set has not yet adopted gpt-image-class generation as a primary workflow. This window is the moat.
 
 ---
 
 ## Comparison Table
 
-| Dimension | ShotStudio | Screenshots.pro | AppMockUp | Previewed | Rotato | Shotbot |
-|---|---|---|---|---|---|---|
-| **Entry price** | **$7 one-time** | $0 (free tier) / $19/mo | $0 forever | $0 / $9.99 one-time | ~$59 one-time | $0 (limited) / sub |
-| **Pricing model** | One-time credit pack | Subscription | Free / donation | Mix (free + $9.99 OTP + sub) | One-time | Subscription |
-| **AI generation** | ✅ gpt-image, per-shot regen | ❌ template editor | ❌ template editor | ❌ template editor | ❌ 3D scene editor | ❌ frame + caption only |
-| **AI-written copy** | ✅ from user pitch + audience | ❌ | ❌ | ❌ | ❌ | ⚠️ caption *guidance* (not generation) |
-| **Auto theme/palette from upload** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Time to first shot** | ~1 minute | ~30 min+ | ~30 min+ | ~30 min+ | ~hour+ (3D scenes) | ~10 min |
-| **Privacy / zero persistence** | ✅ architectural commitment | ❌ cloud storage | ❌ | ❌ cloud storage | ❌ local but exports stored | ❌ iCloud sync |
-| **No signup required** | ❌ (Clerk auth) | ✅ to start | ✅ | ✅ to start | ✅ trial | n/a (App Store) |
-| **Native app required** | ❌ web | ❌ web | ❌ web | ❌ web | ✅ desktop | ✅ iOS/macOS |
-| **API access** | ❌ | ✅ ($49/mo) | ❌ | ❌ | ❌ | ❌ |
-| **Localization built-in** | ❌ | ✅ ($19/mo) | ⚠️ template per locale | ❌ | ❌ | ❌ |
-| **Video / 3D / animation** | ❌ | ⚠️ 3D angles only | ❌ | ✅ video + 3D | ✅ premium 3D | ❌ |
-| **Big-brand logo wall** | ❌ pre-launch | ✅ (Google, Reddit, Revolut, Upwork) | ❌ (indie names only) | ❌ | ✅ (Adobe, Google, Amazon, Uber) | ❌ |
-| **Quantified usage** | n/a | "1000s of apps" | **7M+ screenshots** | none | **200K+ brands** | none |
+| Dimension                          | ShotStudio                    | Screenshots.pro                      | AppMockUp              | Previewed                    | Rotato                           | Shotbot                                |
+| ---------------------------------- | ----------------------------- | ------------------------------------ | ---------------------- | ---------------------------- | -------------------------------- | -------------------------------------- |
+| **Entry price**                    | **$7 one-time**               | $0 (free tier) / $19/mo              | $0 forever             | $0 / $9.99 one-time          | ~$59 one-time                    | $0 (limited) / sub                     |
+| **Pricing model**                  | One-time credit pack          | Subscription                         | Free / donation        | Mix (free + $9.99 OTP + sub) | One-time                         | Subscription                           |
+| **AI generation**                  | ✅ gpt-image, per-shot regen  | ❌ template editor                   | ❌ template editor     | ❌ template editor           | ❌ 3D scene editor               | ❌ frame + caption only                |
+| **AI-written copy**                | ✅ from user pitch + audience | ❌                                   | ❌                     | ❌                           | ❌                               | ⚠️ caption _guidance_ (not generation) |
+| **Auto theme/palette from upload** | ✅                            | ❌                                   | ❌                     | ❌                           | ❌                               | ❌                                     |
+| **Time to first shot**             | ~1 minute                     | ~30 min+                             | ~30 min+               | ~30 min+                     | ~hour+ (3D scenes)               | ~10 min                                |
+| **Privacy / zero persistence**     | ✅ architectural commitment   | ❌ cloud storage                     | ❌                     | ❌ cloud storage             | ❌ local but exports stored      | ❌ iCloud sync                         |
+| **No signup required**             | ❌ (Clerk auth)               | ✅ to start                          | ✅                     | ✅ to start                  | ✅ trial                         | n/a (App Store)                        |
+| **Native app required**            | ❌ web                        | ❌ web                               | ❌ web                 | ❌ web                       | ✅ desktop                       | ✅ iOS/macOS                           |
+| **API access**                     | ❌                            | ✅ ($49/mo)                          | ❌                     | ❌                           | ❌                               | ❌                                     |
+| **Localization built-in**          | ❌                            | ✅ ($19/mo)                          | ⚠️ template per locale | ❌                           | ❌                               | ❌                                     |
+| **Video / 3D / animation**         | ❌                            | ⚠️ 3D angles only                    | ❌                     | ✅ video + 3D                | ✅ premium 3D                    | ❌                                     |
+| **Big-brand logo wall**            | ❌ pre-launch                 | ✅ (Google, Reddit, Revolut, Upwork) | ❌ (indie names only)  | ❌                           | ✅ (Adobe, Google, Amazon, Uber) | ❌                                     |
+| **Quantified usage**               | n/a                           | "1000s of apps"                      | **7M+ screenshots**    | none                         | **200K+ brands**                 | none                                   |
 
 ---
 
@@ -78,9 +78,9 @@ Axis Y (workflow):    Manual editor ↔ AI-generated (template-free)
 
 2. **Subscription fatigue is real and the category is wide open for one-time pay.** Three of five (Screenshots.pro, Previewed Pro, Shotbot) are subscription. Two (Rotato, Previewed Plus) already validated one-time pay works at $9.99 → $199 range. ShotStudio's $7 floor is the lowest one-time entry in the category.
 
-3. **"Free" (AppMockUp) is the hardest competitor to displace, not the most expensive.** They own 7M+ screenshots of usage and the "free app screenshot generator" search intent. The win is *speed and AI*, not price — $7 vs. $0 is acceptable friction if the time savings are real.
+3. **"Free" (AppMockUp) is the hardest competitor to displace, not the most expensive.** They own 7M+ screenshots of usage and the "free app screenshot generator" search intent. The win is _speed and AI_, not price — $7 vs. $0 is acceptable friction if the time savings are real.
 
-4. **No competitor writes copy.** Shotbot offers caption *guidance* (data-driven hints), but none generate the headline from the user's pitch. This is a clean, narrow, demonstrable wedge for ShotStudio marketing.
+4. **No competitor writes copy.** Shotbot offers caption _guidance_ (data-driven hints), but none generate the headline from the user's pitch. This is a clean, narrow, demonstrable wedge for ShotStudio marketing.
 
 5. **Logo walls dominate credibility in this category.** Screenshots.pro (Google, Reddit), Rotato (Adobe, Google, Amazon). ShotStudio has none pre-launch. **Highest-leverage marketing investment in the first 90 days: capture 3–5 named indie/dev testimonials with real handles**, even before paid logos appear.
 
@@ -88,13 +88,13 @@ Axis Y (workflow):    Manual editor ↔ AI-generated (template-free)
 
 ## Gaps & Opportunities for ShotStudio
 
-| Gap in market | ShotStudio opportunity |
-|---|---|
-| No tool generates the screenshot — they edit | Lead every page with "Generated, not edited." |
-| No tool writes the App Store headline | Demo the AI headline as a hero feature, not a footnote |
-| No tool matches output to the user's actual app palette | "Your app stays your app. Your screenshots stay on-brand." |
-| Subscription pricing on a once-a-year job | "$7 once. Credits never expire. Never a subscription." |
-| All competitors store uploaded images | "Your screenshots never touch our disk." (proof, not claim) |
+| Gap in market                                                     | ShotStudio opportunity                                                     |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| No tool generates the screenshot — they edit                      | Lead every page with "Generated, not edited."                              |
+| No tool writes the App Store headline                             | Demo the AI headline as a hero feature, not a footnote                     |
+| No tool matches output to the user's actual app palette           | "Your app stays your app. Your screenshots stay on-brand."                 |
+| Subscription pricing on a once-a-year job                         | "$7 once. Credits never expire. Never a subscription."                     |
+| All competitors store uploaded images                             | "Your screenshots never touch our disk." (proof, not claim)                |
 | AppMockUp owns "free" SEO; nobody owns "AI App Store screenshots" | Build pSEO + AI-SEO around AI-generation queries before competitors notice |
 
 ---

@@ -41,7 +41,9 @@ export default function WelcomeEmail({ firstName, appUrl }: WelcomeEmailProps) {
       >
         <Head />
         <Body className="bg-white font-sans text-ink">
-          <Preview>Welcome to ShotStudio — App Store screenshots in a minute.</Preview>
+          <Preview>
+            Welcome to ShotStudio — App Store screenshots in a minute.
+          </Preview>
           <Container className="max-w-[560px] mx-auto px-6 py-10">
             <Section>
               <Text className="text-base font-bold tracking-tight m-0">
@@ -57,9 +59,9 @@ export default function WelcomeEmail({ firstName, appUrl }: WelcomeEmailProps) {
                 {greeting}
               </Text>
               <Text className="text-base leading-6 text-ink mt-3 mb-0">
-                Upload three mobile screenshots, give us your app name and tagline,
-                and you&apos;ll have three polished App Store shots in under a minute.
-                No subscriptions, no design tools.
+                Upload three mobile screenshots, give us your app name and
+                tagline, and you&apos;ll have three polished App Store shots in
+                under a minute. No subscriptions, no design tools.
               </Text>
             </Section>
 
@@ -80,15 +82,18 @@ export default function WelcomeEmail({ firstName, appUrl }: WelcomeEmailProps) {
                   Terms
                 </Link>
                 {" · "}
-                <Link href={`${appUrl}/privacy`} className="text-muted underline">
+                <Link
+                  href={`${appUrl}/privacy`}
+                  className="text-muted underline"
+                >
                   Privacy
                 </Link>
               </Text>
               <Text className="text-xs leading-5 text-muted mt-3 mb-0">
                 <Link href={appUrl} className="text-muted underline">
                   shotstudio.dev
-                </Link>
-                {" "}— App Store screenshots, in a minute.
+                </Link>{" "}
+                — App Store screenshots, in a minute.
               </Text>
               <Text className="text-xs leading-5 text-muted mt-1 mb-0">
                 © 2026 ShotStudio

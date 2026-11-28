@@ -30,7 +30,11 @@ export function MarketingNav() {
             fallback={
               <>
                 <SignInButton mode="modal">
-                  <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="hidden sm:inline-flex"
+                  >
                     Sign in
                   </Button>
                 </SignInButton>

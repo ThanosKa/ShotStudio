@@ -1,4 +1,9 @@
-import { readPost, readPosts, type Post, type PostMeta } from "@/lib/blog-source";
+import {
+  readPost,
+  readPosts,
+  type Post,
+  type PostMeta,
+} from "@/lib/blog-source";
 
 export type { Post, PostMeta };
 

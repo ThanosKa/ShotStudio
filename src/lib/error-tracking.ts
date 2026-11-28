@@ -25,11 +25,16 @@ type ErrorTrackingOptions = Pick<
   | "beforeSend"
 >;
 
-type ErrorTrackingSettings = { enabled: false } | ({ enabled: true } & ErrorTrackingOptions);
+type ErrorTrackingSettings =
+  | { enabled: false }
+  | ({ enabled: true } & ErrorTrackingOptions);
 
 /** Replaces image data URLs, emails, bearer tokens, JWTs and API keys in a string. */
 export function redact(text: string): string {
-  return REDACTIONS.reduce((out, [pattern, replacement]) => out.replace(pattern, replacement), text);
+  return REDACTIONS.reduce(
+    (out, [pattern, replacement]) => out.replace(pattern, replacement),
+    text,
+  );
 }
 
 function stripQuery(url: string): string {
@@ -42,8 +47,12 @@ export function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb | null {
   if (typeof url === "string" && url.startsWith("data:")) return null;
   return {
     ...breadcrumb,
-    ...(breadcrumb.message !== undefined && { message: redact(breadcrumb.message) }),
-    ...(typeof url === "string" && { data: { ...breadcrumb.data, url: stripQuery(url) } }),
+    ...(breadcrumb.message !== undefined && {
+      message: redact(breadcrumb.message),
+    }),
+    ...(typeof url === "string" && {
+      data: { ...breadcrumb.data, url: stripQuery(url) },
+    }),
   };
 }
 
@@ -71,7 +80,9 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
       },
     }),
     ...(event.breadcrumbs && {
-      breadcrumbs: event.breadcrumbs.flatMap((crumb) => scrubBreadcrumb(crumb) ?? []),
+      breadcrumbs: event.breadcrumbs.flatMap(
+        (crumb) => scrubBreadcrumb(crumb) ?? [],
+      ),
     }),
   };
 }

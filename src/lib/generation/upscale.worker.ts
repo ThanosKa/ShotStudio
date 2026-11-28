@@ -20,7 +20,10 @@ export async function upscaleToAppStore(b64: string): Promise<Buffer> {
     return Buffer.from(await result.response().arrayBuffer());
   } catch (err) {
     if (MONTHLY_LIMIT_CODE.test(String(err))) {
-      logger.error({ err }, "cloudflare images monthly transformation limit reached");
+      logger.error(
+        { err },
+        "cloudflare images monthly transformation limit reached",
+      );
     }
     throw err;
   }

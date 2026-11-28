@@ -4,22 +4,13 @@ import type { ComponentPropsWithoutRef } from "react";
 
 const components = {
   h1: (props: ComponentPropsWithoutRef<"h1">) => (
-    <h1
-      className="mt-12 text-heading-lg font-semibold first:mt-0"
-      {...props}
-    />
+    <h1 className="mt-12 text-heading-lg font-semibold first:mt-0" {...props} />
   ),
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
-    <h2
-      className="mt-12 text-heading font-semibold first:mt-0"
-      {...props}
-    />
+    <h2 className="mt-12 text-heading font-semibold first:mt-0" {...props} />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
-    <h3
-      className="mt-8 text-heading-sm font-semibold"
-      {...props}
-    />
+    <h3 className="mt-8 text-heading-sm font-semibold" {...props} />
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
     <p className="mt-5 text-body-lg leading-relaxed" {...props} />
@@ -83,14 +74,20 @@ const components = {
   ),
   table: (props: ComponentPropsWithoutRef<"table">) => (
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full border-collapse text-left text-body-lg" {...props} />
+      <table
+        className="w-full border-collapse text-left text-body-lg"
+        {...props}
+      />
     </div>
   ),
   th: (props: ComponentPropsWithoutRef<"th">) => (
     <th className="border-b py-3 pr-4 font-semibold" {...props} />
   ),
   td: (props: ComponentPropsWithoutRef<"td">) => (
-    <td className="border-b py-3 pr-4 align-top text-muted-foreground" {...props} />
+    <td
+      className="border-b py-3 pr-4 align-top text-muted-foreground"
+      {...props}
+    />
   ),
   strong: (props: ComponentPropsWithoutRef<"strong">) => (
     <strong className="font-semibold text-foreground" {...props} />

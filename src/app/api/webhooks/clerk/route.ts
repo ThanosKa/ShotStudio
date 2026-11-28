@@ -27,12 +27,21 @@ export async function POST(req: NextRequest) {
       case "created":
         scoped.info({ userId }, "user inserted");
         if (outcome.welcome.sent) {
-          scoped.info({ userId, emailId: outcome.welcome.emailId }, "welcome email sent");
+          scoped.info(
+            { userId, emailId: outcome.welcome.emailId },
+            "welcome email sent",
+          );
         } else if (outcome.welcome.thrown) {
-          scoped.error({ err: outcome.welcome.err }, "clerk webhook handler failed");
+          scoped.error(
+            { err: outcome.welcome.err },
+            "clerk webhook handler failed",
+          );
           return new Response("Handler error", { status: 500 });
         } else {
-          scoped.error({ err: outcome.welcome.err, userId }, "welcome email failed");
+          scoped.error(
+            { err: outcome.welcome.err, userId },
+            "welcome email failed",
+          );
         }
         break;
       case "already_exists":
@@ -53,7 +62,10 @@ export async function POST(req: NextRequest) {
         } else if (outcome.reason === "no_id") {
           scoped.warn("user.deleted without id — skipping");
         } else if (outcome.reason === "not_deleted") {
-          scoped.debug({ userId }, "user.deleted with deleted=false — skipping");
+          scoped.debug(
+            { userId },
+            "user.deleted with deleted=false — skipping",
+          );
         }
         break;
     }

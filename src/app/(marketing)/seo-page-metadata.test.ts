@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@clerk/nextjs", () => ({ Show: () => null, SignUpButton: () => null }));
+vi.mock("@clerk/nextjs", () => ({
+  Show: () => null,
+  SignUpButton: () => null,
+}));
 
 import { generateMetadata as competitorMetadata } from "./alternatives/[competitor]/page";
 import { generateMetadata as categoryMetadata } from "./screenshots-for/[category]/page";

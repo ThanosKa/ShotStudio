@@ -18,11 +18,7 @@ export type SetOutcome =
   | { kind: "ok"; shots: string[] }
   | { kind: "failed"; failed: number; total: number };
 
-const ROLES: ShotRole[] = [
-  "hero_feature",
-  "differentiator",
-  "another_feature",
-];
+const ROLES: ShotRole[] = ["hero_feature", "differentiator", "another_feature"];
 
 const ACTIVE_ROLES: ShotRole[] =
   process.env.NODE_ENV === "development" ? ["hero_feature"] : ROLES;
@@ -64,7 +60,11 @@ async function runShot({
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const b64 = await generateImage({ prompt, referenceImages, imageSize: "1K" });
+      const b64 = await generateImage({
+        prompt,
+        referenceImages,
+        imageSize: "1K",
+      });
       const png = await upscaleToAppStore(b64);
       return `data:image/png;base64,${png.toString("base64")}`;
     } catch (err) {
@@ -106,7 +106,11 @@ export async function generateSet({
 
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length > 0) {
-    return { kind: "failed", failed: failed.length, total: ACTIVE_ROLES.length };
+    return {
+      kind: "failed",
+      failed: failed.length,
+      total: ACTIVE_ROLES.length,
+    };
   }
   return {
     kind: "ok",

@@ -1,6 +1,6 @@
 # ShotStudio SEO Launch Baseline & Recovery Plan
 
-*Generated 2026-05-19 (PH launch day). Site age: 7 days. GSC data: 0 clicks, 63 impressions, 13 of 27 known pages indexed.*
+_Generated 2026-05-19 (PH launch day). Site age: 7 days. GSC data: 0 clicks, 63 impressions, 13 of 27 known pages indexed._
 
 **Reframe applied.** The audit brief was built for a site hit by the March/May 2026 Core Update. ShotStudio launched 2026-05-12 — there is no traffic to recover. This document is therefore a **launch baseline + 90-day plan**, structured as the original brief requested (A–G), but with diagnoses and prescriptions rewritten for a brand-new domain shipping into a post-Core-Update SERP.
 
@@ -10,19 +10,19 @@
 
 **There is no damage.** The "before period" (Jan 8 – Feb 24) in every CSV is zeros because shotstudio.dev did not exist. The "after period" (Jan 4 – May 18, effectively May 12–18) is the entire dataset.
 
-| Metric | Value |
-|---|---|
-| Total clicks, 7-day window | **0** |
-| Total impressions, 7-day window | **63** (55 desktop / 8 mobile) |
-| Top country | United States (30 impressions) |
-| Top page (impressions) | `/` — 16 impressions, position 10.5 |
-| Top non-home page | `/screenshots-for/fitness-apps` — 12 impressions, position 8.75 |
-| Top query | "shot studio" — 7 brand-name impressions, position 6.14 |
-| Indexed | 13 |
-| Discovered – currently not indexed | **12** |
-| Blocked by robots.txt | 1 (`/home`, intended) |
-| Alternate page with proper canonical | 1 (expected) |
-| **Indexed though blocked by robots** | **1** (real bug — see C.1) |
+| Metric                               | Value                                                           |
+| ------------------------------------ | --------------------------------------------------------------- |
+| Total clicks, 7-day window           | **0**                                                           |
+| Total impressions, 7-day window      | **63** (55 desktop / 8 mobile)                                  |
+| Top country                          | United States (30 impressions)                                  |
+| Top page (impressions)               | `/` — 16 impressions, position 10.5                             |
+| Top non-home page                    | `/screenshots-for/fitness-apps` — 12 impressions, position 8.75 |
+| Top query                            | "shot studio" — 7 brand-name impressions, position 6.14         |
+| Indexed                              | 13                                                              |
+| Discovered – currently not indexed   | **12**                                                          |
+| Blocked by robots.txt                | 1 (`/home`, intended)                                           |
+| Alternate page with proper canonical | 1 (expected)                                                    |
+| **Indexed though blocked by robots** | **1** (real bug — see C.1)                                      |
 
 **The leaked-string question is closed.** `"""rate-limit tuesday close handoff on sample-app screenshots and readout pointer"""` appears nowhere in the codebase, the rendered HTML, robots.txt, sitemap.xml, or the OG image filename. 1 impression / 0 clicks / position 9 over 7 days reads as a single probing query (security scan or attribution anomaly), not a content leak. No action required.
 
@@ -32,28 +32,28 @@
 
 There is no per-page bleed to diagnose. Instead, here is the **per-page launch readiness** verdict for every URL in the sitemap, based on the live crawl and codebase inspection.
 
-| URL pattern | On-page basics | Schema | AIO citation readiness | Verdict |
-|---|---|---|---|---|
-| `/` | ✅ title, meta, canonical, OG image, H1 | ✅ Organization + WebSite + SoftwareApplication + FAQPage | Medium | **Ready** |
-| `/pricing` | ⚠️ no `og:image`, **no H1** | ✅ Product + FAQPage + Breadcrumb | N/A (transactional) | **Fix H1 + OG** |
-| `/screenshots-for` | ⚠️ no `og:image`, **no H1** | ✅ Breadcrumb + ItemList | Medium-strong | **Fix H1 + OG** |
-| `/screenshots-for/[category]` | ⚠️ no `og:image`, **no H1**, only 3 of 9 siblings linked | ✅ Org + SoftwareApp + Breadcrumb + FAQPage | Medium-strong | **Fix H1 + OG + sibling cap** |
-| `/alternatives` | ⚠️ no `og:image`, **no H1** | ✅ Breadcrumb + ItemList | Medium | **Fix H1 + OG** |
-| `/alternatives/[competitor]` | ⚠️ no `og:image`, **no H1**, sparse siblings, no FAQ in body or schema | ⚠️ Org + SoftwareApp + Breadcrumb, **no FAQPage** | **Weak** | **Major fix: FAQ + H1 + OG** |
-| `/blog` | ⚠️ no `og:image`, **no H1**, og:title mismatches `<title>` | ⚠️ Breadcrumb only — no Blog or ItemList | N/A | **Fix H1 + OG + add Blog schema** |
-| `/blog/[slug]` | ✅ title, meta, canonical, per-post OG, **no H1** | ✅ Org + Breadcrumb + BlogPosting + HowTo (one post only) | Strong (sizes post) / Medium (best-generators post) | **Fix H1 + extend HowTo opt-in** |
-| `/sign-in/*`, `/sign-up/*` | n/a | n/a | n/a | **Bug — letting Google crawl + see noindex (see C.1)** |
+| URL pattern                   | On-page basics                                                         | Schema                                                    | AIO citation readiness                              | Verdict                                                |
+| ----------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ |
+| `/`                           | ✅ title, meta, canonical, OG image, H1                                | ✅ Organization + WebSite + SoftwareApplication + FAQPage | Medium                                              | **Ready**                                              |
+| `/pricing`                    | ⚠️ no `og:image`, **no H1**                                            | ✅ Product + FAQPage + Breadcrumb                         | N/A (transactional)                                 | **Fix H1 + OG**                                        |
+| `/screenshots-for`            | ⚠️ no `og:image`, **no H1**                                            | ✅ Breadcrumb + ItemList                                  | Medium-strong                                       | **Fix H1 + OG**                                        |
+| `/screenshots-for/[category]` | ⚠️ no `og:image`, **no H1**, only 3 of 9 siblings linked               | ✅ Org + SoftwareApp + Breadcrumb + FAQPage               | Medium-strong                                       | **Fix H1 + OG + sibling cap**                          |
+| `/alternatives`               | ⚠️ no `og:image`, **no H1**                                            | ✅ Breadcrumb + ItemList                                  | Medium                                              | **Fix H1 + OG**                                        |
+| `/alternatives/[competitor]`  | ⚠️ no `og:image`, **no H1**, sparse siblings, no FAQ in body or schema | ⚠️ Org + SoftwareApp + Breadcrumb, **no FAQPage**         | **Weak**                                            | **Major fix: FAQ + H1 + OG**                           |
+| `/blog`                       | ⚠️ no `og:image`, **no H1**, og:title mismatches `<title>`             | ⚠️ Breadcrumb only — no Blog or ItemList                  | N/A                                                 | **Fix H1 + OG + add Blog schema**                      |
+| `/blog/[slug]`                | ✅ title, meta, canonical, per-post OG, **no H1**                      | ✅ Org + Breadcrumb + BlogPosting + HowTo (one post only) | Strong (sizes post) / Medium (best-generators post) | **Fix H1 + extend HowTo opt-in**                       |
+| `/sign-in/*`, `/sign-up/*`    | n/a                                                                    | n/a                                                       | n/a                                                 | **Bug — letting Google crawl + see noindex (see C.1)** |
 
 ### Diagnosis themes (vs the algorithm reality the user supplied)
 
-| Algorithm-context signal | How it applies to ShotStudio | Action |
-|---|---|---|
-| Core Update penalizing AI-summary content | ShotStudio's blog posts are original, opinionated, indie-voice — explicitly distancing themselves from "SEO bait written by content farms" (best-generators post line 8). **Already on the right side of this signal.** | None — keep the voice. |
-| AI Overview on 48% of queries; -58% CTR when present | The competitor-research SERP snapshot shows: **3 of 8 target queries are high-AIO** ("how to make app store screenshots", "screenshot size 2026", "screenshots without figma"). The other 5 are commercial/comparative — lower AIO risk. | Focus AIO-citation effort on the **informational blog posts** (where AIO triggers) and accept that `/alternatives/*` and `/pricing` are in lower-AIO terrain. |
-| ~60% of AI citations come from URLs NOT ranking top-20 | This is **the opening** for a 7-day-old site. ShotStudio doesn't need to rank top-3 to be cited — needs to be the most-citation-friendly format on the topic. | Q&A structure (FAQPage), definitional leads, tables, HowTo schema, specificity (1290×2796 not "the right size"). All emphasized below. |
-| LCP threshold tightened to 2.0s | Site is Next.js static-prerendered with Sharp + edge fonts + minimal JS. Almost certainly under 2.0s. | Verify with PageSpeed Insights post-launch; not a current concern. |
-| Worst-hit cohorts: affiliate, aggregator, AI-mass-content, broad-topic | ShotStudio is none of these — single-product, niche, opinionated, original. | None. |
-| Winners: original data/research, niche depth, regularly-updated | ShotStudio has zero original data right now. Biggest single 3–6 month bet is publishing a real proprietary dataset (see E.1). | See E.1. |
+| Algorithm-context signal                                               | How it applies to ShotStudio                                                                                                                                                                                                             | Action                                                                                                                                                        |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core Update penalizing AI-summary content                              | ShotStudio's blog posts are original, opinionated, indie-voice — explicitly distancing themselves from "SEO bait written by content farms" (best-generators post line 8). **Already on the right side of this signal.**                  | None — keep the voice.                                                                                                                                        |
+| AI Overview on 48% of queries; -58% CTR when present                   | The competitor-research SERP snapshot shows: **3 of 8 target queries are high-AIO** ("how to make app store screenshots", "screenshot size 2026", "screenshots without figma"). The other 5 are commercial/comparative — lower AIO risk. | Focus AIO-citation effort on the **informational blog posts** (where AIO triggers) and accept that `/alternatives/*` and `/pricing` are in lower-AIO terrain. |
+| ~60% of AI citations come from URLs NOT ranking top-20                 | This is **the opening** for a 7-day-old site. ShotStudio doesn't need to rank top-3 to be cited — needs to be the most-citation-friendly format on the topic.                                                                            | Q&A structure (FAQPage), definitional leads, tables, HowTo schema, specificity (1290×2796 not "the right size"). All emphasized below.                        |
+| LCP threshold tightened to 2.0s                                        | Site is Next.js static-prerendered with Sharp + edge fonts + minimal JS. Almost certainly under 2.0s.                                                                                                                                    | Verify with PageSpeed Insights post-launch; not a current concern.                                                                                            |
+| Worst-hit cohorts: affiliate, aggregator, AI-mass-content, broad-topic | ShotStudio is none of these — single-product, niche, opinionated, original.                                                                                                                                                              | None.                                                                                                                                                         |
+| Winners: original data/research, niche depth, regularly-updated        | ShotStudio has zero original data right now. Biggest single 3–6 month bet is publishing a real proprietary dataset (see E.1).                                                                                                            | See E.1.                                                                                                                                                      |
 
 ---
 
@@ -98,13 +98,15 @@ interface SectionProps {
   as?: "h1" | "h2";
 }
 
-export function Section({ as = "h2", title, /* ... */ }: SectionProps) {
+export function Section({ as = "h2", title /* ... */ }: SectionProps) {
   const Heading = as;
   return (
     <section /* ... */>
       <div className="max-w-2xl">
         {eyebrow && <p /* ... */>{eyebrow}</p>}
-        <Heading className="text-heading font-semibold md:text-heading-lg">{title}</Heading>
+        <Heading className="text-heading font-semibold md:text-heading-lg">
+          {title}
+        </Heading>
         {/* ... */}
       </div>
     </section>
@@ -143,20 +145,44 @@ import { getCategoryBySlug } from "@/data/categories";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: { category: string } }) {
+export default async function Image({
+  params,
+}: {
+  params: { category: string };
+}) {
   const data = getCategoryBySlug(params.category);
   if (!data) return new ImageResponse(<div>ShotStudio</div>, size);
   return new ImageResponse(
-    (
-      <div style={{ display: "flex", flexDirection: "column", background: "#0a0a0a", color: "#fff", height: "100%", padding: 80, fontFamily: "Inter" }}>
-        <div style={{ fontSize: 24, opacity: 0.6 }}>App Store screenshots for</div>
-        <div style={{ fontSize: 72, fontWeight: 600, marginTop: 16 }}>{data.name}</div>
-        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 22, opacity: 0.7 }}>
-          <span>shotstudio.dev</span>
-          <span>$7 · 1290×2796 · in a minute</span>
-        </div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        background: "#0a0a0a",
+        color: "#fff",
+        height: "100%",
+        padding: 80,
+        fontFamily: "Inter",
+      }}
+    >
+      <div style={{ fontSize: 24, opacity: 0.6 }}>
+        App Store screenshots for
       </div>
-    ),
+      <div style={{ fontSize: 72, fontWeight: 600, marginTop: 16 }}>
+        {data.name}
+      </div>
+      <div
+        style={{
+          marginTop: "auto",
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: 22,
+          opacity: 0.7,
+        }}
+      >
+        <span>shotstudio.dev</span>
+        <span>$7 · 1290×2796 · in a minute</span>
+      </div>
+    </div>,
     size,
   );
 }
@@ -205,10 +231,18 @@ Add as either a flat "Resources" dropdown or as inline items, e.g.:
 
 ```tsx
 <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
-  <Link href="/screenshots-for" className="hover:text-foreground">By app type</Link>
-  <Link href="/alternatives" className="hover:text-foreground">Alternatives</Link>
-  <Link href="/blog" className="hover:text-foreground">Blog</Link>
-  <Link href="/pricing" className="hover:text-foreground">Pricing</Link>
+  <Link href="/screenshots-for" className="hover:text-foreground">
+    By app type
+  </Link>
+  <Link href="/alternatives" className="hover:text-foreground">
+    Alternatives
+  </Link>
+  <Link href="/blog" className="hover:text-foreground">
+    Blog
+  </Link>
+  <Link href="/pricing" className="hover:text-foreground">
+    Pricing
+  </Link>
 </nav>
 ```
 
@@ -217,6 +251,7 @@ Add as either a flat "Resources" dropdown or as inline items, e.g.:
 ### C.6 Raise sibling-link cap on category + competitor spokes
 
 **Files:**
+
 - `src/app/(marketing)/screenshots-for/[category]/page.tsx:56` — `.slice(0, 3)` limits sibling links to 3 of 9
 - `src/app/(marketing)/alternatives/[competitor]/page.tsx:51` — `.slice(0, 3)` limits sibling competitor links to 3 of 4 (the missing one on /alternatives/screenshots-pro is shotbot, confirmed by crawl)
 
@@ -295,7 +330,7 @@ The competitor research found that **AppMockUp now has an AI variant at appmocku
 Specific edits to `appmockup.featureGaps`:
 
 - Acknowledge the AI variant exists
-- Differentiate on: (a) ShotStudio's theme-from-uploads (AppMockUp uses Gemini for backgrounds, ours samples from your actual app), (b) per-shot regenerate, (c) zero-persistence privacy, (d) AI-written headlines from your *pitch* not just title swaps
+- Differentiate on: (a) ShotStudio's theme-from-uploads (AppMockUp uses Gemini for backgrounds, ours samples from your actual app), (b) per-shot regenerate, (c) zero-persistence privacy, (d) AI-written headlines from your _pitch_ not just title swaps
 
 Add to `appmockup.honestStrengths`:
 
@@ -354,11 +389,12 @@ Then the page reads the frontmatter and emits the appropriate `@type`. Lets ever
 
 **The single biggest 3–6 month bet.**
 
-The algorithm context the user provided lists "original data/research" as one of the few signal types Google explicitly *upweighted* in the March 2026 Core Update (+22%). ShotStudio has a natural source of original data: **every generation it produces is an experiment in what a polished screenshot looks like for a given pitch, category, and preset.** Opt-in usage telemetry (no images stored, just: category, preset, headline length, color palette inferred, did the user export vs regenerate) can become a quarterly **App Store Screenshot Conversion Report**.
+The algorithm context the user provided lists "original data/research" as one of the few signal types Google explicitly _upweighted_ in the March 2026 Core Update (+22%). ShotStudio has a natural source of original data: **every generation it produces is an experiment in what a polished screenshot looks like for a given pitch, category, and preset.** Opt-in usage telemetry (no images stored, just: category, preset, headline length, color palette inferred, did the user export vs regenerate) can become a quarterly **App Store Screenshot Conversion Report**.
 
 Format: ~15-page PDF + a `/data/2026-q3-screenshot-conversion-report` web page with the same content. Cite back to the methodology. Update quarterly.
 
 Why this works:
+
 - AIO models love numeric, source-able claims ("The average ShotStudio user regenerates 1.4 times before exporting; 78% pick the AI-suggested preset")
 - Original data is the only thing aggregator/affiliate sites can't republish without crediting back — every citation is a backlink
 - Pairs naturally with the brand voice ("senior indie talking to a peer")
@@ -399,6 +435,7 @@ The competitor research found that **3 of 8 target queries are high-AIO terrain*
 **Strategy A — Cede AIO-heavy informational queries.** Accept that the blog's role is brand-building, not click-driving, on these. Focus all conversion energy on `/alternatives`, `/screenshots-for`, and `/`. Risk: long-term topical authority erosion.
 
 **Strategy B — Optimize for citation, not click.** Build informational pages explicitly to be cited by AIO/Perplexity/ChatGPT. Tactics:
+
 - Definitional one-line opener on every blog post ("App Store screenshot dimensions are 1290×2796 pixels in portrait orientation…")
 - Tables with quantified rows (not prose paragraphs)
 - HowTo + DefinedTerm + ItemList schema on every applicable post
@@ -442,6 +479,7 @@ Per `.agents/launch-plan.md`, X is the primary indie-iOS watering hole. Adding t
 2. **r/iOSProgramming + r/SideProject** — per the launch plan, but treat them as ongoing channels, not one-shot launch venues. Once a quarter, post a substantive original-data piece ("ShotStudio generation telemetry: what 1,000 indie devs picked"). Different framing per subreddit per the launch plan rules.
 
 **Skip for now (despite being marketing-skills's instinct):**
+
 - **LinkedIn** — not the ICP. ShotStudio's buyers don't live there.
 - **TikTok/YouTube Shorts** — high production cost, low fit for one-shot indie tools. Maybe Q4 2026 once there's a launch-recap video to repurpose.
 - **Newsletter (own)** — premature until there's a list. The lead magnet (F.1) builds it.
@@ -450,13 +488,13 @@ Per `.agents/launch-plan.md`, X is the primary indie-iOS watering hole. Adding t
 
 Re-engagement isn't applicable — no list exists yet. The minimum useful email program from day one:
 
-| Trigger | Email | Goal |
-|---|---|---|
-| Signup (no purchase yet) | "Three things every indie ships wrong on their first App Store submission" — value-led, no pitch | Build trust |
-| Purchase (any pack) | Receipt + "What to do with your three shots" — practical tips on which shot order maximizes conversion | Activate |
-| Failed generation auto-refund | "We refunded your credit. Here's why this generation didn't work and how to nudge it." | Trust recovery |
-| 30 days post-purchase | "What's new in ShotStudio + a free regeneration credit if you submit a new app this month" | Re-engage |
-| Submission checklist (F.1) | 5-email sequence dripped over 2 weeks: each email is one indie's launch story with one tactical lesson | Nurture |
+| Trigger                       | Email                                                                                                  | Goal           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ | -------------- |
+| Signup (no purchase yet)      | "Three things every indie ships wrong on their first App Store submission" — value-led, no pitch       | Build trust    |
+| Purchase (any pack)           | Receipt + "What to do with your three shots" — practical tips on which shot order maximizes conversion | Activate       |
+| Failed generation auto-refund | "We refunded your credit. Here's why this generation didn't work and how to nudge it."                 | Trust recovery |
+| 30 days post-purchase         | "What's new in ShotStudio + a free regeneration credit if you submit a new app this month"             | Re-engage      |
+| Submission checklist (F.1)    | 5-email sequence dripped over 2 weeks: each email is one indie's launch story with one tactical lesson | Nurture        |
 
 All written in the same dry-confident voice as the site. No "🚀" emojis, no Hi {{FirstName}} 👋, no marketing-template smell.
 
@@ -468,31 +506,31 @@ All written in the same dry-confident voice as the site. No "🚀" emojis, no Hi
 
 There are no "actively hurting" practices in the data because there's no traffic to misdiagnose. But there are practices in the code and content that, if left, will hurt scaling:
 
-| Stop | Why | What to do instead |
-|---|---|---|
-| **Hard-coding `<h2>` as every page's lead heading** (`Section` component) | No H1 = weakest primary on-page signal on 23 of 24 URLs. | Add `as: "h1" \| "h2"` prop to `Section`; pass `as="h1"` for the lead Section on every page. |
-| **Overriding `openGraph` per-page without including `images`** | Every non-home URL ships with no `og:image`, breaking every social share. | Either rely on layout defaults (just remove the page-level `openGraph` redefinitions) or add `next/og` dynamic OG image routes. |
-| **`.slice(0, 3)` on sibling/related links** | Caps internal-link equity arbitrarily at 3 even when more siblings exist. | Configurable or removed. Show all siblings, group visually if needed. |
-| **Hard-coding which blog post gets HowTo schema** (`isHowToCandidate`) | Won't scale to 12+ posts; new posts can't opt in without a code change. | MDX frontmatter–driven (D.6). |
-| **Blocking auth pages in `robots.txt` instead of `noindex`** | Auth URLs that got indexed before the block stay indexed indefinitely with empty metadata. | Remove `/sign-in` + `/sign-up` from `robots.ts`, add `robots: { index: false }` metadata to the page files. |
-| **Footer-only links to /screenshots-for, /alternatives, /blog** | Top-nav links carry more weight; these are the strategic SEO surfaces. | Expose at least one of them in the top nav. |
-| **Two confusingly-overlapping schema types: SoftwareApplication on `/alternatives/[competitor]`** — the page is *about* a competitor, but it emits ShotStudio's SoftwareApplication schema as if the page is about ShotStudio | Confuses entity context for Google + AIO. | Keep SoftwareApplication on `/` and `/pricing`; drop it from `/alternatives/[competitor]`. Replace with `Article` schema, `about: { @type: SoftwareApplication, name: data.name }` to signal the page is about the competitor. |
-| **Disclosing bias in the *first sentence* of `best-app-store-screenshot-generators-2026`** | AIO models down-weight overtly promotional openers. The bias disclosure is honest and correct, but the placement reads as marketing-disclaimer to LLM rankers. | Move the bias paragraph below a definitional neutral opener: "App Store screenshot generators are tools that produce App Store-ready screenshots (1290×2796 portrait) from raw app screenshots. Below is a comparison of the main ones shipping in 2026 — disclosure: I built one of them, ShotStudio." |
-| **CCBot fully blocked** (`User-Agent: CCBot \n Disallow: /`) | Common Crawl is the primary training dataset for many LLMs that drive AIO citations. Blocking CCBot opts you out of the long-tail of AI search referrals. | Decision call. If you want to be cited by Claude/Perplexity/ChatGPT (you already explicitly allow their crawlers), you should also allow CCBot so the underlying training data includes you. Recommend unblocking CCBot. |
-| **`/blog`'s `og:title` differs from `<title>`** | Inconsistency makes social-preview QA harder + dilutes the "Blog — ShotStudio" brand wedge on link previews. | Align them. Pick one and use it both places. |
+| Stop                                                                                                                                                                                                                          | Why                                                                                                                                                            | What to do instead                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hard-coding `<h2>` as every page's lead heading** (`Section` component)                                                                                                                                                     | No H1 = weakest primary on-page signal on 23 of 24 URLs.                                                                                                       | Add `as: "h1" \| "h2"` prop to `Section`; pass `as="h1"` for the lead Section on every page.                                                                                                                                                                                                            |
+| **Overriding `openGraph` per-page without including `images`**                                                                                                                                                                | Every non-home URL ships with no `og:image`, breaking every social share.                                                                                      | Either rely on layout defaults (just remove the page-level `openGraph` redefinitions) or add `next/og` dynamic OG image routes.                                                                                                                                                                         |
+| **`.slice(0, 3)` on sibling/related links**                                                                                                                                                                                   | Caps internal-link equity arbitrarily at 3 even when more siblings exist.                                                                                      | Configurable or removed. Show all siblings, group visually if needed.                                                                                                                                                                                                                                   |
+| **Hard-coding which blog post gets HowTo schema** (`isHowToCandidate`)                                                                                                                                                        | Won't scale to 12+ posts; new posts can't opt in without a code change.                                                                                        | MDX frontmatter–driven (D.6).                                                                                                                                                                                                                                                                           |
+| **Blocking auth pages in `robots.txt` instead of `noindex`**                                                                                                                                                                  | Auth URLs that got indexed before the block stay indexed indefinitely with empty metadata.                                                                     | Remove `/sign-in` + `/sign-up` from `robots.ts`, add `robots: { index: false }` metadata to the page files.                                                                                                                                                                                             |
+| **Footer-only links to /screenshots-for, /alternatives, /blog**                                                                                                                                                               | Top-nav links carry more weight; these are the strategic SEO surfaces.                                                                                         | Expose at least one of them in the top nav.                                                                                                                                                                                                                                                             |
+| **Two confusingly-overlapping schema types: SoftwareApplication on `/alternatives/[competitor]`** — the page is _about_ a competitor, but it emits ShotStudio's SoftwareApplication schema as if the page is about ShotStudio | Confuses entity context for Google + AIO.                                                                                                                      | Keep SoftwareApplication on `/` and `/pricing`; drop it from `/alternatives/[competitor]`. Replace with `Article` schema, `about: { @type: SoftwareApplication, name: data.name }` to signal the page is about the competitor.                                                                          |
+| **Disclosing bias in the _first sentence_ of `best-app-store-screenshot-generators-2026`**                                                                                                                                    | AIO models down-weight overtly promotional openers. The bias disclosure is honest and correct, but the placement reads as marketing-disclaimer to LLM rankers. | Move the bias paragraph below a definitional neutral opener: "App Store screenshot generators are tools that produce App Store-ready screenshots (1290×2796 portrait) from raw app screenshots. Below is a comparison of the main ones shipping in 2026 — disclosure: I built one of them, ShotStudio." |
+| **CCBot fully blocked** (`User-Agent: CCBot \n Disallow: /`)                                                                                                                                                                  | Common Crawl is the primary training dataset for many LLMs that drive AIO citations. Blocking CCBot opts you out of the long-tail of AI search referrals.      | Decision call. If you want to be cited by Claude/Perplexity/ChatGPT (you already explicitly allow their crawlers), you should also allow CCBot so the underlying training data includes you. Recommend unblocking CCBot.                                                                                |
+| **`/blog`'s `og:title` differs from `<title>`**                                                                                                                                                                               | Inconsistency makes social-preview QA harder + dilutes the "Blog — ShotStudio" brand wedge on link previews.                                                   | Align them. Pick one and use it both places.                                                                                                                                                                                                                                                            |
 
 ---
 
 ## Sequencing recap
 
-| Window | Focus |
-|---|---|
+| Window                      | Focus                                                                                                                                                                                                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Today** (PH launch day) — | nothing in this doc. The launch plan is the priority. Ship C.1 (the sign-in/sign-up fix) only if you have 20 min before going live, because indexed-but-blocked sign-in is an embarrassment on a public launch day. Everything else waits until tomorrow. |
-| **Week 1 post-launch** — | C.1, C.2, C.3, C.4, C.5, C.6, C.7, C.8 (this entire This-Week section, ~12h total) |
-| **Weeks 2–4** — | D.5 (blog priorities #4 and #5, the highest-leverage posts), D.3 + D.4 (competitor data updates) |
-| **Month 2** — | D.1 (categories 11–30), D.2 (`/vs` route), D.6 (frontmatter schema) |
-| **Month 3** — | D.5 continues (posts #6–8), F.1 (lead magnet), F.2 (free spec validator) |
-| **Months 4–6** — | E.1 (original data report), E.2 (logo wall + showcase), E.4 (citation strategy ongoing), F.4 (email sequence) |
+| **Week 1 post-launch** —    | C.1, C.2, C.3, C.4, C.5, C.6, C.7, C.8 (this entire This-Week section, ~12h total)                                                                                                                                                                        |
+| **Weeks 2–4** —             | D.5 (blog priorities #4 and #5, the highest-leverage posts), D.3 + D.4 (competitor data updates)                                                                                                                                                          |
+| **Month 2** —               | D.1 (categories 11–30), D.2 (`/vs` route), D.6 (frontmatter schema)                                                                                                                                                                                       |
+| **Month 3** —               | D.5 continues (posts #6–8), F.1 (lead magnet), F.2 (free spec validator)                                                                                                                                                                                  |
+| **Months 4–6** —            | E.1 (original data report), E.2 (logo wall + showcase), E.4 (citation strategy ongoing), F.4 (email sequence)                                                                                                                                             |
 
 ## What this audit deliberately did NOT do
 
@@ -506,4 +544,4 @@ All five would have been busywork on this dataset. Revisit them in 90 days once 
 
 ---
 
-*Source files used: GSC exports in `C:\Users\thaka\Downloads\shotsstudio\` (Coverage + Performance), full live crawl of all 9 visible page templates, codebase inspection of `src/app/(marketing)/**`, `src/lib/marketing/schema.ts`, `src/data/categories.ts`, `src/data/competitors.ts`, `src/components/marketing/section.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/layout.tsx`, existing strategy docs `.agents/product-marketing.md`, `.agents/content-strategy.md`, `.agents/programmatic-seo.md`, `.agents/launch-plan.md`.*
+_Source files used: GSC exports in `C:\Users\thaka\Downloads\shotsstudio\` (Coverage + Performance), full live crawl of all 9 visible page templates, codebase inspection of `src/app/(marketing)/**`, `src/lib/marketing/schema.ts`, `src/data/categories.ts`, `src/data/competitors.ts`, `src/components/marketing/section.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/layout.tsx`, existing strategy docs `.agents/product-marketing.md`, `.agents/content-strategy.md`, `.agents/programmatic-seo.md`, `.agents/launch-plan.md`._

@@ -28,7 +28,10 @@ export async function POST(req: NextRequest) {
       try {
         formData = await req.formData();
       } catch {
-        return jsonError({ status: 400, error: "Expected multipart/form-data" });
+        return jsonError({
+          status: 400,
+          error: "Expected multipart/form-data",
+        });
       }
 
       const audienceRaw = formData.get("audience");
@@ -64,7 +67,11 @@ export async function POST(req: NextRequest) {
         audience: input.audience,
         category: input.category,
         stylePreset: input.stylePreset,
-        screenshots: [screenshotFiles[0], screenshotFiles[1], screenshotFiles[2]],
+        screenshots: [
+          screenshotFiles[0],
+          screenshotFiles[1],
+          screenshotFiles[2],
+        ],
       });
       const durationMs = Date.now() - startedAt;
 
@@ -83,19 +90,25 @@ export async function POST(req: NextRequest) {
         case "insufficient_credits":
           return jsonError({
             status: 402,
-            error: "You don't have enough credits. Please buy a pack to continue.",
+            error:
+              "You don't have enough credits. Please buy a pack to continue.",
           });
         case "user_not_ready":
           log.warn("user not ready at debit");
           return jsonError({
             status: 409,
-            error: "We're setting up your account. Please try again in a few seconds.",
+            error:
+              "We're setting up your account. Please try again in a few seconds.",
           });
         case "failed_and_refunded":
-          log.error({ reason: outcome.reason, durationMs }, "generation failed");
+          log.error(
+            { reason: outcome.reason, durationMs },
+            "generation failed",
+          );
           return jsonError({
             status: 502,
-            error: "Couldn't generate your screenshots. Your credit was refunded — please try again.",
+            error:
+              "Couldn't generate your screenshots. Your credit was refunded — please try again.",
           });
       }
     },

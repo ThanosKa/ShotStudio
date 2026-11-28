@@ -67,9 +67,10 @@ describe("pricing facts stay in sync with packages.ts", () => {
     ] as const) {
       for (const name of retired) {
         expect(
-          new RegExp(`^##+ ${name}\\b|^- ${name} —|^\\|\\s*${name}\\s*\\|`, "m").test(
-            text,
-          ),
+          new RegExp(
+            `^##+ ${name}\\b|^- ${name} —|^\\|\\s*${name}\\s*\\|`,
+            "m",
+          ).test(text),
           `${file} still advertises a "${name}" pack`,
         ).toBe(false);
       }
@@ -79,7 +80,9 @@ describe("pricing facts stay in sync with packages.ts", () => {
 
 describe("llms-full.txt stays in sync with the data modules", () => {
   it("lists exactly the current category slugs, in order", () => {
-    const line = llmsFull.split("\n").find((l) => l.startsWith("fitness-apps,"));
+    const line = llmsFull
+      .split("\n")
+      .find((l) => l.startsWith("fitness-apps,"));
     expect(line, "category slug list not found").toBeDefined();
     expect(line!.split(",").map((s) => s.trim())).toEqual(
       CATEGORIES.map((c) => c.slug),

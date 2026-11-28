@@ -7,10 +7,12 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async headers() {
-    return PRUNED.filter((entry) => entry.action === "noindex").map((entry) => ({
-      source: entry.path,
-      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
-    }));
+    return PRUNED.filter((entry) => entry.action === "noindex").map(
+      (entry) => ({
+        source: entry.path,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      }),
+    );
   },
   async redirects() {
     return PRUNED.flatMap((entry) =>

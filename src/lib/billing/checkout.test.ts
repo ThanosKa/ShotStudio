@@ -90,7 +90,10 @@ describe("runCheckoutFulfillment", () => {
     await runCheckoutFulfillment({ session: sessionFor(), eventId: "evt_1" });
     vi.mocked(sendCreditsPurchasedEmail).mockClear();
 
-    const outcome = await runCheckoutFulfillment({ session: sessionFor(), eventId: "evt_1" });
+    const outcome = await runCheckoutFulfillment({
+      session: sessionFor(),
+      eventId: "evt_1",
+    });
 
     expect(outcome.kind).toBe("already_granted");
     expect(vi.mocked(sendCreditsPurchasedEmail)).not.toHaveBeenCalled();
@@ -188,7 +191,10 @@ describe("createCheckoutSession", () => {
     expect(arg.mode).toBe("payment");
     expect(arg.client_reference_id).toBe("u_pay");
     expect(arg.customer_email).toBe("u_pay@test");
-    expect(arg.metadata).toMatchObject({ userId: "u_pay", packageId: "growth" });
+    expect(arg.metadata).toMatchObject({
+      userId: "u_pay",
+      packageId: "growth",
+    });
     expect(arg.line_items?.[0]).toMatchObject({
       price: "price_test_growth",
       quantity: 1,
@@ -212,7 +218,10 @@ describe("createCheckoutSession", () => {
 describe("runCheckoutFulfillment and the User Email", () => {
   function paidWith(email: string) {
     return sessionFor({
-      customer_details: { email, name: "John Doe" } as Stripe.Checkout.Session["customer_details"],
+      customer_details: {
+        email,
+        name: "John Doe",
+      } as Stripe.Checkout.Session["customer_details"],
     });
   }
 
@@ -233,7 +242,11 @@ describe("runCheckoutFulfillment and the User Email", () => {
       eventId: "evt_other_email",
     });
 
-    expect(outcome).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(outcome).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "a@test", credits: 5 });
 
     expect(vi.mocked(sendCreditsPurchasedEmail)).toHaveBeenCalledTimes(1);
@@ -251,7 +264,11 @@ describe("runCheckoutFulfillment and the User Email", () => {
       eventId: "evt_clash_existing",
     });
 
-    expect(outcome).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(outcome).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "a@test", credits: 5 });
     expect(await userRow("u_other")).toEqual({ email: "b@test", credits: 0 });
   });
@@ -262,7 +279,11 @@ describe("runCheckoutFulfillment and the User Email", () => {
       eventId: "evt_new_row",
     });
 
-    expect(outcome).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(outcome).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "new@test", credits: 5 });
   });
 
@@ -288,9 +309,16 @@ describe("runCheckoutFulfillment and the User Email", () => {
     await runCheckoutFulfillment({ session, eventId: "evt_retry" });
 
     await ensureUser({ userId: "u_buy", email: "a@test" });
-    const retry = await runCheckoutFulfillment({ session, eventId: "evt_retry" });
+    const retry = await runCheckoutFulfillment({
+      session,
+      eventId: "evt_retry",
+    });
 
-    expect(retry).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(retry).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "a@test", credits: 5 });
     expect(await userRow("u_other")).toEqual({ email: "b@test", credits: 0 });
   });

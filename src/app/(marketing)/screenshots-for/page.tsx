@@ -73,10 +73,7 @@ export default function CategoriesHubPage() {
       />
 
       <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "By app category" },
-        ]}
+        items={[{ label: "Home", href: "/" }, { label: "By app category" }]}
       />
 
       <Section

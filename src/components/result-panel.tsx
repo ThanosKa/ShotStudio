@@ -6,7 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function slugify(s: string) {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "shotstudio";
+  return (
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "shotstudio"
+  );
 }
 
 function dataUrlToBytes(dataUrl: string): Uint8Array {
@@ -62,7 +67,7 @@ export function ResultPanel({
         </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {images.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
+            // oxlint-disable-next-line nextjs/no-img-element
             <img
               key={i}
               src={src}

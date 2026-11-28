@@ -55,9 +55,7 @@ export const DottedGlowBackground = ({
     const normalized = variableName.startsWith("--")
       ? variableName
       : `--${variableName}`;
-    const fromEl = getComputedStyle(el)
-      .getPropertyValue(normalized)
-      .trim();
+    const fromEl = getComputedStyle(el).getPropertyValue(normalized).trim();
     if (fromEl) return fromEl;
     const root = document.documentElement;
     const fromRoot = getComputedStyle(root).getPropertyValue(normalized).trim();
@@ -84,13 +82,25 @@ export const DottedGlowBackground = ({
       let nextGlow: string = glowColor;
 
       if (isDark) {
-        const varDot = resolveCssVariable({ el: container, variableName: colorDarkVar });
-        const varGlow = resolveCssVariable({ el: container, variableName: glowColorDarkVar });
+        const varDot = resolveCssVariable({
+          el: container,
+          variableName: colorDarkVar,
+        });
+        const varGlow = resolveCssVariable({
+          el: container,
+          variableName: glowColorDarkVar,
+        });
         nextColor = varDot || darkColor || nextColor;
         nextGlow = varGlow || darkGlowColor || nextGlow;
       } else {
-        const varDot = resolveCssVariable({ el: container, variableName: colorLightVar });
-        const varGlow = resolveCssVariable({ el: container, variableName: glowColorLightVar });
+        const varDot = resolveCssVariable({
+          el: container,
+          variableName: colorLightVar,
+        });
+        const varGlow = resolveCssVariable({
+          el: container,
+          variableName: glowColorLightVar,
+        });
         nextColor = varDot || nextColor;
         nextGlow = varGlow || nextGlow;
       }
