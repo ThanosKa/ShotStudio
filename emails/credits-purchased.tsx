@@ -16,14 +16,14 @@ import {
   pixelBasedPreset,
 } from "react-email";
 
-interface CreditsPurchasedEmailProps {
+type CreditsPurchasedEmailProps = {
   firstName?: string | null;
   packageName: string;
   creditsAdded: number;
   newBalance: number;
   amountFormatted: string;
   appUrl: string;
-}
+};
 
 export default function CreditsPurchasedEmail({
   firstName,

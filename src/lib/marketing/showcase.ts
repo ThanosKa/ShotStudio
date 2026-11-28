@@ -1,4 +1,4 @@
-import type { StylePresetId } from "../generation/presets";
+import type { StylePresetId } from "@/lib/generation/presets";
 
 export type ShowcaseSet = {
   id: string;

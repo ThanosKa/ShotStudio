@@ -2,14 +2,14 @@ import { type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
+type MarqueeProps = ComponentPropsWithoutRef<"div"> & {
   className?: string;
   reverse?: boolean;
   pauseOnHover?: boolean;
   children: React.ReactNode;
   vertical?: boolean;
   repeat?: number;
-}
+};
 
 export function Marquee({
   className,

@@ -1,4 +1,4 @@
-import { FROM_EMAIL, resend } from "../resend";
+import { FROM_EMAIL, resend } from "@/lib/resend";
 import type { RenderedEmail } from "./templates";
 
 export async function sendTransactional(params: {

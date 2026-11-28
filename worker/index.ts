@@ -6,7 +6,7 @@ import {
   runWithRequestDb,
 } from "@/lib/db";
 import { ERROR_TRACKING } from "@/lib/error-tracking";
-import { refundAbandonedGenerations } from "@/lib/generation";
+import { refundAbandonedGenerations } from "@/lib/generation/lifecycle";
 import { logger } from "@/lib/logger";
 
 export * from "vinext/server/fetch-handler";

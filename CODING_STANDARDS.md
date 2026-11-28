@@ -1,6 +1,6 @@
 # Coding Standards
 
-Rules for all code that lint does not enforce. Lint enforces `any`, type assertions (`as const` aside), non-null `!`, `console`, exhaustive `switch`, positional parameters and comments: resolve each lint error in the code itself. Writing code: every rule touching the files you change holds before you finish. Reviewing: check the diff against each rule in turn.
+Rules for all code that lint does not enforce. Lint enforces `any`, type assertions (`as const` aside), non-null `!`, `console`, exhaustive `switch`, positional parameters, comments, `type` over `interface`, named exports (default exports only where the framework needs one), no barrel files, `@/` imports instead of `../`, and kebab-case file names: resolve each lint error in the code itself. Writing code: every rule touching the files you change holds before you finish. Reviewing: check the diff against each rule in turn.
 
 ## Logging
 
@@ -23,7 +23,7 @@ Rules for all code that lint does not enforce. Lint enforces `any`, type asserti
 
 ## Functions
 
-- A function you write with more than one parameter takes one object argument, so each call site names its values. Inline callbacks, framework signatures (route handlers, page and layout props) and hot paths (per-frame render, parsers) keep positional parameters.
+- A function you write with more than one parameter takes one object argument, so each call site names its values. Inline callbacks, framework signatures (route handlers, page and layout props, reducers, a function typed by its variable) and hot paths (per-frame render, parsers) keep positional parameters; list a hot path's name in the `local/object-arguments` `allow` option in `.oxlintrc.json`.
 
 ## Tests
 

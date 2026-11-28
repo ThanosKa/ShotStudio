@@ -3,11 +3,11 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-interface FadeInProps {
+type FadeInProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
-}
+};
 
 export function FadeIn({ children, delay = 0, className }: FadeInProps) {
   const reduce = useReducedMotion();

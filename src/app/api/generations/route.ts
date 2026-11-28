@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
-import { runGeneration } from "@/lib/generation";
+import { runGeneration } from "@/lib/generation/lifecycle";
 import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 import { jsonError } from "@/lib/http";
 import { generationRateLimit } from "@/lib/ratelimit";
