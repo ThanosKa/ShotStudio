@@ -37,10 +37,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# cloudflare
+.wrangler/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+
+# Local specs and tickets
+.scratch/
 /dist/
 .vinext/
 .cloudflare/

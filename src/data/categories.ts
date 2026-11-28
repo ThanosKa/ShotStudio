@@ -5,16 +5,11 @@ export type CategoryFaq = { q: string; a: string };
 export type Category = {
   slug: string;
   name: string;
-  /** Plural noun used inline, e.g. "fitness apps" */
   noun: string;
   presetId: StylePresetId;
-  /** ~100-150 words — why screenshots matter for THIS category specifically. Hand-written, not templated. */
   lead: string;
-  /** 3 dos, each one sentence. Render as a list. */
   whatConverts: string[];
-  /** 3 donts, each one sentence. */
   whatHurts: string[];
-  /** Example one-line pitch a user in this category might enter into the wizard. */
   pitchExample: string;
   faq: [CategoryFaq, CategoryFaq, CategoryFaq];
 };
@@ -76,7 +71,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "Should I use my brand color or App Store conventions (green for up, red for down)?",
-        a: "Both. Use the App Store conventions for any data visualization (green up, red down) — users read these in 200ms — and let your brand color be the accent for headlines and CTAs.",
+        a: "Both. Use the App Store conventions for any data visualization (green up, red down), which users read at a glance, and let your brand color be the accent for headlines and CTAs.",
       },
       {
         q: "Why does ShotStudio default finance apps to Professional?",
