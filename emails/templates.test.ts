@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { render } from "react-email";
 import { describe, expect, it } from "vitest";
-import CreditsPurchasedEmail from "../../../emails/credits-purchased";
-import WelcomeEmail from "../../../emails/welcome";
-import { creditsPurchasedEmail, welcomeEmail } from "./templates";
+import CreditsPurchasedEmail from "./credits-purchased";
+import WelcomeEmail from "./welcome";
+import { creditsPurchasedEmail, welcomeEmail } from "@/lib/emails/templates";
 
 async function rendered(element: ReactElement) {
   const [html, text] = await Promise.all([
