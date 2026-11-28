@@ -209,13 +209,12 @@ export function ScreenshotSizeChecker() {
         </p>
       </div>
 
-      <p
-        role="status"
+      <output
         aria-live="polite"
-        className="min-h-5 text-sm text-muted-foreground"
+        className="block min-h-5 text-sm text-muted-foreground"
       >
         {status.kind === "busy" ? status.message : ""}
-      </p>
+      </output>
       {status.kind === "error" && (
         <p role="alert" className="text-sm text-destructive">
           {status.message}

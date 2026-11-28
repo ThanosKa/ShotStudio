@@ -338,9 +338,12 @@ export function Wizard() {
           )}
 
           {!error && notice && (
-            <p className="text-sm text-muted-foreground" role="status">
+            <output
+              aria-live="polite"
+              className="block text-sm text-muted-foreground"
+            >
               {notice}
-            </p>
+            </output>
           )}
 
           <div className="flex items-center justify-between border-t border-border/60 pt-6">

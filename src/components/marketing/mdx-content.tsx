@@ -3,14 +3,20 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import type { ComponentPropsWithoutRef } from "react";
 
 const components = {
-  h1: (props: ComponentPropsWithoutRef<"h1">) => (
-    <h1 className="mt-12 text-heading-lg font-semibold first:mt-0" {...props} />
+  h1: ({ children, ...props }: ComponentPropsWithoutRef<"h1">) => (
+    <h1 className="mt-12 text-heading-lg font-semibold first:mt-0" {...props}>
+      {children}
+    </h1>
   ),
-  h2: (props: ComponentPropsWithoutRef<"h2">) => (
-    <h2 className="mt-12 text-heading font-semibold first:mt-0" {...props} />
+  h2: ({ children, ...props }: ComponentPropsWithoutRef<"h2">) => (
+    <h2 className="mt-12 text-heading font-semibold first:mt-0" {...props}>
+      {children}
+    </h2>
   ),
-  h3: (props: ComponentPropsWithoutRef<"h3">) => (
-    <h3 className="mt-8 text-heading-sm font-semibold" {...props} />
+  h3: ({ children, ...props }: ComponentPropsWithoutRef<"h3">) => (
+    <h3 className="mt-8 text-heading-sm font-semibold" {...props}>
+      {children}
+    </h3>
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
     <p className="mt-5 text-body-lg leading-relaxed" {...props} />
@@ -48,7 +54,7 @@ const components = {
       {...props}
     />
   ),
-  a: ({ href = "#", ...rest }: ComponentPropsWithoutRef<"a">) => {
+  a: ({ href = "#", children, ...rest }: ComponentPropsWithoutRef<"a">) => {
     const isInternal = href.startsWith("/") || href.startsWith("#");
     if (isInternal) {
       return (
@@ -56,7 +62,9 @@ const components = {
           href={href}
           className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
           {...rest}
-        />
+        >
+          {children}
+        </Link>
       );
     }
     return (
@@ -66,7 +74,9 @@ const components = {
         rel="noopener noreferrer"
         className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
         {...rest}
-      />
+      >
+        {children}
+      </a>
     );
   },
   hr: (props: ComponentPropsWithoutRef<"hr">) => (
