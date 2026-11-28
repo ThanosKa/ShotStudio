@@ -41,21 +41,17 @@ const fakeRedis = vi.hoisted(() => {
       return entry ? (entry.expiresAt - now) / 1000 : null;
     },
     client: {
-      async set(
+      set: async (
         key: string,
         value: unknown,
         opts: { nx?: boolean; ex: number },
-      ) {
+      ) => {
         if (opts.nx && live(key)) return null;
         store.set(key, { value, expiresAt: now + opts.ex * 1000 });
         return "OK";
       },
-      async get(key: string) {
-        return live(key)?.value ?? null;
-      },
-      async del(key: string) {
-        return store.delete(key) ? 1 : 0;
-      },
+      get: async (key: string) => live(key)?.value ?? null,
+      del: async (key: string) => (store.delete(key) ? 1 : 0),
     },
   };
 });

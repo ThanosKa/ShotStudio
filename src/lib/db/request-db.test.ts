@@ -146,7 +146,7 @@ describe("runWithRequestDb", () => {
       connectionString: LOCAL_A,
       ctx,
       handler: async () => {
-        void db.$client;
+        expect(db.$client).toBeDefined();
         return new Response(
           new ReadableStream({ pull: () => new Promise(() => {}) }),
         );
@@ -307,7 +307,7 @@ describe("runWithRequestDb", () => {
             await new Promise((r) => setTimeout(r, 5));
             let outcome = "opened a client";
             try {
-              void db.$client;
+              expect(db.$client).toBeDefined();
             } catch (err) {
               outcome = (err as Error).message;
             }
@@ -345,7 +345,7 @@ describe("runWithRequestDb", () => {
         connectionString: undefined,
         ctx,
         handler: async () => {
-          void db.$client;
+          expect(db.$client).toBeDefined();
           return new Response("never");
         },
       }),
