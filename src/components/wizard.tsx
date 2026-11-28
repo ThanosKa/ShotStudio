@@ -354,7 +354,7 @@ export function Wizard() {
             {step < LAST_STEP ? (
               <Button onClick={next}>Continue</Button>
             ) : (
-              <Button onClick={onSubmit} size="lg">
+              <Button onClick={() => void onSubmit()} size="lg">
                 Generate
               </Button>
             )}

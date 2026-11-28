@@ -34,9 +34,11 @@ export function ResultPanel({
 }) {
   const slug = slugify(appName);
   const [zipping, setZipping] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function downloadAll() {
     setZipping(true);
+    setError(null);
     try {
       const zip = new JSZip();
       images.forEach((src, i) => {
@@ -51,6 +53,8 @@ export function ResultPanel({
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    } catch {
+      setError("Couldn't build the ZIP. Please try again.");
     } finally {
       setZipping(false);
     }
@@ -77,13 +81,22 @@ export function ResultPanel({
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button onClick={downloadAll} size="lg" disabled={zipping}>
+          <Button
+            onClick={() => void downloadAll()}
+            size="lg"
+            disabled={zipping}
+          >
             {zipping ? "Preparing ZIP…" : "Download all (.zip)"}
           </Button>
           <Button variant="outline" onClick={onReset}>
             Create another set
           </Button>
         </div>
+        {error && (
+          <p className="text-sm text-red-400" role="alert">
+            {error}
+          </p>
+        )}
       </CardContent>
     </Card>
   );

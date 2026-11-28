@@ -75,7 +75,7 @@ export function PricingCards() {
               </div>
               <Button
                 className="w-full"
-                onClick={() => buy(p.id)}
+                onClick={() => void buy(p.id)}
                 disabled={busy !== null}
               >
                 {busy !== null ? "Processing…" : "Buy"}
