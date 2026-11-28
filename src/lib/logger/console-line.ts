@@ -1,4 +1,4 @@
-/* eslint-disable no-console -- the one place logs reach the Workers runtime */
+/* oxlint-disable no-console -- the one place logs reach the Workers runtime */
 
 const LEVEL = /"level":"(\w+)"/;
 

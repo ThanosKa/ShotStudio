@@ -62,7 +62,7 @@ export function ResultPanel({
         </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {images.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
+            // oxlint-disable-next-line nextjs/no-img-element
             <img
               key={i}
               src={src}

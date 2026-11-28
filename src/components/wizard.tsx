@@ -559,7 +559,7 @@ function ScreenshotTile({
           )}
         >
           {shot.previewUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
+            // oxlint-disable-next-line nextjs/no-img-element
             <img
               src={shot.previewUrl}
               alt=""

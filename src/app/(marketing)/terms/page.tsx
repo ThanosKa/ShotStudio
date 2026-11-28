@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/marketing/legal-page";
 import { JsonLd } from "@/components/marketing/json-ld";
 import {
@@ -119,7 +120,7 @@ export default function TermsPage() {
       <h2>Privacy</h2>
       <p>
         Our handling of your data is described in the{" "}
-        <a href="/privacy">Privacy Policy</a>, which is part of these Terms.
+        <Link href="/privacy">Privacy Policy</Link>, which is part of these Terms.
         Notably, we do not store uploaded screenshots or generated images.
       </p>
 
