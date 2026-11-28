@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Show, SignUpButton } from "@clerk/nextjs";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, stagger, useReducedMotion } from "motion/react";
 import { ShowcaseMarquee } from "@/components/marketing/showcase-marquee";
 
 export function Hero() {
@@ -20,7 +20,7 @@ export function Hero() {
       <motion.div
         initial="hidden"
         animate="show"
-        transition={{ staggerChildren: 0.08, delayChildren: 0.05 }}
+        transition={{ delayChildren: stagger(0.08, { startDelay: 0.05 }) }}
         className="mx-auto max-w-3xl px-6 pt-14 pb-8 text-center md:pt-20 md:pb-12"
       >
         <motion.h1
