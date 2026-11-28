@@ -121,7 +121,7 @@ After deploying: confirm `https://shotstudio.dev/bedfc13f5733ed9217c99edc5423cda
 - Verification caveat: the first summarised Apple fetch contradicted the page (it listed 6.9" as 1398x2034 and omitted 1290x2796). I re-fetched asking for verbatim text and used only that; a second verbatim pass confirmed the iPhone and iPad tables. Mac, TV, Vision Pro, Watch and iPhone Duo are deliberately not in the dataset. Google Play: only the rules confirmed verbatim are encoded (JPEG/24-bit PNG, 320-3840 px, 2x ratio, 2 minimum, 8 per device type, promo sizes). The "1,080-7,680 px tablet" range from the first summary was not confirmed, so it is not used.
 - Finding worth knowing: the standard iPhone 1290x2796 shot fails Google Play's 2x rule (ratio 2.17), so the tool correctly tells indies to pad it.
 - Manual browser test still to do: the canvas and zip path is not covered by unit tests (pure logic is). Try one PNG with and without transparency, pad and crop, PNG and JPEG output.
-- AGENTS.md lists Google Play and multi-device output as out of scope for the product; this is a free marketing tool, not product output.
+- CLAUDE.md lists Google Play and multi-device output as out of scope for the product; this is a free marketing tool, not product output.
 
 ## Things noticed, not changed
 
