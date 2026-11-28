@@ -1,27 +1,10 @@
 import { CATEGORIES, type Category } from "@/data/categories";
 import { isCategoryPruned } from "@/lib/marketing/pruned";
 
-/**
- * Editorial + internal-linking layer over `competitors.ts`.
- *
- * `competitors.ts` holds the comparison data (pricing, gaps, strengths, FAQ).
- * This file adds what the linking layer and the "I'm switching tonight"
- * reader need: the anchor phrase people actually search, a short factual
- * answer for the brand query itself, the concrete switch path, and which
- * category pages this competitor's audience should land on next.
- */
-
 export type CompetitorEditorial = {
-  /** Real query phrase. Used verbatim as internal-link anchor text. */
   anchor: string;
-  /**
-   * Two-sentence factual answer to the bare brand query ("appmockup"), placed
-   * above the fold so the page earns the click instead of ranking silently.
-   */
   quickAnswer: string;
-  /** The concrete move from this tool to ShotStudio, three steps. */
   switchSteps: [string, string, string];
-  /** Category pages this tool's audience most often needs next. */
   categorySlugs: string[];
 };
 
@@ -29,7 +12,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
   appmockup: {
     anchor: "AppMockUp alternatives",
     quickAnswer:
-      "AppMockUp is two products under one brand: AppMockUp Studio, a free browser template editor with 400+ App Store screenshot templates, and appmockupgenerator.com, a Gemini-powered AI variant sold as one-time credit packs from $9 for 25 screenshots. Both output 1290×2796, one of Apple's accepted 6.9\" iPhone sizes; both still leave the layout decisions to you.",
+      "AppMockUp is two products under one brand: AppMockUp Studio, a free browser template editor where you do the layout yourself, and appmockupgenerator.com, an AI generator sold as monthly plans from $9/mo for 25 screenshots (as of 2026-11-25). ShotStudio is the one-time option: $7 for two sets of three 1290×2796 shots, no subscription to cancel.",
     switchSteps: [
       "Keep the three source screens you were about to drop into a template — same PNGs, no re-export needed.",
       "Paste your app name and the one-line pitch you already wrote for the App Store description; ShotStudio writes the headline from it.",
@@ -45,7 +28,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
   previewed: {
     anchor: "Previewed alternatives",
     quickAnswer:
-      "Previewed is a browser-based 3D mockup tool covering App Store screenshots, social mockups and promo videos. Lite is free at 720p with a Creative Commons attribution requirement, Plus is $9.99 one-time capped at 10 lifetime exports, and Pro runs $19/mo.",
+      "Previewed is a browser-based 3D mockup tool covering App Store screenshots, social mockups and promo videos. Lite is free at 720p with a Creative Commons attribution requirement, Plus is $9.99 one-time capped at 10 lifetime exports, and Pro runs $19/mo billed $228 a year (pricing page, as of 2026-11-25).",
     switchSteps: [
       "Skip the template gallery — ShotStudio picks the personality preset from your app category instead.",
       "Upload the same three screens; theme and palette are sampled from them, so you don't rebuild your brand in an editor.",
@@ -77,11 +60,11 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
   shotbot: {
     anchor: "Shotbot alternatives",
     quickAnswer:
-      "Shotbot is a native iOS, macOS and visionOS app that frames screenshots through the Share Sheet, Shortcuts and iCloud sync, with caption guidance derived from top App Store listings. The free tier caps daily frames and the unlimited tier is an Apple in-app subscription.",
+      "Shotbot is a native iOS, macOS and visionOS app that frames screenshots in iPhone, iPad, Mac and Apple Watch mockups through its share extension, widgets and Shortcuts, and syncs its preferences over iCloud. The free tier caps daily frames and the unlimited tier is an Apple in-app subscription.",
     switchSteps: [
       "No daily frame cap to hit on submission night — one credit is one full set of three shots.",
       "Nothing syncs to iCloud: uploads pass through memory to the model and are never written to disk.",
-      "The headline is written for you from your pitch rather than picked from caption guidance.",
+      "A headline is written for you from your pitch; Shotbot frames the screenshot and leaves the copy to you.",
     ],
     categorySlugs: [
       "habit-tracker-apps",
@@ -140,7 +123,13 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
   },
 };
 
-export function competitorAnchor(slug: string, name: string): string {
+export function competitorAnchor({
+  slug,
+  name,
+}: {
+  slug: string;
+  name: string;
+}): string {
   return COMPETITOR_EDITORIAL[slug]?.anchor ?? `${name} alternatives`;
 }
 
