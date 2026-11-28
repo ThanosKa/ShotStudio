@@ -1,5 +1,10 @@
 import { and, asc, eq, lt } from "drizzle-orm";
-import { debit, InsufficientCreditsError, refund, UserNotFoundError } from "@/lib/credits";
+import {
+  debit,
+  InsufficientCreditsError,
+  refund,
+  UserNotFoundError,
+} from "@/lib/credits";
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
@@ -25,7 +30,9 @@ export type GenerationOutcome =
 
 const ALLOWED_SCREENSHOT_MIME = ["image/jpeg", "image/png"] as const;
 
-function isAllowedScreenshotMime(type: string): type is (typeof ALLOWED_SCREENSHOT_MIME)[number] {
+function isAllowedScreenshotMime(
+  type: string,
+): type is (typeof ALLOWED_SCREENSHOT_MIME)[number] {
   return ALLOWED_SCREENSHOT_MIME.some((allowed) => allowed === type);
 }
 const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024;
@@ -36,7 +43,10 @@ function validateScreenshots(
   for (let i = 0; i < files.length; i++) {
     const f = files[i];
     if (!isAllowedScreenshotMime(f.type)) {
-      return { kind: "invalid_input", message: "Screenshots must be JPEG or PNG." };
+      return {
+        kind: "invalid_input",
+        message: "Screenshots must be JPEG or PNG.",
+      };
     }
     if (f.size > MAX_SCREENSHOT_BYTES) {
       return {
@@ -52,7 +62,11 @@ async function debitAndStartGeneration(
   input: Omit<RunGenerationInput, "pitch" | "audience" | "screenshots">,
 ): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
-    await debit({ userId: input.userId, metadata: { reason: "generation" }, within: tx });
+    await debit({
+      userId: input.userId,
+      metadata: { reason: "generation" },
+      within: tx,
+    });
 
     const [row] = await tx
       .insert(generations)
@@ -73,7 +87,9 @@ async function markGenerationComplete(generationId: string) {
   await db
     .update(generations)
     .set({ status: "complete", completedAt: new Date() })
-    .where(and(eq(generations.id, generationId), eq(generations.status, "pending")));
+    .where(
+      and(eq(generations.id, generationId), eq(generations.status, "pending")),
+    );
 }
 
 async function failAndRefund({
@@ -93,7 +109,12 @@ async function failAndRefund({
         failureReason: failureReason.slice(0, 1000),
         completedAt: new Date(),
       })
-      .where(and(eq(generations.id, generation.id), eq(generations.status, "pending")))
+      .where(
+        and(
+          eq(generations.id, generation.id),
+          eq(generations.status, "pending"),
+        ),
+      )
       .returning({ id: generations.id });
     if (failed.length === 0) return false;
     await refund({
@@ -121,7 +142,9 @@ export async function refundAbandonedGenerations(
   const abandoned = await db
     .select({ id: generations.id, userId: generations.userId })
     .from(generations)
-    .where(and(eq(generations.status, "pending"), lt(generations.createdAt, cutoff)))
+    .where(
+      and(eq(generations.status, "pending"), lt(generations.createdAt, cutoff)),
+    )
     .orderBy(asc(generations.createdAt))
     .limit(SWEEP_BATCH);
 
@@ -135,7 +158,10 @@ export async function refundAbandonedGenerations(
       });
       if (done) refunded++;
     } catch (err) {
-      log.error({ err, generationId: generation.id }, "abandoned generation refund failed");
+      log.error(
+        { err, generationId: generation.id },
+        "abandoned generation refund failed",
+      );
     }
   }
   if (refunded > 0) log.warn({ refunded }, "refunded abandoned generations");
@@ -147,7 +173,9 @@ export async function refundAbandonedGenerations(
  * Refund on failure still happens when the visitor closes the tab mid-run.
  * Anything that outlives even that is caught by `refundAbandonedGenerations`.
  */
-export function runGeneration(input: RunGenerationInput): Promise<GenerationOutcome> {
+export function runGeneration(
+  input: RunGenerationInput,
+): Promise<GenerationOutcome> {
   const run = runGenerationToEnd(input);
   keepRequestAliveUntil(run);
   return run;

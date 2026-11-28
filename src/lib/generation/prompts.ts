@@ -12,8 +12,10 @@ export type ShotInput = {
 };
 
 const ROLE_INTENT: Record<ShotRole, string> = {
-  hero_feature: "the hook — lead with the single biggest outcome the app delivers",
-  differentiator: "the journey — show one specific action the app makes effortless",
+  hero_feature:
+    "the hook — lead with the single biggest outcome the app delivers",
+  differentiator:
+    "the journey — show one specific action the app makes effortless",
   another_feature: "the closer — supporting feature or moment of trust",
 };
 
@@ -23,7 +25,9 @@ function stripTrailingPunctuation(s: string): string {
 
 export function buildPrompt(input: ShotInput): string {
   const pitch = stripTrailingPunctuation(input.pitch);
-  const audience = input.audience ? stripTrailingPunctuation(input.audience) : undefined;
+  const audience = input.audience
+    ? stripTrailingPunctuation(input.audience)
+    : undefined;
   const lines = [
     `App Store screenshot for "${input.appName}" (${input.category}).`,
     `Shot role: ${input.role} — ${ROLE_INTENT[input.role]}.`,

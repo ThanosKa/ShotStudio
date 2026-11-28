@@ -33,7 +33,9 @@ export default function GlobalError({
             Something went wrong
           </h1>
           <p style={{ fontSize: 14, color: "#666", marginBottom: 24 }}>
-            {error.digest ? `Reference: ${error.digest}` : "An unexpected error occurred."}
+            {error.digest
+              ? `Reference: ${error.digest}`
+              : "An unexpected error occurred."}
           </p>
           <button
             onClick={() => unstable_retry()}

@@ -24,14 +24,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "Show one personal-record moment, not the entire workout history dashboard.",
       "Lead with a body in motion or a streak count — visual proof of momentum.",
-      "Headline copy that promises a specific outcome (\"Run your first 5K in 8 weeks\"), not a feature (\"Track runs\").",
+      'Headline copy that promises a specific outcome ("Run your first 5K in 8 weeks"), not a feature ("Track runs").',
     ],
     whatHurts: [
       "Stock photos of athletes — your real users can tell within a glance.",
       "Five charts on one screen — looks like spreadsheets, not progress.",
-      "Generic motivational copy (\"Achieve your goals\") that any app could use.",
+      'Generic motivational copy ("Achieve your goals") that any app could use.',
     ],
-    pitchExample: "A running coach in your pocket that builds a personal plan from your last three runs.",
+    pitchExample:
+      "A running coach in your pocket that builds a personal plan from your last three runs.",
     faq: [
       {
         q: "Do fitness app screenshots need to show real workout data?",
@@ -56,14 +57,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One hero number — net worth, balance, or last-month gain — at a size you can read across the room.",
       "A single chart with one line, not three overlapping series with a legend nobody will study.",
-      "Context phrasing that translates the number (\"+$1,240 vs last month\") so non-finance users get it instantly.",
+      'Context phrasing that translates the number ("+$1,240 vs last month") so non-finance users get it instantly.',
     ],
     whatHurts: [
       "Tables with more than 4 rows — the App Store carousel renders too small to read them.",
-      "Stock-image \"diverse hands holding phone\" photos that signal generic fintech.",
+      'Stock-image "diverse hands holding phone" photos that signal generic fintech.',
       "Compliance disclaimers in the screenshot itself — they belong in the app, not the listing.",
     ],
-    pitchExample: "Net worth tracker that connects every account once and forecasts next month automatically.",
+    pitchExample:
+      "Net worth tracker that connects every account once and forecasts next month automatically.",
     faq: [
       {
         q: "Can I show fake money amounts in finance app screenshots?",
@@ -84,18 +86,19 @@ export const CATEGORIES: Category[] = [
     name: "Productivity apps",
     noun: "productivity apps",
     presetId: "minimal",
-    lead: "Productivity is the most crowded category on the App Store. Anything generic disappears. The winning shots are obsessively specific — one feature, one workflow, one obvious win — rendered with so much whitespace that the user understands the app is calm. The instinct to show \"everything the app can do\" is the single biggest reason indie productivity apps fail in the carousel.",
+    lead: 'Productivity is the most crowded category on the App Store. Anything generic disappears. The winning shots are obsessively specific — one feature, one workflow, one obvious win — rendered with so much whitespace that the user understands the app is calm. The instinct to show "everything the app can do" is the single biggest reason indie productivity apps fail in the carousel.',
     whatConverts: [
       "One workflow rendered in detail — a single list, a single capture flow, a single review screen.",
       "Mostly whitespace, with the type doing the heavy lifting (your typeface IS the brand).",
-      "A headline that names the daily moment (\"Plan tomorrow in 90 seconds\"), not the feature (\"Task list\").",
+      'A headline that names the daily moment ("Plan tomorrow in 90 seconds"), not the feature ("Task list").',
     ],
     whatHurts: [
-      "Marquee feature lists — \"Tasks · Notes · Calendar · Goals · Habits\" — make you look unfocused.",
+      'Marquee feature lists — "Tasks · Notes · Calendar · Goals · Habits" — make you look unfocused.',
       "Multiple panels squeezed into one screen to prove depth — readers see clutter, not power.",
       "Stock illustrations of people at desks — they signal SaaS template, not indie craft.",
     ],
-    pitchExample: "One opinionated list that captures in seconds and reviews itself every Sunday.",
+    pitchExample:
+      "One opinionated list that captures in seconds and reviews itself every Sunday.",
     faq: [
       {
         q: "Should productivity app screenshots show the empty state or a populated one?",
@@ -119,15 +122,16 @@ export const CATEGORIES: Category[] = [
     lead: "Indie game screenshots are a different game (sorry) from utility apps. Players are scrolling fast and scanning for energy, character, and a hook — not a feature list. The hero shot needs to communicate the genre and the vibe in 200ms. Saturated solids, oversized type, and a hint of motion read better than any in-game render at thumbnail size, especially for casual and puzzle titles where the actual gameplay is hard to summarize visually.",
     whatConverts: [
       "Genre + vibe legible at thumbnail size — a player should know it's a puzzle, runner, or RPG without reading anything.",
-      "Oversized headline copy with one verb-driven hook (\"Smash to survive\", \"Match. Chain. Win.\")",
+      'Oversized headline copy with one verb-driven hook ("Smash to survive", "Match. Chain. Win.")',
       "Character-forward art on the hero — a face or a creature beats abstract gameplay almost always.",
     ],
     whatHurts: [
       "In-game UI screenshots with HUDs, health bars, and currency icons — players ignore them on the listing.",
-      "Tutorial language (\"Tap to jump\") — the listing isn't onboarding.",
+      'Tutorial language ("Tap to jump") — the listing isn\'t onboarding.',
       "Muted indie palettes that lose to App Store carousel competitors with brighter art.",
     ],
-    pitchExample: "Tap-to-survive arcade game where every level is a 30-second adrenaline shot.",
+    pitchExample:
+      "Tap-to-survive arcade game where every level is a 30-second adrenaline shot.",
     faq: [
       {
         q: "Should indie game screenshots include actual gameplay or stylized art?",
@@ -148,18 +152,19 @@ export const CATEGORIES: Category[] = [
     name: "Developer tools",
     noun: "developer tools",
     presetId: "professional",
-    lead: "Developer-tool screenshots are sold to developers, who are the most cynical screenshot audience on the App Store. Stock photography is instant tune-out. Generic productivity tropes (\"Boost your workflow\") are instant tune-out. What works is real-looking code, real-looking UI chrome, and one specific capability that a senior engineer actually wants. Dark mode is table stakes — most dev tools are used in dark mode and the buyer expects to see it.",
+    lead: 'Developer-tool screenshots are sold to developers, who are the most cynical screenshot audience on the App Store. Stock photography is instant tune-out. Generic productivity tropes ("Boost your workflow") are instant tune-out. What works is real-looking code, real-looking UI chrome, and one specific capability that a senior engineer actually wants. Dark mode is table stakes — most dev tools are used in dark mode and the buyer expects to see it.',
     whatConverts: [
       "Real-looking code or UI in the screenshot — syntax highlighting, monospace fonts, plausible variable names.",
       "One specific capability per shot — diff viewer, query plan, terminal output — not a marketing collage.",
-      "Headline copy a senior engineer would actually say (\"Postgres queries that read themselves\"), not VC pitch language.",
+      'Headline copy a senior engineer would actually say ("Postgres queries that read themselves"), not VC pitch language.',
     ],
     whatHurts: [
       "Stock photos of laptops on coffee tables — read as parody by the buyer.",
-      "\"AI-powered\" in the headline without saying what the AI does.",
+      '"AI-powered" in the headline without saying what the AI does.',
       "Light-mode hero on a dev tool — visually correct sometimes, but signals consumer product, not developer product.",
     ],
-    pitchExample: "Inline EXPLAIN for Postgres queries in your editor, with diff between two query plans.",
+    pitchExample:
+      "Inline EXPLAIN for Postgres queries in your editor, with diff between two query plans.",
     faq: [
       {
         q: "Should dev-tool screenshots show real customer data or sample data?",
@@ -183,15 +188,16 @@ export const CATEGORIES: Category[] = [
     lead: "Meditation apps compete on calm, not features. The screenshot has to make someone scrolling at 11pm feel something quieter than the feed they came from. Soft gradients, breathable type, and a single image of stillness do the work. The instinct to list every meditation length, instructor, or category is the killer — meditation apps that lead with a long menu look like work.",
     whatConverts: [
       "One stillness image — a slow breath, a sunrise, a single object — instead of a session list.",
-      "A headline that promises a feeling, not a feature (\"Sleep deeper\", not \"600+ guided sessions\").",
+      'A headline that promises a feeling, not a feature ("Sleep deeper", not "600+ guided sessions").',
       "Pastel gradients that feel pre-dawn, not pre-school — soft warmth, low contrast.",
     ],
     whatHurts: [
-      "Long lists of session titles in the hero — they read as \"more work I have to choose between.\"",
+      'Long lists of session titles in the hero — they read as "more work I have to choose between."',
       "Stock photos of people meditating cross-legged — instant generic-wellness vibe.",
       "High-contrast hard edges — the entire visual category is about softness.",
     ],
-    pitchExample: "A 5-minute breath that ends every workday before it follows you home.",
+    pitchExample:
+      "A 5-minute breath that ends every workday before it follows you home.",
     faq: [
       {
         q: "Should meditation app screenshots show a person or a scene?",
@@ -214,20 +220,21 @@ export const CATEGORIES: Category[] = [
     presetId: "professional",
     lead: "Budgeting apps live in the same world as finance apps but talk to a different buyer. Where finance apps signal premium-and-aspirational, budgeting apps need to signal in-control-and-honest. The screenshot has to feel like the app would tell you the truth about your spending without judging you. One overspend chart, one envelope total, one savings line — that's the entire job.",
     whatConverts: [
-      "One specific category overspend (\"Eating out: $312 / $200\") that names the buyer's actual life.",
+      'One specific category overspend ("Eating out: $312 / $200") that names the buyer\'s actual life.',
       "Envelopes, categories, or buckets — visual metaphors that translate budgeting in 200ms.",
       "A clear monthly view at the top — the buyer wants to see the shape of the month, not yesterday.",
     ],
     whatHurts: [
       "Spreadsheet-looking transaction lists — the buyer left a spreadsheet to find your app.",
-      "\"AI-powered insights\" without showing what the AI actually flagged.",
-      "Aspirational stock photos of \"financial freedom\" — read as MLM.",
+      '"AI-powered insights" without showing what the AI actually flagged.',
+      'Aspirational stock photos of "financial freedom" — read as MLM.',
     ],
-    pitchExample: "Honest budgeting in envelopes — see what's left, not what's gone.",
+    pitchExample:
+      "Honest budgeting in envelopes — see what's left, not what's gone.",
     faq: [
       {
         q: "Should budgeting app screenshots show negative balances or only successes?",
-        a: "Show one of each. A controlled overspend (\"Eating out is over\") with a recovery path next to it tells the truth and makes the app feel useful. All-green screenshots feel like a demo, not a tool.",
+        a: 'Show one of each. A controlled overspend ("Eating out is over") with a recovery path next to it tells the truth and makes the app feel useful. All-green screenshots feel like a demo, not a tool.',
       },
       {
         q: "How specific should the dollar amounts be?",
@@ -235,7 +242,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "Does ShotStudio handle the App Store Connect screenshot spec for budgeting apps?",
-        a: "Yes — every output is 1290×2796, sRGB, no transparency, regardless of category. That's one of Apple's accepted sizes for the 6.9\" iPhone display; with a 6.9\" set, Apple does not require a separate 6.5\" set.",
+        a: 'Yes — every output is 1290×2796, sRGB, no transparency, regardless of category. That\'s one of Apple\'s accepted sizes for the 6.9" iPhone display; with a 6.9" set, Apple does not require a separate 6.5" set.',
       },
     ],
   },
@@ -248,14 +255,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A single, real-feeling note — paragraphs and bullets mixed, not a perfectly clean outline.",
       "Capture flow shown in detail — the moment of writing, not the library afterward.",
-      "Headline copy that admits the truth (\"For thinking, not filing\") instead of feature-listing.",
+      'Headline copy that admits the truth ("For thinking, not filing") instead of feature-listing.',
     ],
     whatHurts: [
       "Library views with 47 perfectly-titled notes — feels like a marketing demo.",
       "Lorem ipsum or obviously fake content in the note body — every reader can spot it.",
       "Markdown syntax visible in the hero — kills the magic for non-developer buyers.",
     ],
-    pitchExample: "A single notebook for thinking — capture in seconds, find by what you remember.",
+    pitchExample:
+      "A single notebook for thinking — capture in seconds, find by what you remember.",
     faq: [
       {
         q: "Should note-taking app screenshots show formatting or plain text?",
@@ -312,14 +320,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One micro-interaction visible — a reaction, a typing dots, a new-message badge — that proves the app is in motion.",
       "A two-person interaction in the hero, even if just message bubbles, beats a feed of strangers.",
-      "Headline copy that names the feeling, not the feature (\"Stay close to the 8 people who matter\").",
+      'Headline copy that names the feeling, not the feature ("Stay close to the 8 people who matter").',
     ],
     whatHurts: [
       "Feed mockups with stock-model avatars — reads as anyone-could-build-this.",
       "Empty-state screens — communicate loneliness instead of community.",
-      "Buzz language (\"Connect, share, engage\") — every social pitch deck of the last decade.",
+      'Buzz language ("Connect, share, engage") — every social pitch deck of the last decade.',
     ],
-    pitchExample: "A small-circle social app for the 12 people you actually want updates from.",
+    pitchExample:
+      "A small-circle social app for the 12 people you actually want updates from.",
     faq: [
       {
         q: "Can social-app screenshots show real user names and avatars?",
@@ -344,14 +353,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One profile card and one message bubble — the two moments every dating buyer is imagining.",
       "Warm, low-contrast palettes that read as evening and intimate, not clinical app-grid.",
-      "Headline copy that names the outcome (\"Meet people who actually reply\"), not the mechanic (\"Swipe to match\").",
+      'Headline copy that names the outcome ("Meet people who actually reply"), not the mechanic ("Swipe to match").',
     ],
     whatHurts: [
       "Stock-model headshots in the profile mockups — the most-spotted fake in the entire category.",
       "A grid of dozens of faces — reads as a meat-market, not a meaningful connection.",
-      "Generic romance clichés (\"Find your soulmate\") that any of 400 dating apps could run.",
+      'Generic romance clichés ("Find your soulmate") that any of 400 dating apps could run.',
     ],
-    pitchExample: "A slower dating app where you match on one shared interest, not on a face.",
+    pitchExample:
+      "A slower dating app where you match on one shared interest, not on a face.",
     faq: [
       {
         q: "Can dating-app screenshots use real user profiles?",
@@ -383,7 +393,8 @@ export const CATEGORIES: Category[] = [
       "Lorem-ipsum product names and $0.00 prices — every buyer spots the placeholder.",
       "Five payment-method badges crammed in — trust signals belong at checkout, not the listing.",
     ],
-    pitchExample: "A one-tap shopping app for independent makers — checkout before you change your mind.",
+    pitchExample:
+      "A one-tap shopping app for independent makers — checkout before you change your mind.",
     faq: [
       {
         q: "Should ecommerce screenshots show real products or mockups?",
@@ -404,18 +415,19 @@ export const CATEGORIES: Category[] = [
     name: "AI apps",
     noun: "AI apps",
     presetId: "bold",
-    lead: "AI-app screenshots have a unique problem: the magic happens in a model the user can't see, so the screenshot has to show the before and the after. The winning shots prove a transformation — a prompt and its result, a messy input and a clean output — instead of bragging \"AI-powered\" in the headline. Buyers have been burned by AI vaporware; the screenshot has to demonstrate, not promise.",
+    lead: 'AI-app screenshots have a unique problem: the magic happens in a model the user can\'t see, so the screenshot has to show the before and the after. The winning shots prove a transformation — a prompt and its result, a messy input and a clean output — instead of bragging "AI-powered" in the headline. Buyers have been burned by AI vaporware; the screenshot has to demonstrate, not promise.',
     whatConverts: [
       "A visible input-to-output transformation — show the prompt and the result in one frame.",
-      "A specific, believable result, not a hand-wavy \"AI does everything\" collage.",
-      "Headline copy that says what the AI does (\"Turn voice notes into clean docs\"), never just \"AI-powered\".",
+      'A specific, believable result, not a hand-wavy "AI does everything" collage.',
+      'Headline copy that says what the AI does ("Turn voice notes into clean docs"), never just "AI-powered".',
     ],
     whatHurts: [
-      "\"AI-powered\" or \"GPT-4\" in the headline with no demonstration of the actual output.",
+      '"AI-powered" or "GPT-4" in the headline with no demonstration of the actual output.',
       "Glowing-orb / neural-network stock graphics — the universal signal of an AI app with nothing to show.",
       "An empty chat box as the hero — proves nothing about what the model can do.",
     ],
-    pitchExample: "An AI app that turns a 30-minute voice memo into a clean, structured doc.",
+    pitchExample:
+      "An AI app that turns a 30-minute voice memo into a clean, structured doc.",
     faq: [
       {
         q: "Should AI-app screenshots show the actual model output?",
@@ -423,7 +435,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "How do I avoid looking like generic AI vaporware?",
-        a: "Show one specific transformation instead of claiming broad intelligence. \"Voice memo in, structured doc out\" beats \"powered by advanced AI\" every time. Concrete beats impressive.",
+        a: 'Show one specific transformation instead of claiming broad intelligence. "Voice memo in, structured doc out" beats "powered by advanced AI" every time. Concrete beats impressive.',
       },
       {
         q: "Why Bold for AI apps?",
@@ -438,8 +450,8 @@ export const CATEGORIES: Category[] = [
     presetId: "friendly",
     lead: "Kids-app screenshots have two audiences at once: the child who'll use it and the parent who'll buy it. The art has to be bright, rounded, and obviously playful for the kid, while the headline reassures the parent it's safe, ad-free, and educational. Apple's Kids Category has its own review rules, and the screenshots are scrutinized harder than almost any other category — playful but trustworthy is the whole brief.",
     whatConverts: [
-      "Bright, rounded, character-forward art that a four-year-old recognizes as \"for me\".",
-      "One parent-reassuring signal — \"No ads. No in-app purchases.\" — somewhere in the set.",
+      'Bright, rounded, character-forward art that a four-year-old recognizes as "for me".',
+      'One parent-reassuring signal — "No ads. No in-app purchases." — somewhere in the set.',
       "A single clear activity per shot (one game, one story, one drawing) instead of a busy menu.",
     ],
     whatHurts: [
@@ -447,7 +459,8 @@ export const CATEGORIES: Category[] = [
       "Any hint of ads, leaderboards, or social features — instant parent distrust in the Kids Category.",
       "Muted, sophisticated palettes — they read as an adult app, not a children's one.",
     ],
-    pitchExample: "An ad-free phonics game where kids read their first 50 words by drawing them.",
+    pitchExample:
+      "An ad-free phonics game where kids read their first 50 words by drawing them.",
     faq: [
       {
         q: "Are there special screenshot rules for the App Store Kids Category?",
@@ -472,14 +485,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One aspirational place or map on the hero — sell the trip, not the booking form.",
       "A real-feeling itinerary or day plan that shows the app does the boring logistics for you.",
-      "Headline copy naming the dream (\"Plan a week in Lisbon in ten minutes\"), not the feature (\"Itinerary builder\").",
+      'Headline copy naming the dream ("Plan a week in Lisbon in ten minutes"), not the feature ("Itinerary builder").',
     ],
     whatHurts: [
       "Generic globe / airplane-window stock photos — the most overused images in the category.",
       "A dense booking form as the hero — kills the daydream before it starts.",
       "Pin-covered maps with no legible plan — looks chaotic, not like a curated trip.",
     ],
-    pitchExample: "A travel app that turns a city and three dates into a walkable day-by-day plan.",
+    pitchExample:
+      "A travel app that turns a city and three dates into a walkable day-by-day plan.",
     faq: [
       {
         q: "Should travel-app screenshots show real destinations?",
@@ -503,15 +517,16 @@ export const CATEGORIES: Category[] = [
     lead: "Food-delivery screenshots have to make someone hungry in the carousel. The hero shot is a craving trigger — one great-looking dish, big — followed by proof the app gets it to your door fast. Speed and appetite are the two levers; everything else (filters, payment, ratings) is secondary. The fastest way to fail is a screenshot full of restaurant-list rows that look like every other delivery app.",
     whatConverts: [
       "One mouth-watering hero dish, oversized — appetite is the first conversion lever.",
-      "A clear speed signal — an ETA, a live-tracking map, a \"30 min\" badge — as the second shot.",
-      "Headline copy that names the craving moment (\"Dinner, decided, in two taps\"), not the catalog.",
+      'A clear speed signal — an ETA, a live-tracking map, a "30 min" badge — as the second shot.',
+      'Headline copy that names the craving moment ("Dinner, decided, in two taps"), not the catalog.',
     ],
     whatHurts: [
       "Endless restaurant-list rows as the hero — indistinguishable from every competitor.",
       "Low-quality or generic food photos — appetite collapses instantly on a bad dish shot.",
       "Burying the delivery speed — for this category, speed is half the value proposition.",
     ],
-    pitchExample: "A food app that learns your taste and orders dinner before you finish deciding.",
+    pitchExample:
+      "A food app that learns your taste and orders dinner before you finish deciding.",
     faq: [
       {
         q: "Should food-delivery screenshots show real restaurant menus?",
@@ -536,14 +551,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One clear lesson or concept in detail — the smallest satisfying unit of learning.",
       "A visible progress signal — a completed module, a skill bar, a streak — that proves momentum.",
-      "Headline copy promising the outcome (\"Understand statistics in a week\"), not the syllabus.",
+      'Headline copy promising the outcome ("Understand statistics in a week"), not the syllabus.',
     ],
     whatHurts: [
       "Full curriculum trees showing 40 lessons — read as a workload, not a win.",
       "Stock photos of graduation caps, chalkboards, or apples — category-wide clichés.",
       "Dense text-heavy lesson screens — the buyer fears exactly this kind of overload.",
     ],
-    pitchExample: "A learning app that teaches one hard idea per day in a five-minute lesson.",
+    pitchExample:
+      "A learning app that teaches one hard idea per day in a five-minute lesson.",
     faq: [
       {
         q: "Should education-app screenshots show the lesson content or the dashboard?",
@@ -568,14 +584,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A visible streak — a chain of days, a calendar of completions — as the hero's emotional payload.",
       "One habit shown being completed, with the satisfying check or fill animation implied.",
-      "Headline copy naming the identity shift (\"Become the person who runs every morning\"), not the feature.",
+      'Headline copy naming the identity shift ("Become the person who runs every morning"), not the feature.',
     ],
     whatHurts: [
       "Analytics dashboards with charts — they're a secondary feature, not the emotional hook.",
       "A long list of trackable habits in the hero — reads as more obligations, not progress.",
-      "Guilt-based copy (\"Don't break the chain\") — the category has moved toward encouragement, not shame.",
+      'Guilt-based copy ("Don\'t break the chain") — the category has moved toward encouragement, not shame.',
     ],
-    pitchExample: "A habit app that celebrates the streak instead of guilting you when you miss.",
+    pitchExample:
+      "A habit app that celebrates the streak instead of guilting you when you miss.",
     faq: [
       {
         q: "Should habit-tracker screenshots show many habits or one?",
@@ -600,18 +617,19 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A clear before/after — the single most persuasive shot type this category has.",
       "One stunning finished edit on the hero, full-bleed, so the result is the first thing seen.",
-      "Headline copy promising the transformation (\"Make every photo look shot on film\"), not the toolset.",
+      'Headline copy promising the transformation ("Make every photo look shot on film"), not the toolset.',
     ],
     whatHurts: [
       "Toolbar-and-slider screenshots as the hero — proves the work, not the payoff.",
       "Over-processed, obviously-fake edits — the buyer wants believable magic, not Instagram-circa-2012.",
       "A grid of filter thumbnails — reads as feature inventory, not as a result worth wanting.",
     ],
-    pitchExample: "A photo editor with one slider that makes any snapshot look shot on 35mm film.",
+    pitchExample:
+      "A photo editor with one slider that makes any snapshot look shot on 35mm film.",
     faq: [
       {
         q: "Should photo-editing screenshots use before/after comparisons?",
-        a: "Yes — before/after is the highest-converting shot type in this category. Show a believable flat input and a striking finished output. Just keep the \"after\" achievable so buyers aren't disappointed by their own results.",
+        a: 'Yes — before/after is the highest-converting shot type in this category. Show a believable flat input and a striking finished output. Just keep the "after" achievable so buyers aren\'t disappointed by their own results.',
       },
       {
         q: "Should I show the editing tools at all?",
@@ -632,14 +650,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A now-playing screen with strong album art or a living waveform — sound made visible.",
       "One mood established instantly through color and motion — energetic, mellow, focused.",
-      "Headline copy naming the moment (\"Your morning, scored\"), not the spec (\"Lossless audio\").",
+      'Headline copy naming the moment ("Your morning, scored"), not the spec ("Lossless audio").',
     ],
     whatHurts: [
       "Library-list screenshots as the hero — read as a database, not a feeling.",
       "Tiny EQ sliders and settings panels — audiophile features belong on a secondary shot.",
       "Generic headphone / soundwave stock graphics — the category's most tired visual.",
     ],
-    pitchExample: "A music app that builds a focus mix from the BPM of your last good work session.",
+    pitchExample:
+      "A music app that builds a focus mix from the BPM of your last good work session.",
     faq: [
       {
         q: "Should music-app screenshots show the now-playing screen or the library?",
@@ -664,14 +683,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A clean now-playing screen — episode art, simple transport, generous whitespace.",
       "One smart differentiator shown clearly — transcript, smart speed, or chapter navigation.",
-      "Headline copy that names the upgrade (\"Finally, a player that remembers where you stopped\").",
+      'Headline copy that names the upgrade ("Finally, a player that remembers where you stopped").',
     ],
     whatHurts: [
       "Dense subscription-list grids as the hero — reads as a directory, not a player.",
       "A row of ten playback-setting toggles — power features, but they clutter the hero.",
       "Generic microphone / headphone stock imagery — the whole category overuses it.",
     ],
-    pitchExample: "A podcast player that auto-skips ads and keeps a searchable transcript of every episode.",
+    pitchExample:
+      "A podcast player that auto-skips ads and keeps a searchable transcript of every episode.",
     faq: [
       {
         q: "Should podcast-app screenshots show the player or the discovery feed?",
@@ -696,14 +716,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One portfolio value, large and legible, with a single clean chart — clarity reads as credibility.",
       "A restrained, premium-dark palette with one accent — signals a serious product, not a meme.",
-      "Headline copy that's specific and calm (\"Track every wallet in one place\"), never hype.",
+      'Headline copy that\'s specific and calm ("Track every wallet in one place"), never hype.',
     ],
     whatHurts: [
       "Rocket / moon / lambo imagery and gradients — instant signal of a low-trust project.",
       "Walls of tiny coin tickers and percentages — noise that buries the one number that matters.",
-      "\"100x\" or guaranteed-return language — a compliance risk and a credibility killer.",
+      '"100x" or guaranteed-return language — a compliance risk and a credibility killer.',
     ],
-    pitchExample: "A crypto tracker that shows your real cost basis across every wallet and exchange.",
+    pitchExample:
+      "A crypto tracker that shows your real cost basis across every wallet and exchange.",
     faq: [
       {
         q: "Can crypto-app screenshots show portfolio values and returns?",
@@ -728,14 +749,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A dark, soft, low-contrast hero that literally looks like winding down for the night.",
       "One sleep feature shown calmly — a soundscape, a wind-down timer, a gentle wake-up.",
-      "Headline copy that promises rest (\"Fall asleep without your phone\"), not screen time.",
+      'Headline copy that promises rest ("Fall asleep without your phone"), not screen time.',
     ],
     whatHurts: [
       "Bright white screens — physically wrong for the moment the buyer is in.",
       "Busy dashboards of sleep stats — analytics belong on a secondary shot, if at all.",
       "Stock photos of people sleeping in perfect beds — generic-wellness cliché.",
     ],
-    pitchExample: "A sleep app that fades out a story and your screen together so you actually drift off.",
+    pitchExample:
+      "A sleep app that fades out a story and your screen together so you actually drift off.",
     faq: [
       {
         q: "Should sleep-app screenshots show sleep tracking data?",
@@ -756,18 +778,19 @@ export const CATEGORIES: Category[] = [
     name: "Recipe apps",
     noun: "recipe apps",
     presetId: "friendly",
-    lead: "Recipe-app screenshots win on appetite and approachability. The hero is a beautiful finished dish; the second shot proves the app makes cooking it feel doable — clear steps, a sane ingredient list, no nine-paragraph life story before the recipe. The category buyer is hungry and slightly intimidated, so the screenshots have to say \"you can make this\" as loudly as \"this looks delicious.\"",
+    lead: 'Recipe-app screenshots win on appetite and approachability. The hero is a beautiful finished dish; the second shot proves the app makes cooking it feel doable — clear steps, a sane ingredient list, no nine-paragraph life story before the recipe. The category buyer is hungry and slightly intimidated, so the screenshots have to say "you can make this" as loudly as "this looks delicious."',
     whatConverts: [
       "One gorgeous finished dish on the hero — appetite gets the tap.",
       "A clean step-by-step or ingredient view that makes the cooking feel achievable.",
-      "Headline copy that lowers the bar (\"Dinner in 6 ingredients\"), not a feature list.",
+      'Headline copy that lowers the bar ("Dinner in 6 ingredients"), not a feature list.',
     ],
     whatHurts: [
       "Cluttered recipe-feed grids as the hero — reads as a search engine, not a cookbook.",
       "Wall-of-text recipe screens with a life-story intro — the exact thing the buyer hates online.",
       "Dim, unappetizing food photos — appetite is the whole conversion lever here.",
     ],
-    pitchExample: "A recipe app that turns whatever's in your fridge into a dinner in five steps.",
+    pitchExample:
+      "A recipe app that turns whatever's in your fridge into a dinner in five steps.",
     faq: [
       {
         q: "Should recipe-app screenshots show the dish or the instructions?",
@@ -792,14 +815,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A single glanceable hero — today's weather as a designed, beautiful object.",
       "One clear differentiator shown — minute-by-minute rain, a gorgeous radar, an air-quality read.",
-      "Headline copy that names the upgrade (\"Know exactly when the rain starts\"), not \"forecast\".",
+      'Headline copy that names the upgrade ("Know exactly when the rain starts"), not "forecast".',
     ],
     whatHurts: [
       "Data-dense panels with twelve metrics — indistinguishable from the free default app.",
       "Generic sun/cloud clip-art icons — the category drowns in them.",
       "Ten-day forecast rows as the hero — every weather app has these; they don't differentiate.",
     ],
-    pitchExample: "A weather app that tells you the exact minute rain will start at your address.",
+    pitchExample:
+      "A weather app that tells you the exact minute rain will start at your address.",
     faq: [
       {
         q: "How do I differentiate a weather app in screenshots when iOS Weather is free?",
@@ -824,14 +848,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One real-feeling entry — a few honest, imperfect lines, not a polished paragraph.",
       "A calm, spacious layout that signals the app is a private, unhurried space.",
-      "Headline copy that names the feeling (\"A quiet place to think out loud\"), not the feature.",
+      'Headline copy that names the feeling ("A quiet place to think out loud"), not the feature.',
     ],
     whatHurts: [
       "Streak counters and badges in the hero — gamification undercuts the reflective mood.",
       "Lorem-ipsum or obviously fake entries — readers feel the inauthenticity instantly.",
       "Cluttered prompts and templates everywhere — reads as work, not reflection.",
     ],
-    pitchExample: "A journaling app that asks one good question a day and remembers your answers.",
+    pitchExample:
+      "A journaling app that asks one good question a day and remembers your answers.",
     faq: [
       {
         q: "Should journaling-app screenshots show real entries?",
@@ -856,18 +881,19 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One clean today-view or project — a single workflow shown end to end.",
       "A satisfying moment of completion — a checked task, an emptied inbox, a cleared day.",
-      "Headline copy that names the relief (\"Know what to do next, always\"), not the feature matrix.",
+      'Headline copy that names the relief ("Know what to do next, always"), not the feature matrix.',
     ],
     whatHurts: [
       "Kanban + calendar + list + timeline crammed into one shot to prove power — reads as overwhelm.",
       "Dense feature-comparison-style screens — the buyer left a complicated tool to escape exactly this.",
       "Stock illustrations of busy office teams — signals enterprise SaaS, not a focused personal tool.",
     ],
-    pitchExample: "A task app that shows you only today, so you stop drowning in your own backlog.",
+    pitchExample:
+      "A task app that shows you only today, so you stop drowning in your own backlog.",
     faq: [
       {
         q: "How do I differentiate a task app in a crowded category?",
-        a: "Show one opinionated workflow beautifully instead of proving breadth. Buyers are fleeing bloated tools — the differentiator that converts is a clear, calm view that makes \"what do I do next\" obvious.",
+        a: 'Show one opinionated workflow beautifully instead of proving breadth. Buyers are fleeing bloated tools — the differentiator that converts is a clear, calm view that makes "what do I do next" obvious.',
       },
       {
         q: "Should I show multiple views (board, calendar, list) in screenshots?",
@@ -886,16 +912,17 @@ export const CATEGORIES: Category[] = [
     presetId: "professional",
     lead: "Health-tracking screenshots have to make personal data feel clear and trustworthy without tipping into clinical or alarming. The hero shows one meaningful metric and what it means — a resting heart rate with context, a trend that's improving — rendered calmly. The category buyer wants to feel informed and in control, not diagnosed, so restraint and a single clear reading beat a dashboard of every available number.",
     whatConverts: [
-      "One meaningful metric with plain-language context (\"Resting HR: 58 · better than last month\").",
+      'One meaningful metric with plain-language context ("Resting HR: 58 · better than last month").',
       "A clean trend line that shows direction, not a wall of overlapping medical charts.",
-      "Headline copy framing empowerment (\"Understand your body's patterns\"), not diagnosis.",
+      'Headline copy framing empowerment ("Understand your body\'s patterns"), not diagnosis.',
     ],
     whatHurts: [
       "Dashboards crammed with every available metric — reads as overwhelming and clinical.",
       "Alarming red warnings or fake medical alerts — frightens buyers and risks App Review scrutiny.",
       "Stock photos of stethoscopes or lab coats — signals clinical software, not a personal tool.",
     ],
-    pitchExample: "A health app that turns your wearable data into one plain-English insight a day.",
+    pitchExample:
+      "A health app that turns your wearable data into one plain-English insight a day.",
     faq: [
       {
         q: "Can health-tracking screenshots show medical-looking data?",
@@ -920,14 +947,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One stunning property photo in a clean listing layout — big image, clear price.",
       "One differentiator shown — instant alerts, a map view, a clear affordability estimate.",
-      "Headline copy naming the win (\"Be first to see new listings in your block\"), not \"property search\".",
+      'Headline copy naming the win ("Be first to see new listings in your block"), not "property search".',
     ],
     whatHurts: [
       "Cramped thumbnail result-lists as the hero — indistinguishable from every property portal.",
       "Low-quality or generic house stock photos — the listing photo IS the conversion lever.",
       "Dense filter panels in the hero — search controls belong behind the beautiful listing, not in front.",
     ],
-    pitchExample: "A real estate app that texts you the second a place in your budget hits your street.",
+    pitchExample:
+      "A real estate app that texts you the second a place in your budget hits your street.",
     faq: [
       {
         q: "Should real-estate screenshots show real listings?",
@@ -952,14 +980,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One clean, scannable list with items grouped sensibly (by aisle or category).",
       "A fast-add or shared-list moment shown — the everyday stickiness of the app.",
-      "Headline copy naming the upgrade (\"A grocery list you actually share\"), not a feature dump.",
+      'Headline copy naming the upgrade ("A grocery list you actually share"), not a feature dump.',
     ],
     whatHurts: [
       "Cluttered screens mixing recipes, budgets, and pantry tracking — buries the core list.",
       "A blank empty-state list as the hero — shows nothing about why the app is better.",
       "Generic shopping-cart / basket stock icons — adds nothing the buyer needs to see.",
     ],
-    pitchExample: "A shared grocery list that auto-sorts by aisle so two people shop in half the time.",
+    pitchExample:
+      "A shared grocery list that auto-sorts by aisle so two people shop in half the time.",
     faq: [
       {
         q: "Should shopping-list screenshots show a full or empty list?",
@@ -980,26 +1009,27 @@ export const CATEGORIES: Category[] = [
     name: "VPN apps",
     noun: "VPN apps",
     presetId: "professional",
-    lead: "VPN-app screenshots sell trust and simplicity at once. The buyer wants one big reassuring \"Connected\" state and a sense that privacy is one tap away — not a control panel of protocols and ports. The category is crowded and full of sketchy free apps, so a clean, confident, premium-feeling screenshot is itself a credibility signal. Lead with the calm of being protected, prove with one concrete capability.",
+    lead: 'VPN-app screenshots sell trust and simplicity at once. The buyer wants one big reassuring "Connected" state and a sense that privacy is one tap away — not a control panel of protocols and ports. The category is crowded and full of sketchy free apps, so a clean, confident, premium-feeling screenshot is itself a credibility signal. Lead with the calm of being protected, prove with one concrete capability.',
     whatConverts: [
-      "One big, reassuring connection state — a clear \"Protected\" moment, one tap from off.",
+      'One big, reassuring connection state — a clear "Protected" moment, one tap from off.',
       "A simple server/location picker that looks effortless, not like network administration.",
-      "Headline copy naming the outcome (\"Private browsing, one tap away\"), not protocol specs.",
+      'Headline copy naming the outcome ("Private browsing, one tap away"), not protocol specs.',
     ],
     whatHurts: [
       "Technical panels full of protocols, ports, and toggles — intimidates the mainstream buyer.",
       "Hype security imagery (hooded hackers, padlock-on-binary) — signals a low-trust app.",
-      "\"100% anonymous\" or absolute privacy guarantees — credibility and compliance risk.",
+      '"100% anonymous" or absolute privacy guarantees — credibility and compliance risk.',
     ],
-    pitchExample: "A VPN that turns on the moment you join any Wi-Fi you've never used before.",
+    pitchExample:
+      "A VPN that turns on the moment you join any Wi-Fi you've never used before.",
     faq: [
       {
         q: "What privacy claims can VPN screenshots safely make?",
-        a: "Stick to accurate, specific claims about what the app does (encrypts traffic, hides IP). Avoid absolute guarantees like \"100% anonymous\" — they're a compliance risk and undermine credibility with informed buyers.",
+        a: 'Stick to accurate, specific claims about what the app does (encrypts traffic, hides IP). Avoid absolute guarantees like "100% anonymous" — they\'re a compliance risk and undermine credibility with informed buyers.',
       },
       {
         q: "Should I show the technical settings in screenshots?",
-        a: "No — lead with simplicity. A big reassuring \"Connected\" state converts the mainstream buyer far better than a panel of protocols. Power settings can be a minor secondary shot at most.",
+        a: 'No — lead with simplicity. A big reassuring "Connected" state converts the mainstream buyer far better than a panel of protocols. Power settings can be a minor secondary shot at most.',
       },
       {
         q: "Why Professional for VPN apps?",
@@ -1016,14 +1046,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A charming pet photo or illustration on the hero — emotion earns the tap.",
       "One clear care feature shown — feeding schedule, med reminder, walk log — proving daily usefulness.",
-      "Headline copy naming the care moment (\"Never miss a dose again\"), not a feature list.",
+      'Headline copy naming the care moment ("Never miss a dose again"), not a feature list.',
     ],
     whatHurts: [
       "Dense health-record dashboards as the hero — clinical, not loving.",
       "Generic clip-art paw prints instead of an actual appealing animal.",
       "Cramming feeding, walking, vet, grooming, and training into one busy shot.",
     ],
-    pitchExample: "A pet app that reminds the whole household whose turn it is to walk the dog.",
+    pitchExample:
+      "A pet app that reminds the whole household whose turn it is to walk the dog.",
     faq: [
       {
         q: "Should pet-care screenshots show real pets?",
@@ -1048,18 +1079,19 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One reassuring feature shown simply — a feed log, a milestone, a sleep schedule.",
       "Warm, calm visuals and copy that reduce guilt rather than add to it.",
-      "Headline copy naming the relief (\"One less thing to remember\"), not a feature inventory.",
+      'Headline copy naming the relief ("One less thing to remember"), not a feature inventory.',
     ],
     whatHurts: [
       "Dense data-tracking grids as the hero — overwhelming to a sleep-deprived parent.",
-      "Judgmental or anxiety-inducing copy (\"Are you doing enough?\") — the worst possible tone.",
+      'Judgmental or anxiety-inducing copy ("Are you doing enough?") — the worst possible tone.',
       "Stock photos of impossibly perfect smiling families — alienating to real, tired parents.",
     ],
-    pitchExample: "A baby app you can log a 3am feed in with one thumb, half-asleep.",
+    pitchExample:
+      "A baby app you can log a 3am feed in with one thumb, half-asleep.",
     faq: [
       {
         q: "What tone should parenting-app screenshots use?",
-        a: "Warm, reassuring, and guilt-free. Parents are already anxious — copy that implies they're falling short backfires badly. Lead with \"this makes it easier\" not \"you should be tracking more.\"",
+        a: 'Warm, reassuring, and guilt-free. Parents are already anxious — copy that implies they\'re falling short backfires badly. Lead with "this makes it easier" not "you should be tracking more."',
       },
       {
         q: "Should I show real families in screenshots?",
@@ -1076,18 +1108,19 @@ export const CATEGORIES: Category[] = [
     name: "Scanner apps",
     noun: "scanner apps",
     presetId: "professional",
-    lead: "Scanner-app screenshots prove a transformation: a messy phone photo of a document becomes a crisp, cropped, professional PDF. Like photo editors, the highest-converting shot is the before/after — show the imperfect input and the clean output. The buyer wants to replace a real scanner, so the screenshot has to make the output look genuinely professional, not just \"a photo with a filter.\"",
+    lead: 'Scanner-app screenshots prove a transformation: a messy phone photo of a document becomes a crisp, cropped, professional PDF. Like photo editors, the highest-converting shot is the before/after — show the imperfect input and the clean output. The buyer wants to replace a real scanner, so the screenshot has to make the output look genuinely professional, not just "a photo with a filter."',
     whatConverts: [
       "A before/after — a skewed phone photo of a page becoming a crisp, cropped PDF.",
       "One clean finished document on the hero — the output looking genuinely professional.",
-      "Headline copy naming the replacement (\"A scanner in your pocket\"), not the feature list.",
+      'Headline copy naming the replacement ("A scanner in your pocket"), not the feature list.',
     ],
     whatHurts: [
       "Toolbar-and-settings screenshots as the hero — proves the work, not the result.",
       "Obviously low-quality output that looks like a photo, not a scan — undercuts the whole pitch.",
       "Generic document / paperwork stock imagery instead of your app's actual output.",
     ],
-    pitchExample: "A scanner app that turns a crumpled receipt into a clean, searchable PDF in one tap.",
+    pitchExample:
+      "A scanner app that turns a crumpled receipt into a clean, searchable PDF in one tap.",
     faq: [
       {
         q: "Should scanner-app screenshots use before/after?",
@@ -1112,14 +1145,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "The translation moment itself — two languages shown clearly transforming or side by side.",
       "A real differentiator shown — camera translation, live conversation, or offline mode.",
-      "Headline copy naming the situation (\"Order dinner in any country\"), not \"translate text\".",
+      'Headline copy naming the situation ("Order dinner in any country"), not "translate text".',
     ],
     whatHurts: [
       "Settings and language-list screens as the hero — buries the magic.",
       "Latin-only example phrases for an app that translates non-Latin scripts — show the actual scripts.",
       "Generic globe / speech-bubble stock imagery the whole category leans on.",
     ],
-    pitchExample: "A translation app that reads a foreign menu through your camera in real time.",
+    pitchExample:
+      "A translation app that reads a foreign menu through your camera in real time.",
     faq: [
       {
         q: "Should translation-app screenshots show the actual target languages?",
@@ -1143,15 +1177,16 @@ export const CATEGORIES: Category[] = [
     lead: "Invoicing-app screenshots sell freelancers and small businesses one thing: getting paid faster with less hassle. The hero shows a clean, professional-looking invoice — the kind the buyer would be proud to send a client — and the second shot proves the speed (create in seconds, get paid online). Accounting jargon and dense settings kill it; the buyer wants to look professional and stop chasing payments.",
     whatConverts: [
       "One polished, professional-looking invoice on the hero — the artifact the buyer sends clients.",
-      "A speed or payment moment — \"invoice created in 30 seconds\" or \"paid online\" — as proof.",
-      "Headline copy naming the outcome (\"Get paid twice as fast\"), not accounting features.",
+      'A speed or payment moment — "invoice created in 30 seconds" or "paid online" — as proof.',
+      'Headline copy naming the outcome ("Get paid twice as fast"), not accounting features.',
     ],
     whatHurts: [
       "Dense accounting dashboards with ledgers and reports — intimidating to a solo freelancer.",
-      "Accounting jargon (\"accruals\", \"reconciliation\") that scares off the non-accountant buyer.",
+      'Accounting jargon ("accruals", "reconciliation") that scares off the non-accountant buyer.',
       "An ugly, template-y invoice in the hero — the invoice IS the product they're judging.",
     ],
-    pitchExample: "An invoicing app that turns a tracked hour into a paid invoice before the client forgets.",
+    pitchExample:
+      "An invoicing app that turns a tracked hour into a paid invoice before the client forgets.",
     faq: [
       {
         q: "What should the hero invoicing screenshot show?",
@@ -1176,14 +1211,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "One motion-forward hero — a route map, a pace, a runner in stride — that sparks the urge to go run.",
       "A single clean metric (a 5K time, a weekly distance) instead of a wall of running data.",
-      "Headline copy naming the win (\"Run your first 10K\"), not the feature (\"GPS tracking\").",
+      'Headline copy naming the win ("Run your first 10K"), not the feature ("GPS tracking").',
     ],
     whatHurts: [
       "Dense stat screens with splits, cadence, and zones — data overload buries the emotion.",
       "Stock photos of marathon crowds — generic, and not about the buyer's own run.",
       "Empty-state route maps with no run on them — proves nothing about the experience.",
     ],
-    pitchExample: "A running app that builds tomorrow's run from how today's felt.",
+    pitchExample:
+      "A running app that builds tomorrow's run from how today's felt.",
     faq: [
       {
         q: "Should running-app screenshots lead with the map or the stats?",
@@ -1208,14 +1244,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "The AR illusion captured cleanly — a digital object convincingly placed in a real scene.",
       "A relatable real-world environment (a living room, a desk) so the placement reads as believable.",
-      "Headline copy naming the use (\"See the couch in your room before you buy\"), not \"augmented reality\".",
+      'Headline copy naming the use ("See the couch in your room before you buy"), not "augmented reality".',
     ],
     whatHurts: [
       "Flat 2D UI mockups that show none of the AR magic — wastes the whole category advantage.",
       "Obviously fake composites where the object floats or casts no shadow — breaks the illusion.",
-      "\"Powered by ARKit\" tech-spec headlines instead of showing what the buyer can actually do.",
+      '"Powered by ARKit" tech-spec headlines instead of showing what the buyer can actually do.',
     ],
-    pitchExample: "An AR app that drops any furniture into your real room at true scale before you buy.",
+    pitchExample:
+      "An AR app that drops any furniture into your real room at true scale before you buy.",
     faq: [
       {
         q: "Should AR-app screenshots show the AR view or the UI?",
@@ -1236,26 +1273,27 @@ export const CATEGORIES: Category[] = [
     name: "AI chatbot apps",
     noun: "AI chatbot apps",
     presetId: "minimal",
-    lead: "AI-chatbot screenshots are deceptively hard: an empty chat box proves nothing, and a generic conversation looks like every other wrapper. The win is showing one specific, impressive exchange — a real question and a genuinely useful answer — so the buyer sees the value, not just the interface. Clean conversation layout with a great example exchange beats any \"powered by GPT\" badge.",
+    lead: 'AI-chatbot screenshots are deceptively hard: an empty chat box proves nothing, and a generic conversation looks like every other wrapper. The win is showing one specific, impressive exchange — a real question and a genuinely useful answer — so the buyer sees the value, not just the interface. Clean conversation layout with a great example exchange beats any "powered by GPT" badge.',
     whatConverts: [
       "One specific, impressive exchange — a real question with a genuinely useful, well-formatted answer.",
       "A clean conversation layout that makes the response easy to read and clearly valuable.",
-      "Headline copy naming the use case (\"Your study buddy for any subject\"), not the underlying model.",
+      'Headline copy naming the use case ("Your study buddy for any subject"), not the underlying model.',
     ],
     whatHurts: [
       "An empty chat box as the hero — proves nothing about what the bot actually does.",
-      "Generic small-talk exchanges (\"Hi!\" / \"Hello! How can I help?\") that show zero value.",
-      "\"Powered by GPT-4\" badges instead of demonstrating the quality of the output.",
+      'Generic small-talk exchanges ("Hi!" / "Hello! How can I help?") that show zero value.',
+      '"Powered by GPT-4" badges instead of demonstrating the quality of the output.',
     ],
-    pitchExample: "An AI chatbot that explains any concept at the exact level you ask for.",
+    pitchExample:
+      "An AI chatbot that explains any concept at the exact level you ask for.",
     faq: [
       {
         q: "What should an AI-chatbot screenshot actually show?",
-        a: "One specific, valuable exchange — a real question and a genuinely useful, well-formatted answer. The example exchange is your whole pitch; an empty chat box or a generic \"how can I help?\" proves nothing.",
+        a: 'One specific, valuable exchange — a real question and a genuinely useful, well-formatted answer. The example exchange is your whole pitch; an empty chat box or a generic "how can I help?" proves nothing.',
       },
       {
         q: "How do I stand out from other AI chatbot wrappers?",
-        a: "Show what your bot does better, concretely. A great example answer tailored to a real use case beats any model-name badge. Specificity — \"explains code at your level\" — is the differentiator buyers can see.",
+        a: 'Show what your bot does better, concretely. A great example answer tailored to a real use case beats any model-name badge. Specificity — "explains code at your level" — is the differentiator buyers can see.',
       },
       {
         q: "Why Minimal for AI chatbot apps?",
@@ -1272,14 +1310,15 @@ export const CATEGORIES: Category[] = [
     whatConverts: [
       "A beautiful reading page — gorgeous typography, comfortable margins, a paper-like background.",
       "One reading-experience differentiator — adjustable fonts, a warm night theme, distraction-free mode.",
-      "Headline copy naming the pleasure (\"Reading that feels like paper\"), not feature counts.",
+      'Headline copy naming the pleasure ("Reading that feels like paper"), not feature counts.',
     ],
     whatHurts: [
       "Cluttered library grids as the hero — reads as a bookstore, not a reading sanctuary.",
       "Cramped, badly-spaced text that looks uncomfortable to actually read.",
       "Generic stacked-books or open-book stock imagery instead of your actual reading view.",
     ],
-    pitchExample: "An ebook reader with typography so good you forget you're reading on a phone.",
+    pitchExample:
+      "An ebook reader with typography so good you forget you're reading on a phone.",
     faq: [
       {
         q: "Should ebook-reader screenshots show the library or the reading page?",

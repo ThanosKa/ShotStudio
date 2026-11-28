@@ -150,10 +150,7 @@ export default async function CategoryPage({
         </div>
       </Section>
 
-      <Section
-        eyebrow="What converts"
-        title={`What works for ${data.noun}`}
-      >
+      <Section eyebrow="What converts" title={`What works for ${data.noun}`}>
         <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
           {data.whatConverts.map((point, i) => (
             <div key={i} className="bg-background p-7">

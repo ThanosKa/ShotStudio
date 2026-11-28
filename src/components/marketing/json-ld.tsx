@@ -1,4 +1,6 @@
-type JsonLdNode = Record<string, unknown> | { "@graph": Record<string, unknown>[] };
+type JsonLdNode =
+  | Record<string, unknown>
+  | { "@graph": Record<string, unknown>[] };
 
 export function JsonLd({ data }: { data: JsonLdNode }) {
   return (

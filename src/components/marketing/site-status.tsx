@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { STATUS_PAGE_URL, describeSiteState, fetchSiteState, type SiteState } from "@/lib/site-status";
+import {
+  STATUS_PAGE_URL,
+  describeSiteState,
+  fetchSiteState,
+  type SiteState,
+} from "@/lib/site-status";
 
 const STATUS_TIMEOUT_MS = 5000;
 
@@ -31,7 +36,10 @@ export function SiteStatus() {
       rel="noopener noreferrer"
       className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap transition-colors hover:text-foreground motion-reduce:transition-none"
     >
-      <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", dotClass)} />
+      <span
+        aria-hidden="true"
+        className={cn("size-2 shrink-0 rounded-full", dotClass)}
+      />
       {label}
     </a>
   );

@@ -13,7 +13,10 @@ const LIMIT = 6;
 
 describe("relatedCategories", () => {
   const blocks = new Map(
-    CATEGORIES.map((c) => [c.slug, relatedCategories({ slug: c.slug, limit: LIMIT })] as const),
+    CATEGORIES.map(
+      (c) =>
+        [c.slug, relatedCategories({ slug: c.slug, limit: LIMIT })] as const,
+    ),
   );
 
   it("always returns the requested number of siblings", () => {
@@ -24,7 +27,10 @@ describe("relatedCategories", () => {
 
   it("never links a page to itself", () => {
     for (const [slug, related] of blocks) {
-      expect(related.map((r) => r.slug), slug).not.toContain(slug);
+      expect(
+        related.map((r) => r.slug),
+        slug,
+      ).not.toContain(slug);
     }
   });
 
@@ -67,7 +73,9 @@ describe("relatedCategories", () => {
     for (const [slug, related] of blocks) {
       const cluster = clusterOf(slug);
       if (!cluster) continue;
-      const inSameCluster = related.map((r) => clusterOf(r.slug)?.id === cluster.id);
+      const inSameCluster = related.map(
+        (r) => clusterOf(r.slug)?.id === cluster.id,
+      );
       const firstOutsider = inSameCluster.indexOf(false);
       if (firstOutsider === -1) continue;
       expect(inSameCluster.slice(firstOutsider), slug).not.toContain(true);

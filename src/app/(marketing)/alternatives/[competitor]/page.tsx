@@ -252,7 +252,9 @@ export default async function CompetitorAlternativesPage({
                   Output spec
                 </td>
                 <td className="py-4 pr-6">1290×2796, sRGB, no watermark</td>
-                <td className="py-4 text-muted-foreground">Varies by template</td>
+                <td className="py-4 text-muted-foreground">
+                  Varies by template
+                </td>
               </tr>
               <tr>
                 <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
@@ -266,14 +268,18 @@ export default async function CompetitorAlternativesPage({
                   Image persistence
                 </td>
                 <td className="py-4 pr-6">None — never written to disk</td>
-                <td className="py-4 text-muted-foreground">Stored on their servers</td>
+                <td className="py-4 text-muted-foreground">
+                  Stored on their servers
+                </td>
               </tr>
               <tr>
                 <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
                   Refund on failure
                 </td>
                 <td className="py-4 pr-6">Auto-refund of credits</td>
-                <td className="py-4 text-muted-foreground">Manual support ticket</td>
+                <td className="py-4 text-muted-foreground">
+                  Manual support ticket
+                </td>
               </tr>
             </tbody>
           </table>
@@ -337,7 +343,10 @@ export default async function CompetitorAlternativesPage({
         </Section>
       )}
 
-      <Section eyebrow="FAQ" title={`${data.name} alternatives — questions indies ask`}>
+      <Section
+        eyebrow="FAQ"
+        title={`${data.name} alternatives — questions indies ask`}
+      >
         <div className="divide-y border-y">
           {data.faq.map(({ q, a }) => (
             <div key={q} className="py-6">

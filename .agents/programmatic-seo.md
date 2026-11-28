@@ -1,17 +1,17 @@
 # Programmatic SEO Plan
 
-*Last updated: 2026-05-10*
-*Reads `.agents/product-marketing.md` and `.agents/content-strategy.md`.*
+_Last updated: 2026-05-10_
+_Reads `.agents/product-marketing.md` and `.agents/content-strategy.md`._
 
 ## Strategy
 
 Three programmatic templates ship in priority order. Each ships a real dataset, a unique value-add per page (not just variable swaps), and internal links into the manual blog posts from `content-strategy.md`.
 
-| Priority | Template | Pages | Search intent | When to ship |
-|---|---|---|---|---|
-| 1 | `/screenshots-for/[app-category]` | ~30 | Persona / use-case | First — biggest long-tail surface |
-| 2 | `/alternatives/[competitor]` | 5–7 | "[X] alternatives" — high commercial intent | Second — ranks fast against weak SEO from competitors |
-| 3 | `/vs/[competitor-a]-vs-[competitor-b]` | 6–10 | Head-to-head comparison | Third — captures evaluator queries |
+| Priority | Template                               | Pages | Search intent                               | When to ship                                          |
+| -------- | -------------------------------------- | ----- | ------------------------------------------- | ----------------------------------------------------- |
+| 1        | `/screenshots-for/[app-category]`      | ~30   | Persona / use-case                          | First — biggest long-tail surface                     |
+| 2        | `/alternatives/[competitor]`           | 5–7   | "[X] alternatives" — high commercial intent | Second — ranks fast against weak SEO from competitors |
+| 3        | `/vs/[competitor-a]-vs-[competitor-b]` | 6–10  | Head-to-head comparison                     | Third — captures evaluator queries                    |
 
 Skipped playbooks (don't fit ShotStudio): Locations, Conversions, Integrations, Directory, Profiles, Translations.
 
@@ -27,16 +27,17 @@ Skipped playbooks (don't fit ShotStudio): Locations, Conversions, Integrations, 
 
 Source: official App Store Connect categories + indie sub-niches. ~30 rows.
 
-| field | type | notes |
-|---|---|---|
-| slug | string | URL slug, e.g. `fitness-apps` |
-| name | string | Display, e.g. `Fitness apps` |
-| presetId | enum | One of the 4 presets; auto-mapped per category |
-| pitchExample | string | One-sentence example pitch for a hypothetical app in this category |
+| field                | type     | notes                                                                                                                      |
+| -------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| slug                 | string   | URL slug, e.g. `fitness-apps`                                                                                              |
+| name                 | string   | Display, e.g. `Fitness apps`                                                                                               |
+| presetId             | enum     | One of the 4 presets; auto-mapped per category                                                                             |
+| pitchExample         | string   | One-sentence example pitch for a hypothetical app in this category                                                         |
 | screenshotChallenges | string[] | 2–3 concrete reasons screenshots in this category are hard (e.g. for finance: "screen filled with numbers reads as noise") |
-| competitorCallout | string | What's typical/cliché in this category's screenshots, to contrast against |
+| competitorCallout    | string   | What's typical/cliché in this category's screenshots, to contrast against                                                  |
 
 Initial categories (seed):
+
 - Productivity, Note-taking, Task managers, Calendar
 - Fitness, Workout, Running, Yoga, Meditation
 - Finance, Budgeting, Crypto, Investing
@@ -63,6 +64,7 @@ Internal links: 2-3 to relevant blog posts (e.g. "Hero shot vs feature shot")
 ```
 
 ### Uniqueness budget per page
+
 - ~120-word category-specific lead (challenge framing)
 - ~200-word "what converts" section with category-specific examples
 - 4 unique screenshot examples in the matched preset
@@ -70,6 +72,7 @@ Internal links: 2-3 to relevant blog posts (e.g. "Hero shot vs feature shot")
 - Result: ~600 words of unique content per page, well above thin-content threshold
 
 ### Tech notes
+
 - Static generation: `generateStaticParams` from the categories dataset
 - ISR not needed — data is editorial, regenerate on commit
 - Schema: `BreadcrumbList` + `WebPage` + per-FAQ-entry `FAQPage`
@@ -85,15 +88,15 @@ Internal links: 2-3 to relevant blog posts (e.g. "Hero shot vs feature shot")
 
 ### Dataset (`src/data/competitors.ts`)
 
-| field | type | notes |
-|---|---|---|
-| slug | string | e.g. `appmockup` |
-| name | string | `AppMockUp` |
-| pricingModel | string | `Subscription, $X/mo` |
-| primaryWeakness | string | One sentence — e.g. "Subscription priced for a job most indies do twice a year" |
-| typicalUser | string | Who actually uses them today |
-| featureGaps | string[] | 3–5 things they miss vs ShotStudio (subscription cost, persistent storage, manual layout, etc.) |
-| honestStrengths | string[] | 2–3 things they do well — credibility builder |
+| field           | type     | notes                                                                                           |
+| --------------- | -------- | ----------------------------------------------------------------------------------------------- |
+| slug            | string   | e.g. `appmockup`                                                                                |
+| name            | string   | `AppMockUp`                                                                                     |
+| pricingModel    | string   | `Subscription, $X/mo`                                                                           |
+| primaryWeakness | string   | One sentence — e.g. "Subscription priced for a job most indies do twice a year"                 |
+| typicalUser     | string   | Who actually uses them today                                                                    |
+| featureGaps     | string[] | 3–5 things they miss vs ShotStudio (subscription cost, persistent storage, manual layout, etc.) |
+| honestStrengths | string[] | 2–3 things they do well — credibility builder                                                   |
 
 ### Page structure
 
@@ -109,12 +112,14 @@ CTA: Try ShotStudio for $7 → /sign-up
 ```
 
 ### Uniqueness budget per page
+
 - ~150 word lead per competitor
 - ~300 words on weaknesses pulled from real differences
 - Honest "when not us" section (~100 words)
 - ~600 words minimum, all distinct
 
 ### Why this works for ShotStudio
+
 Most of these competitors don't run aggressive content programs of their own — their `[brand] alternatives` SERPs are weak. Cheap to rank.
 
 ---
@@ -125,6 +130,7 @@ Most of these competitors don't run aggressive content programs of their own —
 **Combos:** ShotStudio vs each of the 5 competitors + 2-3 competitor-vs-competitor pages (e.g. "AppMockUp vs Previewed") to capture evaluator traffic that doesn't yet know ShotStudio.
 
 ### Dataset
+
 Reuses `competitors.ts` (above). `/vs/[a]-vs-[b]` page just diffs two rows.
 
 ### Page structure
@@ -140,6 +146,7 @@ CTA: Try ShotStudio for $7 → /sign-up
 ```
 
 ### Uniqueness budget
+
 Each page diffs two competitor rows, so the table is unique by definition. Hand-write the "When X is right" sections — this is where Google rewards real opinion.
 
 ---
@@ -197,11 +204,11 @@ All under `(marketing)` route group → inherit existing nav/footer.
 
 ## Risks & mitigations
 
-| Risk | Mitigation |
-|---|---|
-| Thin content penalty | Hand-write the lead + "what converts" + FAQ per page; budget ~600 words unique content minimum |
-| Cannibalization with `/blog` | Blog targets head/awareness terms; pSEO targets long-tail. No keyword overlap. |
-| Stale competitor data | Quarterly review of `competitors.ts` — pricing changes hit our pages |
+| Risk                                | Mitigation                                                                                                              |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Thin content penalty                | Hand-write the lead + "what converts" + FAQ per page; budget ~600 words unique content minimum                          |
+| Cannibalization with `/blog`        | Blog targets head/awareness terms; pSEO targets long-tail. No keyword overlap.                                          |
+| Stale competitor data               | Quarterly review of `competitors.ts` — pricing changes hit our pages                                                    |
 | Google sees "AI-generated" → demote | These pages are programmatic but content is editorial-quality and useful. Pair with real screenshots from the showcase. |
 
 ## Sequencing

@@ -114,12 +114,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
       "Type your app name and the one-line pitch from your App Store description. The headline is written from it and rendered into each shot.",
       "Download three 1290×2796 PNGs in one ZIP for $7 one-time, with no renewal to cancel. Keep AppScreens if you need localized or Google Play sets.",
     ],
-    categorySlugs: [
-      "fitness-apps",
-      "finance-apps",
-      "vpn-apps",
-      "running-apps",
-    ],
+    categorySlugs: ["fitness-apps", "finance-apps", "vpn-apps", "running-apps"],
   },
 };
 

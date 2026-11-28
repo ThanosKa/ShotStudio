@@ -16,10 +16,7 @@ import {
 } from "@/lib/marketing/schema";
 import { indexableCategories } from "@/lib/marketing/pruned";
 import { socialMetadata } from "@/lib/marketing/meta";
-import {
-  categoriesByDemand,
-  categoryAnchor,
-} from "@/data/category-editorial";
+import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { APP_URL } from "@/lib/utils";
 
 const TITLE = "ShotStudio pricing — $7 one-time, no subscription";

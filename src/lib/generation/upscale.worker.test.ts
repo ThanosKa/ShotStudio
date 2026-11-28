@@ -21,7 +21,9 @@ vi.mock("cloudflare:workers", () => ({
           async output(options: unknown) {
             if (calls.failWith) throw calls.failWith;
             calls.output.push(options);
-            calls.input.push(new Uint8Array(await new Response(stream).arrayBuffer()));
+            calls.input.push(
+              new Uint8Array(await new Response(stream).arrayBuffer()),
+            );
             return { response: () => new Response(new Uint8Array([1, 2, 3])) };
           },
         };
@@ -40,10 +42,16 @@ describe("upscaleToAppStore (Worker runtime)", () => {
   });
 
   test("logs an error naming the monthly Images limit when the binding answers 9422", async () => {
-    const error = vi.spyOn(logger, "error").mockImplementation(() => undefined as never);
-    calls.failWith = new Error("IMAGES_TRANSFORM_ERROR 9422: Exceeded monthly transformations");
+    const error = vi
+      .spyOn(logger, "error")
+      .mockImplementation(() => undefined as never);
+    calls.failWith = new Error(
+      "IMAGES_TRANSFORM_ERROR 9422: Exceeded monthly transformations",
+    );
 
-    await expect(upscaleToAppStore(Buffer.from([1]).toString("base64"))).rejects.toThrow("9422");
+    await expect(
+      upscaleToAppStore(Buffer.from([1]).toString("base64")),
+    ).rejects.toThrow("9422");
 
     expect(error).toHaveBeenCalledWith(
       expect.objectContaining({ err: calls.failWith }),
@@ -53,10 +61,14 @@ describe("upscaleToAppStore (Worker runtime)", () => {
   });
 
   test("asks the Images binding for a 1290x2796 PNG, enlarged if needed and centre-cropped", async () => {
-    const png = await upscaleToAppStore(Buffer.from([9, 8, 7]).toString("base64"));
+    const png = await upscaleToAppStore(
+      Buffer.from([9, 8, 7]).toString("base64"),
+    );
 
     expect(calls.input).toEqual([new Uint8Array([9, 8, 7])]);
-    expect(calls.transform).toEqual([{ width: 1290, height: 2796, fit: "cover" }]);
+    expect(calls.transform).toEqual([
+      { width: 1290, height: 2796, fit: "cover" },
+    ]);
     expect(calls.output).toEqual([{ format: "image/png" }]);
     expect([...png]).toEqual([1, 2, 3]);
   });

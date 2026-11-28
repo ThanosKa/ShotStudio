@@ -8,11 +8,7 @@ import { FAQS } from "@/lib/marketing/faq-data";
 
 export function FAQ() {
   return (
-    <Accordion
-      type="single"
-      collapsible
-      className="w-full divide-y border-y"
-    >
+    <Accordion type="single" collapsible className="w-full divide-y border-y">
       {FAQS.map(({ q, a }, index) => (
         <AccordionItem
           key={q}

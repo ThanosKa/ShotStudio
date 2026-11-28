@@ -10,7 +10,9 @@ vi.mock("@/lib/stripe", () => ({
   stripe: {
     webhooks: {
       constructEvent: () => {
-        throw new Error("SubtleCryptoProvider cannot be used in a synchronous context.");
+        throw new Error(
+          "SubtleCryptoProvider cannot be used in a synchronous context.",
+        );
       },
       constructEventAsync: (raw: string, sig: string, secret: string) =>
         real.webhooks.constructEventAsync(raw, sig, secret),
@@ -39,7 +41,11 @@ const fakeRedis = vi.hoisted(() => {
       return entry ? (entry.expiresAt - now) / 1000 : null;
     },
     client: {
-      async set(key: string, value: unknown, opts: { nx?: boolean; ex: number }) {
+      async set(
+        key: string,
+        value: unknown,
+        opts: { nx?: boolean; ex: number },
+      ) {
         if (opts.nx && live(key)) return null;
         store.set(key, { value, expiresAt: now + opts.ex * 1000 });
         return "OK";
@@ -65,7 +71,9 @@ const OK_OUTCOME = {
   emailSent: true,
 } as const;
 
-function signedRequest(opts: { signature?: string; id?: string; type?: string } = {}) {
+function signedRequest(
+  opts: { signature?: string; id?: string; type?: string } = {},
+) {
   const payload = JSON.stringify({
     id: opts.id ?? "evt_test",
     object: "event",
@@ -73,7 +81,8 @@ function signedRequest(opts: { signature?: string; id?: string; type?: string } 
     data: { object: { id: "cs_test", object: "checkout.session" } },
   });
   const header =
-    opts.signature ?? real.webhooks.generateTestHeaderString({ payload, secret: SECRET });
+    opts.signature ??
+    real.webhooks.generateTestHeaderString({ payload, secret: SECRET });
   return new NextRequest("https://example.test/api/webhooks/stripe", {
     method: "POST",
     body: payload,
@@ -98,7 +107,9 @@ describe("POST /api/webhooks/stripe", () => {
 
   it("rejects a bad signature", async () => {
     const { POST } = await import("./route");
-    expect((await POST(signedRequest({ signature: "t=1,v1=bad" }))).status).toBe(400);
+    expect(
+      (await POST(signedRequest({ signature: "t=1,v1=bad" }))).status,
+    ).toBe(400);
   });
 
   it("fulfils a retry of a delivery that was cut off mid-way", async () => {

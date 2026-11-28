@@ -129,30 +129,95 @@ function statusBarSizes(pair: StatusBarPair): AppleSize[] {
 }
 
 const APPLE_STATUS_BAR_PAIRS: readonly StatusBarPair[] = [
-  { display: '4"', family: "iPhone", variant: "without status bar", portrait: { width: 640, height: 1096 }, landscape: { width: 1136, height: 600 } },
-  { display: '4"', family: "iPhone", variant: "with status bar", portrait: { width: 640, height: 1136 }, landscape: { width: 1136, height: 640 } },
-  { display: '3.5"', family: "iPhone", variant: "without status bar", portrait: { width: 640, height: 920 }, landscape: { width: 960, height: 600 } },
-  { display: '3.5"', family: "iPhone", variant: "with status bar", portrait: { width: 640, height: 960 }, landscape: { width: 960, height: 640 } },
-  { display: '9.7"', family: "iPad", variant: "without status bar", portrait: { width: 1536, height: 2008 }, landscape: { width: 2048, height: 1496 } },
-  { display: '9.7"', family: "iPad", variant: "with status bar", portrait: { width: 1536, height: 2048 }, landscape: { width: 2048, height: 1536 } },
-  { display: '9.7"', family: "iPad", variant: "without status bar", portrait: { width: 768, height: 1004 }, landscape: { width: 1024, height: 748 } },
-  { display: '9.7"', family: "iPad", variant: "with status bar", portrait: { width: 768, height: 1024 }, landscape: { width: 1024, height: 768 } },
+  {
+    display: '4"',
+    family: "iPhone",
+    variant: "without status bar",
+    portrait: { width: 640, height: 1096 },
+    landscape: { width: 1136, height: 600 },
+  },
+  {
+    display: '4"',
+    family: "iPhone",
+    variant: "with status bar",
+    portrait: { width: 640, height: 1136 },
+    landscape: { width: 1136, height: 640 },
+  },
+  {
+    display: '3.5"',
+    family: "iPhone",
+    variant: "without status bar",
+    portrait: { width: 640, height: 920 },
+    landscape: { width: 960, height: 600 },
+  },
+  {
+    display: '3.5"',
+    family: "iPhone",
+    variant: "with status bar",
+    portrait: { width: 640, height: 960 },
+    landscape: { width: 960, height: 640 },
+  },
+  {
+    display: '9.7"',
+    family: "iPad",
+    variant: "without status bar",
+    portrait: { width: 1536, height: 2008 },
+    landscape: { width: 2048, height: 1496 },
+  },
+  {
+    display: '9.7"',
+    family: "iPad",
+    variant: "with status bar",
+    portrait: { width: 1536, height: 2048 },
+    landscape: { width: 2048, height: 1536 },
+  },
+  {
+    display: '9.7"',
+    family: "iPad",
+    variant: "without status bar",
+    portrait: { width: 768, height: 1004 },
+    landscape: { width: 1024, height: 748 },
+  },
+  {
+    display: '9.7"',
+    family: "iPad",
+    variant: "with status bar",
+    portrait: { width: 768, height: 1024 },
+    landscape: { width: 1024, height: 768 },
+  },
 ];
 
 export const APPLE_SIZES: readonly AppleSize[] = [
   ...APPLE_DISPLAYS.flatMap((d): AppleSize[] =>
     d.sizes.flatMap((s): AppleSize[] => [
-      { display: d.display, family: d.family, width: s.width, height: s.height, orientation: "portrait" },
-      { display: d.display, family: d.family, width: s.height, height: s.width, orientation: "landscape" },
+      {
+        display: d.display,
+        family: d.family,
+        width: s.width,
+        height: s.height,
+        orientation: "portrait",
+      },
+      {
+        display: d.display,
+        family: d.family,
+        width: s.height,
+        height: s.width,
+        orientation: "landscape",
+      },
     ]),
   ),
   ...APPLE_STATUS_BAR_PAIRS.flatMap(statusBarSizes),
 ];
 
-export const APPLE_REQUIREMENTS: readonly { display: string; family: "iPhone" | "iPad"; text: string }[] =
-  APPLE_DISPLAYS.flatMap((d) =>
-    d.requirement ? [{ display: d.display, family: d.family, text: d.requirement }] : [],
-  );
+export const APPLE_REQUIREMENTS: readonly {
+  display: string;
+  family: "iPhone" | "iPad";
+  text: string;
+}[] = APPLE_DISPLAYS.flatMap((d) =>
+  d.requirement
+    ? [{ display: d.display, family: d.family, text: d.requirement }]
+    : [],
+);
 
 export const APPLE_RULES = {
   minCount: 1,

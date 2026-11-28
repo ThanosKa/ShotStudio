@@ -13,7 +13,10 @@ async function rendered(element: ReactElement) {
   return { html, text };
 }
 
-const urls = ["https://shotstudio.dev", "https://staging.example.com/app?x=1&y=\"2\""];
+const urls = [
+  "https://shotstudio.dev",
+  'https://staging.example.com/app?x=1&y="2"',
+];
 const names = [
   "Alex",
   null,
@@ -38,10 +41,30 @@ describe("welcomeEmail", () => {
 
 describe("creditsPurchasedEmail", () => {
   const purchases = [
-    { packageName: "Starter", creditsAdded: 1, newBalance: 1, amountFormatted: "$0.00" },
-    { packageName: "Growth — 5 sets", creditsAdded: 5, newBalance: 6, amountFormatted: "$17.00" },
-    { packageName: `Studio <"&'>`, creditsAdded: 12, newBalance: 1, amountFormatted: "€1,234.50" },
-    { packageName: "Two  spaces", creditsAdded: 0, newBalance: 1000000, amountFormatted: "$0" },
+    {
+      packageName: "Starter",
+      creditsAdded: 1,
+      newBalance: 1,
+      amountFormatted: "$0.00",
+    },
+    {
+      packageName: "Growth — 5 sets",
+      creditsAdded: 5,
+      newBalance: 6,
+      amountFormatted: "$17.00",
+    },
+    {
+      packageName: `Studio <"&'>`,
+      creditsAdded: 12,
+      newBalance: 1,
+      amountFormatted: "€1,234.50",
+    },
+    {
+      packageName: "Two  spaces",
+      creditsAdded: 0,
+      newBalance: 1000000,
+      amountFormatted: "$0",
+    },
   ];
   for (const appUrl of urls) {
     for (const firstName of names) {

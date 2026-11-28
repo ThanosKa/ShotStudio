@@ -24,9 +24,7 @@ export function HowItWorks() {
           <div className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
             Step {step.n}
           </div>
-          <h3 className="mt-6 text-heading-sm font-semibold">
-            {step.title}
-          </h3>
+          <h3 className="mt-6 text-heading-sm font-semibold">{step.title}</h3>
           <p className="mt-3 text-body-lg text-muted-foreground">{step.body}</p>
         </div>
       ))}

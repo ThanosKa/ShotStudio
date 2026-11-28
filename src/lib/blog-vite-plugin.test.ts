@@ -151,8 +151,8 @@ describe("blog content built into the Worker", () => {
   it("stops the build when the folder has no posts, rather than shipping an empty blog", async () => {
     const emptyDir = path.join(tempDir, "empty");
     fs.mkdirSync(emptyDir);
-    await expect(buildWorkerBlog(emptyDir, path.join(tempDir, "empty-out"))).rejects.toThrow(
-      /No blog posts found/,
-    );
+    await expect(
+      buildWorkerBlog(emptyDir, path.join(tempDir, "empty-out")),
+    ).rejects.toThrow(/No blog posts found/);
   });
 });

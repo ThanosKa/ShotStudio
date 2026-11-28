@@ -20,7 +20,12 @@ function dataUrlOf(file: File, bytes: number): string {
 
 function solidPng(rgb: [number, number, number]): Promise<Buffer> {
   return sharp({
-    create: { width: 1, height: 1, channels: 3, background: { r: rgb[0], g: rgb[1], b: rgb[2] } },
+    create: {
+      width: 1,
+      height: 1,
+      channels: 3,
+      background: { r: rgb[0], g: rgb[1], b: rgb[2] },
+    },
   })
     .png()
     .toBuffer();
@@ -36,7 +41,11 @@ describe("runGeneration reference screenshots", () => {
       upload(2, "second.png"),
       upload(3, "third.png"),
     ];
-    const sent = [dataUrlOf(screenshots[0], 1), dataUrlOf(screenshots[1], 2), dataUrlOf(screenshots[2], 3)];
+    const sent = [
+      dataUrlOf(screenshots[0], 1),
+      dataUrlOf(screenshots[1], 2),
+      dataUrlOf(screenshots[2], 3),
+    ];
 
     const generated = await Promise.all([
       solidPng([255, 0, 0]),
@@ -44,7 +53,9 @@ describe("runGeneration reference screenshots", () => {
       solidPng([0, 0, 255]),
     ]);
     vi.mocked(generateImage).mockImplementation(async ({ prompt }) => {
-      const i = ROLES.findIndex((role) => prompt.includes(`Shot role: ${role}`));
+      const i = ROLES.findIndex((role) =>
+        prompt.includes(`Shot role: ${role}`),
+      );
       if (i === -1) throw new Error("prompt names no known Shot Role");
       return generated[i].toString("base64");
     });
@@ -64,7 +75,9 @@ describe("runGeneration reference screenshots", () => {
     const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
     expect(calls).toHaveLength(3);
     ROLES.forEach((role, i) => {
-      const forRole = calls.filter((c) => c.prompt.includes(`Shot role: ${role}`));
+      const forRole = calls.filter((c) =>
+        c.prompt.includes(`Shot role: ${role}`),
+      );
       expect(forRole).toHaveLength(1);
       expect(forRole[0].referenceImages).toEqual([sent[i]]);
     });

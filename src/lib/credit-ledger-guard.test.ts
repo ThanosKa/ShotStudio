@@ -9,14 +9,17 @@ const CODE_FILE = /\.(ts|tsx|mjs|js)$/;
 const TEST_FILE = /(\.test\.|\.spec\.|[\\/]test-db\.)/;
 
 function stripComments(source: string): string {
-  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
 }
 
 function callArgs(source: string, open: number): string {
   let depth = 0;
   for (let i = open; i < source.length; i++) {
     if (source[i] === "(") depth++;
-    else if (source[i] === ")" && --depth === 0) return source.slice(open, i + 1);
+    else if (source[i] === ")" && --depth === 0)
+      return source.slice(open, i + 1);
   }
   return source.slice(open);
 }
@@ -39,7 +42,10 @@ export function findLedgerViolations(rawSource: string): string[] {
   }
 
   for (const m of source.matchAll(/\.insert\(\s*users\s*\)/g)) {
-    const withoutZero = statementFrom(source, m.index).replace(/\bcredits\s*:\s*0\b/g, "");
+    const withoutZero = statementFrom(source, m.index).replace(
+      /\bcredits\s*:\s*0\b/g,
+      "",
+    );
     if (/\bcredits\b/.test(withoutZero)) {
       found.push("inserts a users row with a balance other than 0");
     }
@@ -96,26 +102,47 @@ describe("Credit Ledger guard", () => {
 
   describe("detector", () => {
     test("flags a balance update", () => {
-      const src = "await db.update(users).set({ credits: sql`${users.credits} + 1` }).where(x);";
+      const src =
+        "await db.update(users).set({ credits: sql`${users.credits} + 1` }).where(x);";
       expect(findLedgerViolations(src)).toHaveLength(1);
     });
     test("flags a Transaction insert", () => {
-      expect(findLedgerViolations("await tx.insert(transactions).values({});")).toHaveLength(1);
+      expect(
+        findLedgerViolations("await tx.insert(transactions).values({});"),
+      ).toHaveLength(1);
     });
     test("flags a new User row with a balance", () => {
-      expect(findLedgerViolations("db.insert(users).values({ id, credits: 5 });")).toHaveLength(1);
+      expect(
+        findLedgerViolations("db.insert(users).values({ id, credits: 5 });"),
+      ).toHaveLength(1);
     });
     test("flags raw SQL", () => {
-      expect(findLedgerViolations('sql`update users set credits = 9`')).toHaveLength(1);
-      expect(findLedgerViolations('sql`insert into "transactions" (x) values (1)`')).toHaveLength(1);
+      expect(
+        findLedgerViolations("sql`update users set credits = 9`"),
+      ).toHaveLength(1);
+      expect(
+        findLedgerViolations('sql`insert into "transactions" (x) values (1)`'),
+      ).toHaveLength(1);
     });
     test("ignores credits: 0, other user updates, reads and comments", () => {
-      expect(findLedgerViolations("db.insert(users).values({ id, email, credits: 0 });")).toEqual([]);
       expect(
-        findLedgerViolations("db.update(users).set({ email }).returning({ credits: users.credits });"),
+        findLedgerViolations(
+          "db.insert(users).values({ id, email, credits: 0 });",
+        ),
       ).toEqual([]);
-      expect(findLedgerViolations("db.select({ credits: users.credits }).from(users);")).toEqual([]);
-      expect(findLedgerViolations("// db.insert(transactions).values({})\n")).toEqual([]);
+      expect(
+        findLedgerViolations(
+          "db.update(users).set({ email }).returning({ credits: users.credits });",
+        ),
+      ).toEqual([]);
+      expect(
+        findLedgerViolations(
+          "db.select({ credits: users.credits }).from(users);",
+        ),
+      ).toEqual([]);
+      expect(
+        findLedgerViolations("// db.insert(transactions).values({})\n"),
+      ).toEqual([]);
     });
   });
 });

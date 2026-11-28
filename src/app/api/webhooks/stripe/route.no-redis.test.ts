@@ -46,7 +46,11 @@ describe("POST /api/webhooks/stripe without Redis", () => {
 
   it("runs fulfilment on every delivery of the same event", async () => {
     const { POST } = await import("./route");
-    fulfil.mockResolvedValue({ kind: "already_granted", userId: "u_buy", balance: 5 });
+    fulfil.mockResolvedValue({
+      kind: "already_granted",
+      userId: "u_buy",
+      balance: 5,
+    });
 
     expect((await POST(checkoutCompleted())).status).toBe(200);
     expect((await POST(checkoutCompleted())).status).toBe(200);

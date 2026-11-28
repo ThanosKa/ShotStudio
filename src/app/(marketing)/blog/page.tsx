@@ -93,7 +93,9 @@ export default function BlogIndexPage() {
                     <time dateTime={post.publishedAt}>
                       {formatPublishedAt(post.publishedAt)}
                     </time>
-                    <span aria-hidden className="md:hidden">·</span>
+                    <span aria-hidden className="md:hidden">
+                      ·
+                    </span>
                     <span>{post.readingTime}</span>
                     <ArrowRight className="hidden size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 md:block" />
                   </div>

@@ -13,7 +13,12 @@ async function sideBandedImageB64(): Promise<string> {
     .composite(
       [0, 874].map((left) => ({
         input: {
-          create: { width: 150, height: 1536, channels: 3 as const, background: RED },
+          create: {
+            width: 150,
+            height: 1536,
+            channels: 3 as const,
+            background: RED,
+          },
         },
         left,
         top: 0,

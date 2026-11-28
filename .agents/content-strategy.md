@@ -1,25 +1,27 @@
 # Content Strategy
 
-*Last updated: 2026-05-10*
-*Source of truth for ShotStudio blog/content pages. Reads `.agents/product-marketing.md`.*
+_Last updated: 2026-05-10_
+_Source of truth for ShotStudio blog/content pages. Reads `.agents/product-marketing.md`._
 
 ## Goal
+
 Pull indie iOS developers into the funnel via search before they evaluate competitors. Primary KPI: organic sessions → sign-up. Secondary: cited by ChatGPT/Perplexity for "best App Store screenshot tool" queries.
 
 ## Content Pillars (4)
 
-| # | Pillar | Owns the question | Buyer stage |
-|---|--------|-------------------|-------------|
-| 1 | **App Store launch playbook** | "I'm submitting my first app — what do I need?" | Awareness |
-| 2 | **Screenshot craft & conversion** | "Why aren't my screenshots converting?" | Awareness → Consideration |
-| 3 | **Tools, alternatives & comparisons** | "Which screenshot tool should I pick?" | Consideration → Decision |
-| 4 | **Indie design shortcuts (anti-Figma)** | "How do I do this without learning design?" | Awareness, brand voice |
+| #   | Pillar                                  | Owns the question                               | Buyer stage               |
+| --- | --------------------------------------- | ----------------------------------------------- | ------------------------- |
+| 1   | **App Store launch playbook**           | "I'm submitting my first app — what do I need?" | Awareness                 |
+| 2   | **Screenshot craft & conversion**       | "Why aren't my screenshots converting?"         | Awareness → Consideration |
+| 3   | **Tools, alternatives & comparisons**   | "Which screenshot tool should I pick?"          | Consideration → Decision  |
+| 4   | **Indie design shortcuts (anti-Figma)** | "How do I do this without learning design?"     | Awareness, brand voice    |
 
 Each pillar maps cleanly onto the ICP's actual pain — submission anxiety, conversion anxiety, tool fatigue, design overwhelm.
 
 ## Topic Clusters
 
 ### Pillar 1 — App Store launch playbook
+
 - App Store Connect walkthrough (first-time submitters)
 - App Store screenshot specs 2026 (1290×2796, sRGB, no transparency)
 - Required vs optional App Store assets (icon, screenshots, preview video)
@@ -28,6 +30,7 @@ Each pillar maps cleanly onto the ICP's actual pain — submission anxiety, conv
 - App Store Connect screenshot upload errors (cluster of niche fixes)
 
 ### Pillar 2 — Screenshot craft & conversion
+
 - What makes an App Store screenshot convert (with public-data analysis)
 - A/B testing screenshots via App Store Connect product page experiments
 - Hero shot vs feature shot vs lifestyle shot — when to use each
@@ -36,6 +39,7 @@ Each pillar maps cleanly onto the ICP's actual pain — submission anxiety, conv
 - Localized screenshots: should you bother?
 
 ### Pillar 3 — Tools, alternatives & comparisons
+
 - Best App Store screenshot generators 2026 (curation page; positions ShotStudio + alternatives honestly)
 - ShotStudio vs AppMockUp (and per-competitor — see programmatic-seo.md)
 - AppMockUp alternatives / Previewed alternatives / Rotato alternatives (per-competitor)
@@ -43,6 +47,7 @@ Each pillar maps cleanly onto the ICP's actual pain — submission anxiety, conv
 - Subscription vs one-time-pay screenshot tools (positioning piece)
 
 ### Pillar 4 — Indie design shortcuts
+
 - App Store screenshots without Figma
 - 5 indie iOS apps with great screenshots (and why they work)
 - The minimum-viable App Store listing
@@ -50,20 +55,20 @@ Each pillar maps cleanly onto the ICP's actual pain — submission anxiety, conv
 
 ## Priority Topics (first 12 — write in this order)
 
-| # | Topic | Type | Pillar | Target keyword | Stage | Why first |
-|---|-------|------|--------|----------------|-------|-----------|
-| 1 | App Store screenshot sizes 2026 (1290×2796 explained) | Searchable | 1 | "app store screenshot size" | Awareness | Highest volume in space, evergreen |
-| 2 | App Store screenshots without Figma | Searchable | 4 | "app store screenshots without figma" | Awareness | Direct ICP language; brand voice |
-| 3 | Best App Store screenshot generators 2026 | Searchable | 3 | "best app store screenshot tool" | Consideration | Commercial intent, anchors comparisons |
-| 4 | What makes an App Store screenshot convert | Shareable | 2 | "app store screenshot conversion" | Consideration | Original POV; shareable |
-| 5 | App Store Connect screenshot upload errors | Searchable | 1 | (long-tail cluster) | Implementation | Captures stuck-at-submission traffic |
-| 6 | A/B testing App Store screenshots | Searchable | 2 | "app store a/b test screenshots" | Implementation | Repeat-purchase trigger (Growth/Studio) |
-| 7 | Subscription vs one-time-pay screenshot tools | Shareable | 3 | "screenshot tool subscription" | Consideration | Positioning piece |
-| 8 | Indie iOS app submission checklist | Searchable | 1 | "indie ios app launch checklist" | Awareness | Lead-magnet potential |
-| 9 | Hero shot vs feature shot vs lifestyle shot | Searchable | 2 | "app store hero screenshot" | Consideration | Internal-link spine for examples |
-| 10 | App Store screenshot copywriting | Searchable | 2 | "app store screenshot copy" | Consideration | Bridges to AI-headline feature |
-| 11 | App Store rejection reasons (assets only) | Searchable | 1 | "app store rejection screenshots" | Awareness | High-anxiety query → trust-building |
-| 12 | 5 indie apps with great screenshots | Shareable | 4 | (no keyword — distribution play) | Awareness | Twitter/Reddit fuel |
+| #   | Topic                                                 | Type       | Pillar | Target keyword                        | Stage          | Why first                               |
+| --- | ----------------------------------------------------- | ---------- | ------ | ------------------------------------- | -------------- | --------------------------------------- |
+| 1   | App Store screenshot sizes 2026 (1290×2796 explained) | Searchable | 1      | "app store screenshot size"           | Awareness      | Highest volume in space, evergreen      |
+| 2   | App Store screenshots without Figma                   | Searchable | 4      | "app store screenshots without figma" | Awareness      | Direct ICP language; brand voice        |
+| 3   | Best App Store screenshot generators 2026             | Searchable | 3      | "best app store screenshot tool"      | Consideration  | Commercial intent, anchors comparisons  |
+| 4   | What makes an App Store screenshot convert            | Shareable  | 2      | "app store screenshot conversion"     | Consideration  | Original POV; shareable                 |
+| 5   | App Store Connect screenshot upload errors            | Searchable | 1      | (long-tail cluster)                   | Implementation | Captures stuck-at-submission traffic    |
+| 6   | A/B testing App Store screenshots                     | Searchable | 2      | "app store a/b test screenshots"      | Implementation | Repeat-purchase trigger (Growth/Studio) |
+| 7   | Subscription vs one-time-pay screenshot tools         | Shareable  | 3      | "screenshot tool subscription"        | Consideration  | Positioning piece                       |
+| 8   | Indie iOS app submission checklist                    | Searchable | 1      | "indie ios app launch checklist"      | Awareness      | Lead-magnet potential                   |
+| 9   | Hero shot vs feature shot vs lifestyle shot           | Searchable | 2      | "app store hero screenshot"           | Consideration  | Internal-link spine for examples        |
+| 10  | App Store screenshot copywriting                      | Searchable | 2      | "app store screenshot copy"           | Consideration  | Bridges to AI-headline feature          |
+| 11  | App Store rejection reasons (assets only)             | Searchable | 1      | "app store rejection screenshots"     | Awareness      | High-anxiety query → trust-building     |
+| 12  | 5 indie apps with great screenshots                   | Shareable  | 4      | (no keyword — distribution play)      | Awareness      | Twitter/Reddit fuel                     |
 
 ## Format & cadence
 
@@ -76,6 +81,7 @@ Each pillar maps cleanly onto the ICP's actual pain — submission anxiety, conv
 ## Voice-of-customer language to keep using
 
 From `.agents/product-marketing.md` — verbatim phrases to mirror:
+
 - "I just need screenshots for the App Store."
 - "I don't want to pay a subscription for something I'll use once."
 - "I'm not a designer."

@@ -74,7 +74,8 @@ export default function CreditsPurchasedEmail({
                 {greeting}
               </Text>
               <Text className="text-base leading-6 text-ink mt-3 mb-0">
-                Thanks for buying credits. Your balance is updated and ready to use.
+                Thanks for buying credits. Your balance is updated and ready to
+                use.
               </Text>
             </Section>
 
@@ -136,9 +137,12 @@ export default function CreditsPurchasedEmail({
                 All sales final. See our{" "}
                 <Link href={`${appUrl}/terms`} className="text-muted underline">
                   Terms
-                </Link>
-                {" "}and{" "}
-                <Link href={`${appUrl}/privacy`} className="text-muted underline">
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href={`${appUrl}/privacy`}
+                  className="text-muted underline"
+                >
                   Privacy Policy
                 </Link>
                 .
@@ -146,8 +150,8 @@ export default function CreditsPurchasedEmail({
               <Text className="text-xs leading-5 text-muted mt-3 mb-0">
                 <Link href={appUrl} className="text-muted underline">
                   shotstudio.dev
-                </Link>
-                {" "}— App Store screenshots, in a minute.
+                </Link>{" "}
+                — App Store screenshots, in a minute.
               </Text>
               <Text className="text-xs leading-5 text-muted mt-1 mb-0">
                 © 2026 ShotStudio

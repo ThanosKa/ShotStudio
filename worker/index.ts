@@ -1,6 +1,10 @@
 import { withSentry } from "@sentry/cloudflare";
 import vinext from "vinext/server/fetch-handler";
-import { resolveConnectionString, runWithJobDb, runWithRequestDb } from "@/lib/db";
+import {
+  resolveConnectionString,
+  runWithJobDb,
+  runWithRequestDb,
+} from "@/lib/db";
 import { ERROR_TRACKING } from "@/lib/error-tracking";
 import { refundAbandonedGenerations } from "@/lib/generation";
 import { logger } from "@/lib/logger";

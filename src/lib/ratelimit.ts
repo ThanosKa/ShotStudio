@@ -61,8 +61,16 @@ function buildLimiter(opts: {
         keepRequestAliveUntil(pending);
         return result;
       } catch (err) {
-        logger.error({ err, prefix: opts.prefix }, "rate limiter failed; failing open");
-        return { success: true, limit: opts.perWindow, remaining: opts.perWindow, reset: 0 };
+        logger.error(
+          { err, prefix: opts.prefix },
+          "rate limiter failed; failing open",
+        );
+        return {
+          success: true,
+          limit: opts.perWindow,
+          remaining: opts.perWindow,
+          reset: 0,
+        };
       }
     },
   };

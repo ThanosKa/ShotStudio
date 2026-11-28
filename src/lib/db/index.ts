@@ -52,9 +52,14 @@ function openScope({
   connectionString: string | undefined;
   ctx: WaitUntil;
 }) {
-  const scope: RequestScope = { connectionString, ctx, pending: [], closed: false };
+  const scope: RequestScope = {
+    connectionString,
+    ctx,
+    pending: [],
+    closed: false,
+  };
   const close = async () => {
-    for (let seen = -1; seen !== scope.pending.length; ) {
+    for (let seen = -1; seen !== scope.pending.length;) {
       seen = scope.pending.length;
       await Promise.all(scope.pending);
     }
@@ -117,7 +122,11 @@ export function runWithRequestDb({
     const contentType = response.headers.get("content-type") ?? "";
     const mayStillQuery =
       scope.db !== undefined || /^text\/(html|x-component)/.test(contentType);
-    if (!response.body || response.headers.has("content-length") || !mayStillQuery) {
+    if (
+      !response.body ||
+      response.headers.has("content-length") ||
+      !mayStillQuery
+    ) {
       ctx.waitUntil(close());
       return response;
     }
@@ -125,7 +134,9 @@ export function runWithRequestDb({
     ctx.waitUntil(
       response.body
         .pipeTo(writable)
-        .catch((err: unknown) => logger.debug({ err }, "response stream stopped early"))
+        .catch((err: unknown) =>
+          logger.debug({ err }, "response stream stopped early"),
+        )
         .then(close),
     );
     return new Response(readable, response);
@@ -160,7 +171,8 @@ function getSharedDb(): Db {
     throw new Error("db used outside a request on a Worker");
   }
   if (!sharedDb) {
-    const client = globalThis.__pgClient ?? createClient(process.env.DATABASE_URL);
+    const client =
+      globalThis.__pgClient ?? createClient(process.env.DATABASE_URL);
     if (process.env.NODE_ENV !== "production") {
       globalThis.__pgClient = client;
     }

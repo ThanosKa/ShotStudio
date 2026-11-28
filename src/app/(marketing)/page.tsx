@@ -14,11 +14,11 @@ import {
   softwareApplicationSchema,
   websiteSchema,
 } from "@/lib/marketing/schema";
-import { indexableCategories, indexableCompetitors } from "@/lib/marketing/pruned";
 import {
-  categoriesByDemand,
-  categoryAnchor,
-} from "@/data/category-editorial";
+  indexableCategories,
+  indexableCompetitors,
+} from "@/lib/marketing/pruned";
+import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { competitorAnchor } from "@/data/competitor-editorial";
 import { getAllPostMetas } from "@/lib/blog";
 
@@ -96,8 +96,8 @@ export default function LandingPage() {
           >
             App Store screenshots by app category
           </Link>{" "}
-          — all {indexableCategories().length} verticals, from VPN app screenshots to
-          running app screenshots.
+          — all {indexableCategories().length} verticals, from VPN app
+          screenshots to running app screenshots.
         </p>
       </Section>
 
@@ -176,10 +176,7 @@ export default function LandingPage() {
         </Section>
       )}
 
-      <Section
-        eyebrow="FAQ"
-        title="Frequently asked questions"
-      >
+      <Section eyebrow="FAQ" title="Frequently asked questions">
         <FadeIn>
           <FAQ />
         </FadeIn>
