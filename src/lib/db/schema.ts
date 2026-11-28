@@ -10,7 +10,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import { STYLE_PRESET_IDS } from "../generation/presets";
+import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 
 export const transactionType = pgEnum("transaction_type", [
   "purchase",

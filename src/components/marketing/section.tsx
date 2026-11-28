@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-interface SectionProps {
+type SectionProps = {
   id?: string;
   eyebrow?: string;
   title: React.ReactNode;
@@ -9,7 +9,7 @@ interface SectionProps {
   className?: string;
   bare?: boolean;
   as?: "h1" | "h2";
-}
+};
 
 export function Section({
   id,

@@ -14,10 +14,10 @@ import {
   pixelBasedPreset,
 } from "react-email";
 
-interface WelcomeEmailProps {
+type WelcomeEmailProps = {
   firstName?: string | null;
   appUrl: string;
-}
+};
 
 export default function WelcomeEmail({ firstName, appUrl }: WelcomeEmailProps) {
   const greeting = firstName?.trim() ? `Hi ${firstName.trim()},` : "Hey,";

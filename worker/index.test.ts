@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
-import { refundAbandonedGenerations } from "@/lib/generation";
+import { refundAbandonedGenerations } from "@/lib/generation/lifecycle";
 import { logger } from "@/lib/logger";
 
 vi.unmock("@/lib/db");
@@ -10,7 +10,9 @@ vi.mock("vinext/server/fetch-handler", () => ({
   default: { fetch: vinextFetch },
 }));
 
-vi.mock("@/lib/generation", () => ({ refundAbandonedGenerations: vi.fn() }));
+vi.mock("@/lib/generation/lifecycle", () => ({
+  refundAbandonedGenerations: vi.fn(),
+}));
 
 const sentEvents = vi.hoisted((): Record<string, any>[] => []);
 vi.mock("@/lib/error-tracking", async (importOriginal) => {

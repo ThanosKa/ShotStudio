@@ -1,4 +1,4 @@
-import { APP_URL, pluralize } from "../utils";
+import { APP_URL, pluralize } from "@/lib/utils";
 import { sendTransactional } from "./send";
 import { creditsPurchasedEmail } from "./templates";
 
