@@ -12,9 +12,6 @@
     "browser": true,
     "node": true
   },
-  "options": {
-    "typeAware": true
-  },
   "ignorePatterns": [".agents/skills/**", ".claude/skills/**"],
   "rules": {
     "nextjs/google-font-display": "warn",
