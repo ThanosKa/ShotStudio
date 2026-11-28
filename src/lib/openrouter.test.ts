@@ -16,6 +16,11 @@ function mockFetch(response: Response) {
   return vi.spyOn(globalThis, "fetch").mockResolvedValue(response);
 }
 
+function jsonBody(init: RequestInit | undefined): unknown {
+  if (typeof init?.body !== "string") throw new Error("expected a JSON body");
+  return JSON.parse(init.body);
+}
+
 describe("generateImage", () => {
   it("posts to the images endpoint with pixel size and reference images, returns base64", async () => {
     const spy = mockFetch(
@@ -31,7 +36,7 @@ describe("generateImage", () => {
     expect(b64).toBe("QUJD");
     const [url, init] = spy.mock.calls[0];
     expect(url).toBe("https://openrouter.ai/api/v1/images");
-    const body = JSON.parse(String(init?.body));
+    const body = jsonBody(init);
     expect(body).toMatchObject({
       model: "openai/gpt-image-2.5-sunburst",
       prompt: "p",
@@ -46,8 +51,8 @@ describe("generateImage", () => {
   it("omits input_references when none are given", async () => {
     const spy = mockFetch(Response.json({ data: [{ b64_json: "QUJD" }] }));
     await generateImage({ prompt: "p", aspectRatio: "1:1", imageSize: "2K" });
-    const body = JSON.parse(String(spy.mock.calls[0][1]?.body));
-    expect(body.size).toBe("2048x2048");
+    const body = jsonBody(spy.mock.calls[0][1]);
+    expect(body).toMatchObject({ size: "2048x2048" });
     expect(body).not.toHaveProperty("input_references");
   });
 

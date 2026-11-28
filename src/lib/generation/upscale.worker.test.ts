@@ -42,9 +42,7 @@ describe("upscaleToAppStore (Worker runtime)", () => {
   });
 
   test("logs an error naming the monthly Images limit when the binding answers 9422", async () => {
-    const error = vi
-      .spyOn(logger, "error")
-      .mockImplementation(() => undefined as never);
+    const error = vi.spyOn(logger, "error").mockImplementation(() => undefined);
     calls.failWith = new Error(
       "IMAGES_TRANSFORM_ERROR 9422: Exceeded monthly transformations",
     );

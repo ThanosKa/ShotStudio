@@ -54,7 +54,7 @@ describe("blog content built into the Worker", () => {
         ssr: entryFile(),
         outDir,
         minify: false,
-        rollupOptions: { output: { entryFileNames: "worker-blog.mjs" } },
+        rolldownOptions: { output: { entryFileNames: "worker-blog.mjs" } },
       },
     });
   }

@@ -133,7 +133,7 @@ export function LandingPricing() {
                   label={`Continue with ${pack.name}`}
                   variant={pack.featured ? "default" : "outline"}
                   busy={busy !== null}
-                  onBuy={buy}
+                  onBuy={(id) => void buy(id)}
                 />
               </Show>
             </div>

@@ -10,9 +10,9 @@ import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 async function rows<T = Record<string, unknown>>(
   query: ReturnType<typeof sql>,
 ): Promise<T[]> {
-  const res = (await db.execute(query)) as unknown;
+  const res: unknown = await db.execute(query);
   if (Array.isArray(res)) return res as T[];
-  return ((res as { rows: T[] }).rows ?? []) as T[];
+  return (res as { rows: T[] }).rows ?? [];
 }
 
 describe("fresh-database bootstrap", () => {

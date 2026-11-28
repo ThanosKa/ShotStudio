@@ -5,8 +5,18 @@ import { db } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { transactions, users } from "@/lib/db/schema";
 import { sendCreditsPurchasedEmail } from "@/lib/emails/credits-purchased";
-import { stripe } from "@/lib/stripe";
 import { createCheckoutSession, runCheckoutFulfillment } from "./checkout";
+
+const createSession = vi.hoisted(() =>
+  vi.fn<
+    (
+      params: Stripe.Checkout.SessionCreateParams,
+    ) => Promise<{ id: string; url: string }>
+  >(async () => ({
+    id: "cs_new_1",
+    url: "https://checkout.stripe.test/c/cs_new_1",
+  })),
+);
 
 vi.mock("@/lib/stripe", () => ({
   stripe: {
@@ -15,14 +25,7 @@ vi.mock("@/lib/stripe", () => ({
         latest_charge: { receipt_url: "https://stripe.test/receipt/x" },
       })),
     },
-    checkout: {
-      sessions: {
-        create: vi.fn(async () => ({
-          id: "cs_new_1",
-          url: "https://checkout.stripe.test/c/cs_new_1",
-        })),
-      },
-    },
+    checkout: { sessions: { create: createSession } },
   },
 }));
 
@@ -174,7 +177,7 @@ describe("runCheckoutFulfillment", () => {
 
 describe("createCheckoutSession", () => {
   test("ok: builds Stripe session with userId metadata, returns checkout url", async () => {
-    vi.mocked(stripe.checkout.sessions.create).mockClear();
+    createSession.mockClear();
 
     const outcome = await createCheckoutSession({
       userId: "u_pay",
@@ -186,8 +189,8 @@ describe("createCheckoutSession", () => {
     if (outcome.kind !== "ok") return;
     expect(outcome.checkoutUrl).toBe("https://checkout.stripe.test/c/cs_new_1");
 
-    expect(vi.mocked(stripe.checkout.sessions.create)).toHaveBeenCalledTimes(1);
-    const arg = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!;
+    expect(createSession).toHaveBeenCalledTimes(1);
+    const arg = createSession.mock.calls[0][0];
     expect(arg.mode).toBe("payment");
     expect(arg.client_reference_id).toBe("u_pay");
     expect(arg.customer_email).toBe("u_pay@test");
@@ -202,7 +205,7 @@ describe("createCheckoutSession", () => {
   });
 
   test("unknown_pack: no Stripe call", async () => {
-    vi.mocked(stripe.checkout.sessions.create).mockClear();
+    createSession.mockClear();
 
     const outcome = await createCheckoutSession({
       userId: "u_pay",
@@ -211,7 +214,7 @@ describe("createCheckoutSession", () => {
     });
 
     expect(outcome).toEqual({ kind: "unknown_pack", packageId: "enterprise" });
-    expect(vi.mocked(stripe.checkout.sessions.create)).not.toHaveBeenCalled();
+    expect(createSession).not.toHaveBeenCalled();
   });
 });
 
