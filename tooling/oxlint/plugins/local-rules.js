@@ -23,6 +23,8 @@ const FRAMEWORK_FUNCTION_NAMES = [
   "onRequestError",
 ];
 
+const FRAMEWORK_FUNCTION_PATTERNS = [/(^r|R)educer$/];
+
 function isDocOnExport({ comment, sourceCode }) {
   if (comment.type !== "Block" || !comment.value.startsWith("*")) return false;
   const next = sourceCode.getTokenAfter(comment, { includeComments: false });
@@ -53,6 +55,12 @@ const noComments = {
   },
 };
 
+function positionalParamCount(node) {
+  return node.params.filter(
+    (param) => param.type !== "Identifier" || param.name !== "this",
+  ).length;
+}
+
 const objectArguments = {
   meta: {
     type: "suggestion",
@@ -64,7 +72,8 @@ const objectArguments = {
       },
     ],
     messages: {
-      positional: "Take one object argument instead of positional params.",
+      positional:
+        "Take one object argument instead of positional params. Exempt: framework signatures, a function typed by its variable, and hot paths listed in this rule's `allow` option.",
     },
   },
   create(context) {
@@ -72,19 +81,62 @@ const objectArguments = {
       ...FRAMEWORK_FUNCTION_NAMES,
       ...(context.options[0]?.allow ?? []),
     ]);
-    const isAllowed = (id) => id?.type === "Identifier" && allowed.has(id.name);
+    const isAllowed = (id) =>
+      id?.type === "Identifier" &&
+      (allowed.has(id.name) ||
+        FRAMEWORK_FUNCTION_PATTERNS.some((pattern) => pattern.test(id.name)));
+    const checkAssigned = (node) => {
+      const parent = node.parent;
+      if (positionalParamCount(node) < 2) return;
+      if (parent?.type !== "VariableDeclarator" || parent.init !== node) return;
+      if (parent.id.typeAnnotation || isAllowed(parent.id)) return;
+      context.report({ node, messageId: "positional" });
+    };
     return {
       FunctionDeclaration(node) {
-        if (node.params.length > 1 && !isAllowed(node.id)) {
+        if (positionalParamCount(node) > 1 && !isAllowed(node.id)) {
           context.report({ node, messageId: "positional" });
         }
       },
-      ArrowFunctionExpression(node) {
-        const parent = node.parent;
-        if (node.params.length < 2 || parent?.type !== "VariableDeclarator")
-          return;
-        if (parent.init !== node || isAllowed(parent.id)) return;
-        context.report({ node, messageId: "positional" });
+      ArrowFunctionExpression: checkAssigned,
+      FunctionExpression: checkAssigned,
+    };
+  },
+};
+
+function isReExport(statement) {
+  switch (statement.type) {
+    case "ImportDeclaration":
+    case "ExportAllDeclaration":
+      return true;
+    case "ExportNamedDeclaration":
+      return statement.declaration == null;
+    case "ExportDefaultDeclaration":
+      return statement.declaration.type === "Identifier";
+    case "ExpressionStatement":
+      return statement.directive != null;
+    default:
+      return false;
+  }
+}
+
+const noBarrelFiles = {
+  meta: {
+    type: "suggestion",
+    messages: {
+      barrel:
+        "This file only re-exports other files. Import from the real file and delete this one.",
+    },
+  },
+  create(context) {
+    return {
+      Program(node) {
+        const firstExport = node.body.find((statement) =>
+          statement.type.startsWith("Export"),
+        );
+        if (firstExport && node.body.every(isReExport)) {
+          context.report({ node: firstExport, messageId: "barrel" });
+        }
       },
     };
   },
@@ -92,7 +144,11 @@ const objectArguments = {
 
 const plugin = {
   meta: { name: "local" },
-  rules: { "no-comments": noComments, "object-arguments": objectArguments },
+  rules: {
+    "no-barrel-files": noBarrelFiles,
+    "no-comments": noComments,
+    "object-arguments": objectArguments,
+  },
 };
 
 export default plugin;
