@@ -1,5 +1,6 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { z } from "zod";
 
 const apiKey = process.env.OPENROUTER_API_KEY;
 if (!apiKey) {
@@ -41,6 +42,10 @@ console.error(`  model: ${model}`);
 console.error(`  aspect: ${aspectRatio ?? "default"}`);
 console.error(`  prompt length: ${prompt.length} chars`);
 
+const imagesResponseSchema = z.object({
+  data: z.tuple([z.object({ b64_json: z.string() })], z.unknown()),
+});
+
 async function main() {
   const res = await fetch("https://openrouter.ai/api/v1/images", {
     method: "POST",
@@ -58,20 +63,8 @@ async function main() {
   }
 
   const json: unknown = await res.json();
-  const first =
-    typeof json === "object" &&
-    json !== null &&
-    "data" in json &&
-    Array.isArray(json.data)
-      ? json.data[0]
-      : undefined;
-  const base64 =
-    typeof first === "object" &&
-    first !== null &&
-    "b64_json" in first &&
-    typeof first.b64_json === "string"
-      ? first.b64_json
-      : undefined;
+  const parsed = imagesResponseSchema.safeParse(json);
+  const base64 = parsed.success ? parsed.data.data[0].b64_json : undefined;
   if (!base64) {
     console.error("No image returned.");
     console.error(JSON.stringify(json, null, 2).slice(0, 2000));
