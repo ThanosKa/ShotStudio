@@ -5,7 +5,8 @@
     "./tooling/oxlint/style.json",
     "./tooling/oxlint/bugs.json",
     "./tooling/oxlint/unsafe.json",
-    "./tooling/oxlint/react-compiler.json"
+    "./tooling/oxlint/react-compiler.json",
+    "./tooling/oxlint/no-use-effect.json"
   ],
   "plugins": ["typescript", "import", "react", "nextjs", "jsx-a11y"],
   "env": {
@@ -75,7 +76,7 @@
   },
   "overrides": [
     {
-      "files": ["src/app/**/error.tsx", "src/app/**/global-error.tsx"],
+      "files": ["src/components/report-error.tsx"],
       "rules": {
         "no-console": "off"
       }

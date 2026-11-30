@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import {
   type StylePresetId,
 } from "@/lib/generation/presets";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
+import { useMountEffect } from "@/hooks/use-mount-effect";
 import { ResultPanel } from "@/components/result-panel";
 import { WizardStepper, WIZARD_STEPS } from "@/components/wizard-stepper";
 import { parseApiError } from "@/lib/http";
@@ -132,19 +133,11 @@ export function Wizard() {
   const pitchChars = pitch.trim().length;
   const audienceChars = audience.trim().length;
 
-  const shotsRef = useRef(shots);
+  const previewUrls = useRef(new Set<string>());
 
-  useEffect(() => {
-    shotsRef.current = shots;
-  }, [shots]);
-
-  useEffect(() => {
-    return () => {
-      for (const s of shotsRef.current) {
-        if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
-      }
-    };
-  }, []);
+  useMountEffect(() => () => {
+    for (const url of previewUrls.current) URL.revokeObjectURL(url);
+  });
 
   function updateShot({
     idx,
@@ -167,6 +160,7 @@ export function Wizard() {
     try {
       const compressed = await compressImage(raw);
       const url = URL.createObjectURL(compressed);
+      previewUrls.current.add(url);
       updateShot({
         idx,
         updater: () => ({
@@ -688,11 +682,6 @@ const SHOT_OUTPUT_LABELS = [
 ] as const;
 
 function GeneratingPanel() {
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => setWidth(85), 50);
-    return () => clearTimeout(t);
-  }, []);
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mx-auto max-w-md rounded-xl border border-border bg-card px-5 py-4">
@@ -704,13 +693,7 @@ function GeneratingPanel() {
           Running 3 parallel jobs · 30–120 seconds.
         </p>
         <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-foreground/10">
-          <span
-            className="block h-full rounded-full bg-foreground"
-            style={{
-              width: `${width}%`,
-              transition: "width 90s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
-          />
+          <span className="block h-full animate-generating-progress rounded-full bg-foreground" />
         </div>
       </div>
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
