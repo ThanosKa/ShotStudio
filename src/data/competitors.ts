@@ -49,7 +49,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Does Screenshots.pro export at the App Store 1290×2796 spec?",
-        a: "Yes — Screenshots.pro covers 23 devices including iPhone 6.9\" portrait (1290×2796), iPad M4, and Pixel 8 Pro, with auto-export to App Store Connect's required device specs. The output spec is correct; the question is whether subscription pricing fits your launch cadence.",
+        a: "Screenshots.pro's homepage lists 23 devices, including iPhone 16 Pro Max, iPad M4 and Pixel 8 (read 2026-11-30). It does not state a 1290×2796 export size or App Store Connect auto-export, so check the output size before you submit. It has a free Basic plan; paid plans are monthly.",
       },
     ],
   },
@@ -136,14 +136,14 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "rotato",
     name: "Rotato",
-    positioning: "A premium one-time-pay 3D mockup desktop app used by Adobe, Google, Amazon, and 200,000+ designers.",
+    positioning: "A premium one-time-pay 3D mockup desktop app for Mac that says it serves 200,000+ brands and freelancers.",
     pricingModel: "One-time pay",
     pricingNote: "Basic, Standard, Premium one-time tiers (no subscription) with 6–12 months of updates.",
     primaryWeakness: "The strongest brand in the category, but it's built for designers and agencies making 3D animation reels — not for an indie who needs three static shots before tomorrow's App Store submission.",
     honestStrengths: [
       "Real 3D engine with 8K export and a Figma plugin — actually different from 2D-template competitors.",
-      "True one-time payment model already proven at scale across 200,000+ users.",
-      "Brand wall (Adobe, Airbnb, Amazon, Frog Design, Google, Starbucks, Uber, Warner Bros) is unmatched in this category.",
+      "True one-time payment model; its homepage claims 200,000+ brands and freelancers (read 2026-11-30).",
+      "Its homepage shows a logo wall (Adobe, Airbnb, Amazon, Google, Starbucks, Uber among them), the biggest brand wall of the tools compared here.",
       "100% offline desktop app — strongest privacy story among competitors that store anything locally.",
     ],
     featureGaps: [
@@ -157,7 +157,7 @@ export const COMPETITORS: Competitor[] = [
     faq: [
       {
         q: "Is Rotato worth it for indie iOS developers?",
-        a: "Rotato is best-in-class for 3D mockups and App Preview videos — 200,000+ users including Adobe, Google, Amazon. For an indie who needs three static App Store shots before tomorrow's submission, it's overkill. Right fit if your job is animation, not just screenshots.",
+        a: "Rotato is best-in-class for 3D mockups and App Preview videos; its homepage claims 200,000+ brands and freelancers. For an indie who needs three static App Store shots before tomorrow's submission, it's overkill. Right fit if your job is animation, not just screenshots.",
       },
       {
         q: "Is Rotato free?",
@@ -169,7 +169,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Does Rotato output App Store screenshots at the right spec?",
-        a: "Yes — Rotato includes App Store templates and exports at up to 8K resolution across 50+ formats including PNG, MP4, and ProRes4444. The iPhone 6.9\" 1290×2796 portrait spec is built into the template library, and the Figma plugin lets you push exports straight into a design pipeline.",
+        a: "Rotato lists App Store templates, 8K export (Premium plan only), ProRes4444 export and a Figma plugin, and says it supports 50+ image and video formats (rotato.app and rotato.app/pricing, read 2026-11-30). It does not publish a 1290×2796 spec on those pages, so check the export size before you submit.",
       },
     ],
   },

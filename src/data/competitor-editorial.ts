@@ -44,7 +44,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
   rotato: {
     anchor: "Rotato alternatives",
     quickAnswer:
-      "Rotato is a premium one-time-pay 3D mockup desktop app used by Adobe, Google, Amazon and 200,000+ designers, with 8K export, a Figma plugin and full App Preview video support. It is built for designers making animation reels, not for an indie who needs three static shots before tomorrow's submission.",
+      "Rotato is a premium one-time-pay 3D mockup desktop app for Mac that says it serves 200,000+ brands and freelancers, with 8K export on its Premium plan, a Figma plugin and App Preview video support. It is built for designers making animation reels, not for an indie who needs three static shots before tomorrow's submission.",
     switchSteps: [
       "Nothing to install — ShotStudio runs in the browser you already have open at 1am.",
       "Upload three screens, name the app, write one line. No virtual camera, no lighting rig, no scene setup.",
