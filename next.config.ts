@@ -3,6 +3,7 @@ import { PRUNED } from "./src/lib/marketing/pruned-list";
 
 const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
+  reactCompiler: true,
   experimental: {
     globalNotFound: true,
   },

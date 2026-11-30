@@ -38,6 +38,9 @@ const generationResponseSchema = z.object({
   imageUrls: z.array(z.string()).optional(),
 });
 
+const GENERATION_FAILED =
+  "Couldn't generate your screenshots. Please try again.";
+
 const CATEGORIES = Object.keys(CATEGORY_DEFAULT_PRESET);
 
 const LAST_STEP = WIZARD_STEPS.length - 1;
@@ -62,6 +65,49 @@ const EMPTY_SHOT: ShotState = {
   previewUrl: null,
   compressing: false,
 };
+
+async function requestGeneration({
+  appName,
+  pitch,
+  audience,
+  category,
+  stylePreset,
+  shots,
+}: {
+  appName: string;
+  pitch: string;
+  audience: string;
+  category: string;
+  stylePreset: string;
+  shots: ShotState[];
+}): Promise<{ imageUrls: string[] } | { error: string }> {
+  try {
+    const fd = new FormData();
+    fd.append("appName", appName.trim());
+    fd.append("pitch", pitch.trim());
+    if (audience.trim()) fd.append("audience", audience.trim());
+    fd.append("category", category);
+    fd.append("stylePreset", stylePreset);
+    shots.forEach((s, i) => {
+      if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
+    });
+    const res = await fetch("/api/generations", {
+      method: "POST",
+      body: fd,
+    });
+    const data: unknown = await res.json().catch(() => null);
+    if (!res.ok || !data || typeof data !== "object") {
+      return { error: parseApiError({ data, fallback: GENERATION_FAILED }) };
+    }
+    const ok = generationResponseSchema.safeParse(data);
+    if (!ok.success || !ok.data.imageUrls?.length) {
+      return { error: GENERATION_FAILED };
+    }
+    return { imageUrls: ok.data.imageUrls };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : GENERATION_FAILED };
+  }
+}
 
 export function Wizard() {
   const router = useRouter();
@@ -226,46 +272,22 @@ export function Wizard() {
       }
     }
     setStatus("submitting");
-    try {
-      const fd = new FormData();
-      fd.append("appName", appName.trim());
-      fd.append("pitch", pitch.trim());
-      if (audience.trim()) fd.append("audience", audience.trim());
-      fd.append("category", category);
-      fd.append("stylePreset", effectivePreset);
-      shots.forEach((s, i) => {
-        if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
-      });
-      const res = await fetch("/api/generations", {
-        method: "POST",
-        body: fd,
-      });
-      const data: unknown = await res.json().catch(() => null);
-      if (!res.ok || !data || typeof data !== "object") {
-        throw new Error(
-          parseApiError({
-            data,
-            fallback: "Couldn't generate your screenshots. Please try again.",
-          }),
-        );
-      }
-      const ok = generationResponseSchema.safeParse(data);
-      if (!ok.success || !ok.data.imageUrls?.length) {
-        throw new Error(
-          "Couldn't generate your screenshots. Please try again.",
-        );
-      }
-      setImages(ok.data.imageUrls);
-      setStatus("done");
-      router.refresh();
-    } catch (err) {
+    const result = await requestGeneration({
+      appName,
+      pitch,
+      audience,
+      category,
+      stylePreset: effectivePreset,
+      shots,
+    });
+    if ("error" in result) {
       setStatus("error");
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Couldn't generate your screenshots. Please try again.",
-      );
+      setError(result.error);
+      return;
     }
+    setImages(result.imageUrls);
+    setStatus("done");
+    router.refresh();
   }
 
   function reset() {

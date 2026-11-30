@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useState } from "react";
 import {
   checkImage,
   nearestAppleSizes,
@@ -9,6 +9,7 @@ import {
   type CheckResult,
   type FitMode,
   type ImageFacts,
+  type ResizeTarget,
 } from "@/lib/screenshot-sizes/check";
 
 type Item = {
@@ -78,6 +79,79 @@ function baseName(name: string): string {
   return dot > 0 ? name.slice(0, dot) : name;
 }
 
+async function downloadResized({
+  items,
+  target,
+  mode,
+  background,
+  format,
+}: {
+  items: Item[];
+  target: ResizeTarget;
+  mode: FitMode;
+  background: string;
+  format: "image/png" | "image/jpeg";
+}): Promise<Status> {
+  try {
+    const { default: JSZip } = await import("jszip");
+    const zip = new JSZip();
+    const extension = format === "image/png" ? "png" : "jpg";
+    const used = new Set<string>();
+    for (const item of items) {
+      const bitmap = await createImageBitmap(item.file);
+      try {
+        const plan = planResize({
+          source: { width: bitmap.width, height: bitmap.height },
+          target,
+          mode,
+        });
+        const canvas = document.createElement("canvas");
+        canvas.width = plan.canvasWidth;
+        canvas.height = plan.canvasHeight;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is not available in this browser.");
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(
+          bitmap,
+          plan.drawX,
+          plan.drawY,
+          plan.drawWidth,
+          plan.drawHeight,
+        );
+        const blob = await canvasToBlob({ canvas, type: format });
+        let name = `${baseName(item.file.name)}-${target.width}x${target.height}.${extension}`;
+        for (let n = 2; used.has(name); n += 1) {
+          name = `${baseName(item.file.name)}-${target.width}x${target.height}-${n}.${extension}`;
+        }
+        used.add(name);
+        zip.file(name, blob);
+      } finally {
+        bitmap.close();
+      }
+    }
+    const archive = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(archive);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `screenshots-${target.width}x${target.height}.zip`;
+    link.click();
+    URL.revokeObjectURL(url);
+    return { kind: "idle" };
+  } catch (err) {
+    return {
+      kind: "error",
+      message:
+        err instanceof Error
+          ? err.message
+          : "Something went wrong building the zip.",
+    };
+  }
+}
+
+const TARGETS = resizeTargets();
+
 const controlClass =
   "h-11 w-full rounded-lg border bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
@@ -87,18 +161,17 @@ export function ScreenshotSizeChecker() {
   const modeId = useId();
   const colorId = useId();
   const formatId = useId();
-  const targets = useMemo(() => resizeTargets(), []);
 
   const [items, setItems] = useState<Item[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [targetKey, setTargetKey] = useState<string>(
-    targets.find((t) => t.id === "apple-1290x2796")?.id ?? targets[0]?.id ?? "",
+    TARGETS.find((t) => t.id === "apple-1290x2796")?.id ?? TARGETS[0]?.id ?? "",
   );
   const [mode, setMode] = useState<FitMode>("contain");
   const [background, setBackground] = useState("#ffffff");
   const [format, setFormat] = useState<"image/png" | "image/jpeg">("image/png");
 
-  const target = targets.find((t) => t.id === targetKey);
+  const target = TARGETS.find((t) => t.id === targetKey);
 
   async function onFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
@@ -132,62 +205,9 @@ export function ScreenshotSizeChecker() {
   async function onDownload() {
     if (!target || items.length === 0) return;
     setStatus({ kind: "busy", message: "Building zip…" });
-    try {
-      const { default: JSZip } = await import("jszip");
-      const zip = new JSZip();
-      const extension = format === "image/png" ? "png" : "jpg";
-      const used = new Set<string>();
-      for (const item of items) {
-        const bitmap = await createImageBitmap(item.file);
-        try {
-          const plan = planResize({
-            source: { width: bitmap.width, height: bitmap.height },
-            target,
-            mode,
-          });
-          const canvas = document.createElement("canvas");
-          canvas.width = plan.canvasWidth;
-          canvas.height = plan.canvasHeight;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) throw new Error("Canvas is not available in this browser.");
-          ctx.fillStyle = background;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(
-            bitmap,
-            plan.drawX,
-            plan.drawY,
-            plan.drawWidth,
-            plan.drawHeight,
-          );
-          const blob = await canvasToBlob({ canvas, type: format });
-          let name = `${baseName(item.file.name)}-${target.width}x${target.height}.${extension}`;
-          for (let n = 2; used.has(name); n += 1) {
-            name = `${baseName(item.file.name)}-${target.width}x${target.height}-${n}.${extension}`;
-          }
-          used.add(name);
-          zip.file(name, blob);
-        } finally {
-          bitmap.close();
-        }
-      }
-      const archive = await zip.generateAsync({ type: "blob" });
-      const url = URL.createObjectURL(archive);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `screenshots-${target.width}x${target.height}.zip`;
-      link.click();
-      URL.revokeObjectURL(url);
-      setStatus({ kind: "idle" });
-    } catch (err) {
-      setStatus({
-        kind: "error",
-        message:
-          err instanceof Error
-            ? err.message
-            : "Something went wrong building the zip.",
-      });
-    }
+    setStatus(
+      await downloadResized({ items, target, mode, background, format }),
+    );
   }
 
   return (
@@ -338,22 +358,18 @@ export function ScreenshotSizeChecker() {
               className={controlClass}
             >
               <optgroup label="App Store Connect">
-                {targets
-                  .filter((t) => t.store === "app-store")
-                  .map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.label}
-                    </option>
-                  ))}
+                {TARGETS.filter((t) => t.store === "app-store").map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label}
+                  </option>
+                ))}
               </optgroup>
               <optgroup label="Google Play">
-                {targets
-                  .filter((t) => t.store === "google-play")
-                  .map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.label}
-                    </option>
-                  ))}
+                {TARGETS.filter((t) => t.store === "google-play").map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label}
+                  </option>
+                ))}
               </optgroup>
             </select>
           </div>
