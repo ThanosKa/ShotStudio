@@ -422,7 +422,7 @@ function StepApp({
                 No matching categories. Try a different search.
               </ComboboxEmpty>
               <ComboboxList>
-                {(item) => (
+                {(item: string) => (
                   <ComboboxItem key={item} value={item}>
                     {formatCategory(item)}
                   </ComboboxItem>
