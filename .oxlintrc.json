@@ -75,7 +75,7 @@
   },
   "overrides": [
     {
-      "files": ["src/app/**/error.tsx", "src/app/**/global-error.tsx"],
+      "files": ["src/components/report-error.tsx"],
       "rules": {
         "no-console": "off"
       }
