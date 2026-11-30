@@ -1,4 +1,6 @@
 import path from "node:path";
+import babel from "@rolldown/plugin-babel";
+import { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
@@ -36,6 +38,7 @@ export default defineConfig({
     vinext({
       images: { optimizer: imagesOptimizer() },
     }),
+    babel({ presets: [reactCompilerPreset()] }),
     cloudflare({
       viteEnvironment: {
         name: "rsc",
