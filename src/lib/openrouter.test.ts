@@ -34,7 +34,7 @@ describe("generateImage", () => {
     });
 
     expect(b64).toBe("QUJD");
-    const [url, init] = spy.mock.calls[0];
+    const [url, init] = spy.mock.calls[0] ?? [];
     expect(url).toBe("https://openrouter.ai/api/v1/images");
     const body = jsonBody(init);
     expect(body).toMatchObject({
@@ -51,7 +51,7 @@ describe("generateImage", () => {
   it("omits input_references when none are given", async () => {
     const spy = mockFetch(Response.json({ data: [{ b64_json: "QUJD" }] }));
     await generateImage({ prompt: "p", aspectRatio: "1:1", imageSize: "2K" });
-    const body = jsonBody(spy.mock.calls[0][1]);
+    const body = jsonBody(spy.mock.calls[0]?.[1]);
     expect(body).toMatchObject({ size: "2048x2048" });
     expect(body).not.toHaveProperty("input_references");
   });

@@ -115,7 +115,7 @@ const generationsOf = (id: string) =>
 async function expectLedgerBalanced(id: string) {
   const row = await rowOf(id);
   const sum = (await transactionsOf(id)).reduce((n, t) => n + t.amount, 0);
-  expect(sum).toBe(row.credits);
+  expect(sum).toBe(row?.credits);
 }
 
 async function expectOldUserUntouched() {
@@ -266,7 +266,7 @@ describe("a reused email held by a live Clerk account that no longer lists it", 
     });
     expect(await transactionsOf("u_old")).toHaveLength(2);
     expect(releaseLines()).toHaveLength(1);
-    expect(releaseLines()[0].ctx).toMatchObject({
+    expect(releaseLines()[0]?.ctx).toMatchObject({
       userId: "u_new",
       releasedFromUserId: "u_old",
       reason: "email_no_longer_on_clerk_user",

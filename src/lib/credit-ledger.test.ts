@@ -33,7 +33,7 @@ async function balanceOf(userId: string) {
     .select({ credits: users.credits })
     .from(users)
     .where(eq(users.id, userId));
-  return u.credits;
+  return u?.credits;
 }
 
 async function transactionsSum(userId: string) {
@@ -43,7 +43,7 @@ async function transactionsSum(userId: string) {
     })
     .from(transactions)
     .where(eq(transactions.userId, userId));
-  return row.total;
+  return row?.total;
 }
 
 async function leaveAbandonedGeneration(userId: string) {

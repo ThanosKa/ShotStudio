@@ -128,8 +128,7 @@ export function Wizard() {
   const [notice, setNotice] = useState<string | null>(null);
   const [images, setImages] = useState<string[] | null>(null);
 
-  const effectivePreset =
-    preset || (category ? CATEGORY_DEFAULT_PRESET[category] : "");
+  const effectivePreset = preset || (CATEGORY_DEFAULT_PRESET[category] ?? "");
   const pitchChars = pitch.trim().length;
   const audienceChars = audience.trim().length;
 
@@ -196,7 +195,8 @@ export function Wizard() {
     });
     const used = files.slice(0, emptyIndices.length);
     used.forEach((f, j) => {
-      void compressIntoSlot({ idx: emptyIndices[j], raw: f });
+      const idx = emptyIndices[j];
+      if (idx !== undefined) void compressIntoSlot({ idx, raw: f });
     });
     if (used.length === 0) {
       setNotice(
@@ -224,10 +224,10 @@ export function Wizard() {
       return null;
     }
     if (s === 1) {
-      for (let i = 0; i < 3; i++) {
-        if (shots[i].compressing)
+      for (const [i, shot] of shots.entries()) {
+        if (shot.compressing)
           return `Screenshot ${i + 1} is processing. Please wait.`;
-        if (!shots[i].file) return `Please upload screenshot ${i + 1}.`;
+        if (!shot.file) return `Please upload screenshot ${i + 1}.`;
       }
       return null;
     }
@@ -554,7 +554,7 @@ function StepScreenshots({
             key={label}
             idx={idx}
             label={label}
-            shot={shots[idx]}
+            shot={shots[idx] ?? EMPTY_SHOT}
             onFile={(f) => setShotFile({ idx, file: f })}
           />
         ))}

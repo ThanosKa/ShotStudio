@@ -62,7 +62,10 @@ describe("generateSet", () => {
     expect(outcome.shots).toHaveLength(3);
     for (const url of outcome.shots) {
       expect(url.startsWith("data:image/png;base64,")).toBe(true);
-      const png = Buffer.from(url.split(",")[1], "base64");
+      const png = Buffer.from(
+        url.replace(/^data:image\/png;base64,/, ""),
+        "base64",
+      );
       const meta = await sharp(png).metadata();
       expect(meta.format).toBe("png");
       expect([meta.width, meta.height]).toEqual([1290, 2796]);
@@ -73,9 +76,11 @@ describe("generateSet", () => {
     const colours = ["red", "green", "blue"];
     const images = await Promise.all(colours.map((c) => solidPng(c)));
     vi.mocked(generateImage).mockImplementation(async ({ referenceImages }) => {
-      const idx = Number(referenceImages![0].slice(-1));
+      const idx = Number(referenceImages?.[0]?.slice(-1));
       await new Promise((r) => setTimeout(r, (3 - idx) * 100));
-      return images[idx];
+      const image = images[idx];
+      if (!image) throw new Error(`no image for reference ${idx}`);
+      return image;
     });
 
     const outcome = await run();
@@ -84,16 +89,18 @@ describe("generateSet", () => {
     if (outcome.kind !== "ok") return;
     const centres = await Promise.all(
       outcome.shots.map(async (url) => {
-        const { data } = await sharp(Buffer.from(url.split(",")[1], "base64"))
+        const { data } = await sharp(
+          Buffer.from(url.replace(/^data:image\/png;base64,/, ""), "base64"),
+        )
           .extract({ left: 645, top: 1398, width: 1, height: 1 })
           .raw()
           .toBuffer({ resolveWithObject: true });
         return [...data];
       }),
     );
-    expect(centres[0][0]).toBeGreaterThan(200);
-    expect(centres[1][1]).toBeGreaterThan(100);
-    expect(centres[2][2]).toBeGreaterThan(200);
+    expect(centres[0]?.[0]).toBeGreaterThan(200);
+    expect(centres[1]?.[1]).toBeGreaterThan(100);
+    expect(centres[2]?.[2]).toBeGreaterThan(200);
   });
 
   test("sends each Shot Role its own Reference Screenshot", async () => {
@@ -103,12 +110,12 @@ describe("generateSet", () => {
     PURPOSES.forEach((purpose, i) => {
       const matching = callsFor(`data:ref-${i}`);
       expect(matching).toHaveLength(1);
-      expect(matching[0].referenceImages).toEqual([`data:ref-${i}`]);
-      expect(matching[0].prompt).toContain(purpose);
+      expect(matching[0]?.referenceImages).toEqual([`data:ref-${i}`]);
+      expect(matching[0]?.prompt).toContain(purpose);
     });
-    expect(callsFor("data:ref-0")[0].prompt).toContain("hero_feature");
-    expect(callsFor("data:ref-1")[0].prompt).toContain("differentiator");
-    expect(callsFor("data:ref-2")[0].prompt).toContain("another_feature");
+    expect(callsFor("data:ref-0")[0]?.prompt).toContain("hero_feature");
+    expect(callsFor("data:ref-1")[0]?.prompt).toContain("differentiator");
+    expect(callsFor("data:ref-2")[0]?.prompt).toContain("another_feature");
   });
 
   test("a failed first attempt and a good second attempt give ok, with two calls for that Shot Role", async () => {
