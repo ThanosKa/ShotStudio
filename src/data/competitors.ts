@@ -49,7 +49,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Does Screenshots.pro export at the App Store 1290×2796 spec?",
-        a: "Screenshots.pro's homepage lists 23 devices, including iPhone 16 Pro Max, iPad M4 and Pixel 8 (read 2026-11-30). It does not state a 1290×2796 export size or App Store Connect auto-export, so check the output size before you submit. It has a free Basic plan; paid plans are monthly.",
+        a: "Screenshots.pro's homepage lists 23 devices, including iPhone 16 Pro Max, iPad M4 and Pixel 8 (read 2026-11-30). It says it automatically resizes screenshots for the sizes the App Store requires, but does not state a 1290×2796 export size, so check the output size before you submit. It has a free Basic plan; paid plans start at $19 a month (annual billing is also offered).",
       },
     ],
   },

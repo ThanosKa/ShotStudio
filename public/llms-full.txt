@@ -135,7 +135,7 @@ There is a free Basic plan ($0): all devices, all pre-made templates, all editor
 For one-time-pay indie use, ShotStudio ($7 for two sets, preset matched to your category, zero image persistence) and Previewed's $9.99 one-time Plus tier are the closest matches. AppMockUp Studio is free if you don't mind manual template editing. Rotato is the strongest pick if you also need 3D animation or App Preview videos.
 
 **Does Screenshots.pro export at the App Store 1290×2796 spec?**
-Screenshots.pro's homepage lists 23 devices, including iPhone 16 Pro Max, iPad M4 and Pixel 8 (read 2026-11-30). It does not state a 1290×2796 export size or App Store Connect auto-export, so check the output size before you submit. It has a free Basic plan; paid plans are monthly.
+Screenshots.pro's homepage lists 23 devices, including iPhone 16 Pro Max, iPad M4 and Pixel 8 (read 2026-11-30). It says it automatically resizes screenshots for the sizes the App Store requires, but does not state a 1290×2796 export size, so check the output size before you submit. It has a free Basic plan; paid plans start at $19 a month (annual billing is also offered).
 
 ### AppMockUp (https://shotstudio.dev/alternatives/appmockup)
 
