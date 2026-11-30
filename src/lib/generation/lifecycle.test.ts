@@ -60,22 +60,22 @@ describe("runGeneration", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_ok"));
-    expect(u.credits).toBe(2);
+    expect(u?.credits).toBe(2);
 
     const txs = await db
       .select()
       .from(transactions)
       .where(eq(transactions.userId, "u_ok"));
     expect(txs).toHaveLength(1);
-    expect(txs[0].type).toBe("usage");
-    expect(txs[0].amount).toBe(-1);
+    expect(txs[0]?.type).toBe("usage");
+    expect(txs[0]?.amount).toBe(-1);
 
     const [gen] = await db
       .select()
       .from(generations)
       .where(eq(generations.id, outcome.generationId));
-    expect(gen.status).toBe("complete");
-    expect(gen.completedAt).not.toBeNull();
+    expect(gen?.status).toBe("complete");
+    expect(gen?.completedAt).not.toBeNull();
   });
 
   test("when shots fail: balance restored, matched usage+refund pair, generation failed", async () => {
@@ -92,7 +92,7 @@ describe("runGeneration", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_fail"));
-    expect(u.credits).toBe(5);
+    expect(u?.credits).toBe(5);
 
     const txs = await db
       .select()
@@ -101,17 +101,17 @@ describe("runGeneration", () => {
     const usage = txs.filter((t) => t.type === "usage");
     const refunds = txs.filter((t) => t.type === "refund");
     expect(usage).toHaveLength(1);
-    expect(usage[0].amount).toBe(-1);
+    expect(usage[0]?.amount).toBe(-1);
     expect(refunds).toHaveLength(1);
-    expect(refunds[0].amount).toBe(1);
+    expect(refunds[0]?.amount).toBe(1);
 
     const gens = await db
       .select()
       .from(generations)
       .where(eq(generations.userId, "u_fail"));
     expect(gens).toHaveLength(1);
-    expect(gens[0].status).toBe("failed");
-    expect(gens[0].failureReason).toBeTruthy();
+    expect(gens[0]?.status).toBe("failed");
+    expect(gens[0]?.failureReason).toBeTruthy();
   });
 
   test("returns user_not_ready when users row is missing; no rows written", async () => {
@@ -148,7 +148,7 @@ describe("runGeneration", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_big"));
-    expect(u.credits).toBe(5);
+    expect(u?.credits).toBe(5);
 
     const txs = await db
       .select()
@@ -172,7 +172,7 @@ describe("runGeneration", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_mime"));
-    expect(u.credits).toBe(5);
+    expect(u?.credits).toBe(5);
   });
 });
 
@@ -186,7 +186,7 @@ async function creditsOf(userId: string) {
     .select({ credits: users.credits })
     .from(users)
     .where(eq(users.id, userId));
-  return u.credits;
+  return u?.credits;
 }
 
 async function refundsOf(userId: string) {
@@ -210,6 +210,7 @@ async function abandonedGeneration(userId: string, minutesAgo: number) {
     })
     .returning({ id: generations.id });
   await db.insert(transactions).values({ userId, type: "usage", amount: -1 });
+  if (!row) throw new Error("Generation insert returned no row");
   return row.id;
 }
 
@@ -224,7 +225,7 @@ describe("runGeneration on a Worker", () => {
     const outcome = await runGeneration(inputFor("u_alive"));
 
     expect(vi.mocked(keepRequestAliveUntil)).toHaveBeenCalledTimes(1);
-    const handedOver = vi.mocked(keepRequestAliveUntil).mock.calls[0][0];
+    const handedOver = vi.mocked(keepRequestAliveUntil).mock.calls[0]?.[0];
     await expect(handedOver).resolves.toEqual(outcome);
     expect(outcome.kind).toBe("failed_and_refunded");
     expect(await creditsOf("u_alive")).toBe(1);
@@ -242,14 +243,14 @@ describe("refundAbandonedGenerations", () => {
     expect(await creditsOf("u_gone")).toBe(3);
     const refunds = await refundsOf("u_gone");
     expect(refunds).toHaveLength(1);
-    expect(refunds[0].amount).toBe(1);
-    expect(refunds[0].metadata).toMatchObject({ generationId });
+    expect(refunds[0]?.amount).toBe(1);
+    expect(refunds[0]?.metadata).toMatchObject({ generationId });
     const [gen] = await db
       .select()
       .from(generations)
       .where(eq(generations.id, generationId));
-    expect(gen.status).toBe("failed");
-    expect(gen.failureReason).toBeTruthy();
+    expect(gen?.status).toBe("failed");
+    expect(gen?.failureReason).toBeTruthy();
   });
 
   test("leaves a Generation that may still be running alone", async () => {

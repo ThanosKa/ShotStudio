@@ -57,7 +57,9 @@ describe("runGeneration reference screenshots", () => {
         prompt.includes(`Shot role: ${role}`),
       );
       if (i === -1) throw new Error("prompt names no known Shot Role");
-      return generated[i].toString("base64");
+      const image = generated[i];
+      if (!image) throw new Error(`no generated image for Shot Role ${i}`);
+      return image.toString("base64");
     });
 
     const outcome = await runGeneration({
@@ -79,7 +81,7 @@ describe("runGeneration reference screenshots", () => {
         c.prompt.includes(`Shot role: ${role}`),
       );
       expect(forRole).toHaveLength(1);
-      expect(forRole[0].referenceImages).toEqual([sent[i]]);
+      expect(forRole[0]?.referenceImages).toEqual([sent[i]]);
     });
 
     expect(outcome.imageUrls).toHaveLength(3);

@@ -72,8 +72,8 @@ describe("fresh-database bootstrap", () => {
         and indexname = 'transactions_stripe_payment_id_uniq'
     `);
     expect(idx).toBeDefined();
-    expect(idx.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
-    expect(idx.indexdef).toMatch(/WHERE .*stripe_payment_id IS NOT NULL/i);
+    expect(idx?.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
+    expect(idx?.indexdef).toMatch(/WHERE .*stripe_payment_id IS NOT NULL/i);
   });
 
   test("users.stripe_customer_id unique index is PARTIAL (0003)", async () => {
@@ -83,8 +83,8 @@ describe("fresh-database bootstrap", () => {
         and indexname = 'users_stripe_customer_id_uniq'
     `);
     expect(idx).toBeDefined();
-    expect(idx.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
-    expect(idx.indexdef).toMatch(/WHERE .*stripe_customer_id IS NOT NULL/i);
+    expect(idx?.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
+    expect(idx?.indexdef).toMatch(/WHERE .*stripe_customer_id IS NOT NULL/i);
   });
 
   test("multiple users may have a null stripe_customer_id", async () => {
@@ -149,7 +149,7 @@ describe("fresh-database bootstrap", () => {
       .insert(transactions)
       .values({ userId: "p4", type: "usage", amount: -1 })
       .returning({ id: transactions.id });
-    expect(row.id).toMatch(
+    expect(row?.id).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
     );
   });
@@ -184,7 +184,7 @@ describe("credit accounting on a fresh database", () => {
       .from(users)
       .where(eq(users.id, "acct"));
 
-    expect(sum).toBe(u.credits);
+    expect(sum).toBe(u?.credits);
   });
 
   test("grant is idempotent per Stripe checkout session id (replay-safe)", async () => {

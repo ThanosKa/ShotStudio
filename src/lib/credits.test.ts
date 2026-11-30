@@ -46,7 +46,7 @@ describe("ensureUser", () => {
 
     const rows = await db.select().from(users).where(eq(users.id, "u_race"));
     expect(rows).toHaveLength(1);
-    expect(rows[0].credits).toBe(0);
+    expect(rows[0]?.credits).toBe(0);
   });
 });
 
@@ -65,8 +65,8 @@ describe("debit", () => {
     expect(balance).toBe(2);
     const usage = (await usageRows("d1")).filter((t) => t.type === "usage");
     expect(usage).toHaveLength(1);
-    expect(usage[0].amount).toBe(-1);
-    expect(usage[0].metadata).toEqual({ reason: "generation" });
+    expect(usage[0]?.amount).toBe(-1);
+    expect(usage[0]?.metadata).toEqual({ reason: "generation" });
   });
 
   test("at balance 0 throws InsufficientCreditsError and writes nothing", async () => {
@@ -78,7 +78,7 @@ describe("debit", () => {
 
     expect(await usageRows("d2")).toHaveLength(0);
     const [u] = await db.select().from(users).where(eq(users.id, "d2"));
-    expect(u.credits).toBe(0);
+    expect(u?.credits).toBe(0);
   });
 
   test("throws UserNotFoundError for an unknown User", async () => {
@@ -101,7 +101,7 @@ describe("debit", () => {
     ).rejects.toThrow("boom");
 
     const [u] = await db.select().from(users).where(eq(users.id, "d3"));
-    expect(u.credits).toBe(1);
+    expect(u?.credits).toBe(1);
     expect(
       (await usageRows("d3")).filter((t) => t.type === "usage"),
     ).toHaveLength(0);

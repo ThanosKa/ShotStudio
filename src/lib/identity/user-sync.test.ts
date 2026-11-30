@@ -157,7 +157,7 @@ describe("applyClerkEvent with a primary address that is not the first", () => {
       }),
     );
     const [row] = await db.select().from(users).where(eq(users.id, "p1"));
-    expect(row.email).toBe("primary@example.com");
+    expect(row?.email).toBe("primary@example.com");
     expect(welcome).toHaveBeenCalledTimes(1);
     expect(welcome).toHaveBeenCalledWith(
       expect.objectContaining({ to: "primary@example.com" }),
@@ -173,6 +173,6 @@ describe("applyClerkEvent with a primary address that is not the first", () => {
       ev("user.updated", { ...data, primary_email_address_id: "idn_2" }),
     );
     const [row] = await db.select().from(users).where(eq(users.id, "p2"));
-    expect(row.email).toBe("primary@example.com");
+    expect(row?.email).toBe("primary@example.com");
   });
 });

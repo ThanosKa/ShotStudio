@@ -254,7 +254,7 @@ export default async function BlogPostPage({
                   >
                     {categoryAnchor(c)}
                   </Link>{" "}
-                  — {c.whatConverts[0].toLowerCase()}
+                  — {c.whatConverts[0]?.toLowerCase()}
                 </li>
               ))}
               <li>

@@ -23,7 +23,7 @@ const ROLES: ShotRole[] = ["hero_feature", "differentiator", "another_feature"];
 const ACTIVE_ROLES: ShotRole[] =
   process.env.NODE_ENV === "development" ? ["hero_feature"] : ROLES;
 
-const REF_INDEX: Record<ShotRole, number> = {
+const REF_INDEX: Record<ShotRole, 0 | 1 | 2> = {
   hero_feature: 0,
   differentiator: 1,
   another_feature: 2,

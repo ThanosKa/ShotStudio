@@ -50,13 +50,17 @@ export async function POST(req: NextRequest) {
       }
       const input = parsed.data;
 
-      const screenshotFiles: File[] = [];
-      for (let i = 0; i < 3; i++) {
-        const f = formData.get(`screenshot_${i}`);
-        if (!(f instanceof File)) {
-          return jsonError({ status: 400, error: `Missing screenshot_${i}` });
-        }
-        screenshotFiles.push(f);
+      const [shot0, shot1, shot2] = [0, 1, 2].map((i) =>
+        formData.get(`screenshot_${i}`),
+      );
+      if (!(shot0 instanceof File)) {
+        return jsonError({ status: 400, error: "Missing screenshot_0" });
+      }
+      if (!(shot1 instanceof File)) {
+        return jsonError({ status: 400, error: "Missing screenshot_1" });
+      }
+      if (!(shot2 instanceof File)) {
+        return jsonError({ status: 400, error: "Missing screenshot_2" });
       }
 
       const startedAt = Date.now();
@@ -67,11 +71,7 @@ export async function POST(req: NextRequest) {
         audience: input.audience,
         category: input.category,
         stylePreset: input.stylePreset,
-        screenshots: [
-          screenshotFiles[0],
-          screenshotFiles[1],
-          screenshotFiles[2],
-        ],
+        screenshots: [shot0, shot1, shot2],
       });
       const durationMs = Date.now() - startedAt;
 

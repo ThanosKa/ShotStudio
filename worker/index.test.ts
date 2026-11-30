@@ -42,7 +42,8 @@ import { onRequestError } from "@/instrumentation";
 import worker from "./index";
 
 const ctx = { waitUntil: () => {} };
-const exceptionValue = (event: Event) => event.exception?.values?.[0]?.value;
+const exceptionValue = (event: Event | undefined) =>
+  event?.exception?.values?.[0]?.value;
 const cron = { cron: "*/5 * * * *", scheduledTime: Date.now() };
 
 function collectingCtx() {
@@ -193,7 +194,7 @@ describe("Error tracking", () => {
     expect(response.status).toBe(500);
     expect(sentEvents).toHaveLength(1);
     expect(exceptionValue(sentEvents[0])).toBe("route exploded");
-    expect(sentEvents[0].tags).toMatchObject({
+    expect(sentEvents[0]?.tags).toMatchObject({
       routePath: "/api/checkout",
       routeType: "route",
       digest: "123",
@@ -220,12 +221,12 @@ describe("Error tracking", () => {
 
     expect(sentEvents).toHaveLength(1);
     expect(exceptionValue(sentEvents[0])).toBe("stripe down for [email]");
-    expect(sentEvents[0].tags).toMatchObject({ log: "checkout failed" });
-    expect(sentEvents[0].request).toEqual({
+    expect(sentEvents[0]?.tags).toMatchObject({ log: "checkout failed" });
+    expect(sentEvents[0]?.request).toEqual({
       method: "POST",
       url: "https://example.test/api/checkout",
     });
-    expect(sentEvents[0].user).toBeUndefined();
+    expect(sentEvents[0]?.user).toBeUndefined();
   });
 
   it("reports a failing Cron Trigger run", async () => {
@@ -245,7 +246,7 @@ describe("Error tracking", () => {
     await settled();
 
     expect(sentEvents.map(exceptionValue)).toEqual(["database unreachable"]);
-    expect(sentEvents[0].exception?.values?.[0]?.mechanism?.type).toBe(
+    expect(sentEvents[0]?.exception?.values?.[0]?.mechanism?.type).toBe(
       "auto.faas.cloudflare.scheduled",
     );
   });

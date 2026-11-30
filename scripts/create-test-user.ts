@@ -10,8 +10,9 @@ async function main() {
   const clerk = createClerkClient({ secretKey });
 
   const existing = await clerk.users.getUserList({ emailAddress: [EMAIL] });
-  if (existing.data.length > 0) {
-    console.log("User already exists:", existing.data[0].id, EMAIL);
+  const [existingUser] = existing.data;
+  if (existingUser) {
+    console.log("User already exists:", existingUser.id, EMAIL);
     process.exit(0);
   }
 

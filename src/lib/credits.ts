@@ -39,7 +39,8 @@ export async function debit({
     .where(sql`${users.id} = ${userId} AND ${users.credits} >= 1`)
     .returning({ credits: users.credits });
 
-  if (updated.length === 0) {
+  const [debited] = updated;
+  if (!debited) {
     const [exists] = await within
       .select({ id: users.id })
       .from(users)
@@ -56,7 +57,7 @@ export async function debit({
     metadata,
   });
 
-  return updated[0].credits;
+  return debited.credits;
 }
 
 /**
@@ -81,7 +82,8 @@ export async function refund({
       .where(eq(users.id, userId))
       .returning({ credits: users.credits });
 
-    if (updated.length === 0) throw new UserNotFoundError(userId);
+    const [refunded] = updated;
+    if (!refunded) throw new UserNotFoundError(userId);
 
     await tx.insert(transactions).values({
       userId,
@@ -90,7 +92,7 @@ export async function refund({
       metadata: metadata ?? null,
     });
 
-    return updated[0].credits;
+    return refunded.credits;
   });
 }
 
@@ -140,7 +142,8 @@ export async function grant({
       .where(eq(users.id, userId))
       .returning({ credits: users.credits });
 
-    if (updated.length === 0) throw new UserNotFoundError(userId);
-    return { granted: true, balance: updated[0].credits };
+    const [granted] = updated;
+    if (!granted) throw new UserNotFoundError(userId);
+    return { granted: true, balance: granted.credits };
   });
 }

@@ -9,14 +9,12 @@ if (!apiKey) {
 }
 
 const args = new Map<string, string>();
-for (let i = 2; i < process.argv.length; i++) {
-  const a = process.argv[i];
-  if (
-    a.startsWith("--") &&
-    process.argv[i + 1] &&
-    !process.argv[i + 1].startsWith("--")
-  ) {
-    args.set(a.slice(2), process.argv[i + 1]);
+const argv = process.argv.slice(2);
+for (let i = 0; i < argv.length; i++) {
+  const a = argv[i];
+  const next = argv[i + 1];
+  if (a?.startsWith("--") && next && !next.startsWith("--")) {
+    args.set(a.slice(2), next);
     i++;
   }
 }

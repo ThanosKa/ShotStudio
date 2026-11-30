@@ -40,8 +40,7 @@ const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024;
 function validateScreenshots(
   files: readonly File[],
 ): { kind: "invalid_input"; message: string } | null {
-  for (let i = 0; i < files.length; i++) {
-    const f = files[i];
+  for (const f of files) {
     if (!isAllowedScreenshotMime(f.type)) {
       return {
         kind: "invalid_input",
@@ -79,6 +78,7 @@ async function debitAndStartGeneration(
       })
       .returning({ id: generations.id });
 
+    if (!row) throw new Error("Generation insert returned no row");
     return { generationId: row.id };
   });
 }

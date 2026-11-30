@@ -216,8 +216,7 @@ const DottedGlowCanvas = ({
       ctx.fillStyle = resolvedColor;
 
       const time = (now / 1000) * Math.max(speedScale, 0);
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
+      for (const d of dots) {
         const mod = (time * d.speed + d.phase) % 2;
         const lin = mod < 1 ? mod : 2 - mod;
         const a = 0.25 + 0.55 * lin;
