@@ -24,7 +24,6 @@ One-time-pay AI App Store screenshot generator: 3 raw mobile screenshots → a p
 ## Before working on
 
 - Any Next.js feature → read the matching guide in `node_modules/next/dist/docs/` first: this version has breaking changes from your training data. Heed deprecation notices.
-- Any code (writing, editing or reviewing a diff) → read `CODING_STANDARDS.md`
 - Credit balances, debit, `grant` or `refund` → read `.claude/docs/credits.md`
 - The generation route or `src/lib/generation/` → read `.claude/docs/generation.md`
 - Stripe or Clerk webhooks, or transactional email → read `.claude/docs/webhooks.md`
@@ -35,6 +34,15 @@ One-time-pay AI App Store screenshot generator: 3 raw mobile screenshots → a p
 - Marketing copy, blog posts or SEO pages → read `.agents/product-marketing.md`; code wins on product facts
 - `src/app/sitemap.ts` or `src/app/robots.ts` → read `.claude/docs/seo-files.md`
 - Pruning or restoring a `/screenshots-for` or `/alternatives` URL → read "How pruning works" in `PRUNED.md`
+
+## Code conventions
+
+- Data access is Drizzle (`src/lib/db/`), not Supabase RPC.
+- Server logs go through `@/lib/logger` (pino); client error boundaries, `scripts/` and the logger's own Workers destination (`src/lib/logger/console-line.ts`, which writes each line with the console method for its level so it reaches Workers Logs) keep `console`. Put errors under the `err` key: an `error` or `fatal` line whose `err` is an `Error` also goes to error tracking, so log an expected failure at `warn`.
+- Wrap authenticated API routes in `withAuthenticatedUser` (`src/lib/route-auth.ts`: Clerk auth, rate limit, JIT user sync) and add the path to `isProtectedRoute` in `src/proxy.ts`.
+- Return route errors with `jsonError({ status, error })` (`src/lib/http.ts`). The client shows that message as is, so write it as user-facing copy.
+- Domain functions return a `{ kind: ... }` outcome union (`GenerationOutcome`, `CheckoutFulfillmentOutcome`); the route switches on `kind` and maps each case to a status and a log line.
+- Declare `export const runtime = "nodejs"` and `export const dynamic = "force-dynamic"` on route handlers. Next (the Vercel fallback) reads both; on the Worker vinext only checks `runtime` for `"edge"`, so `"nodejs"` changes nothing there.
 
 ## Scope
 
