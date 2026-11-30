@@ -130,7 +130,10 @@ export function runWithRequestDb({
       ctx.waitUntil(close());
       return response;
     }
-    const { readable, writable } = new TransformStream();
+    const { readable, writable } = new TransformStream<
+      Uint8Array<ArrayBuffer>,
+      Uint8Array<ArrayBuffer>
+    >();
     ctx.waitUntil(
       response.body
         .pipeTo(writable)
@@ -191,10 +194,11 @@ function currentDb(): Db {
   return scope.db;
 }
 
+// oxlint-disable-next-line typescript/no-unsafe-assignment -- a forwarding Proxy needs a Db-typed target, and no property of it is ever read
 const dbTarget: Db = Object.create(Object.prototype);
 
 /** Resolves on every access: the request's client on a Worker, a shared one under Node. */
 export const db = new Proxy(dbTarget, {
-  get: (_target, property) => Reflect.get(currentDb(), property),
+  get: (_target, property): unknown => Reflect.get(currentDb(), property),
 });
 export { schema };

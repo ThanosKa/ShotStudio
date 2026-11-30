@@ -1,3 +1,4 @@
+import type { Event } from "@sentry/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { refundAbandonedGenerations } from "@/lib/generation/lifecycle";
@@ -14,7 +15,7 @@ vi.mock("@/lib/generation/lifecycle", () => ({
   refundAbandonedGenerations: vi.fn(),
 }));
 
-const sentEvents = vi.hoisted((): Record<string, any>[] => []);
+const sentEvents = vi.hoisted((): Event[] => []);
 vi.mock("@/lib/error-tracking", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/error-tracking")>();
   return {
@@ -26,10 +27,7 @@ vi.mock("@/lib/error-tracking", async (importOriginal) => {
       }),
       dsn: "https://public@errors.example.test/1",
       transport: () => ({
-        send: async ([, items]: [
-          unknown,
-          [{ type: string }, Record<string, any>][],
-        ]) => {
+        send: async ([, items]: [unknown, [{ type: string }, Event][]]) => {
           for (const [header, payload] of items)
             if (header.type === "event") sentEvents.push(payload);
           return { statusCode: 200 };
@@ -44,6 +42,7 @@ import { onRequestError } from "@/instrumentation";
 import worker from "./index";
 
 const ctx = { waitUntil: () => {} };
+const exceptionValue = (event: Event) => event.exception?.values?.[0]?.value;
 const cron = { cron: "*/5 * * * *", scheduledTime: Date.now() };
 
 function collectingCtx() {
@@ -160,9 +159,7 @@ describe("Error tracking", () => {
     ).rejects.toThrow("page exploded");
     await settled();
 
-    expect(sentEvents.map((e) => e.exception.values[0].value)).toEqual([
-      "page exploded",
-    ]);
+    expect(sentEvents.map(exceptionValue)).toEqual(["page exploded"]);
   });
 
   it("reports a route error that vinext answers with a 500 itself", async () => {
@@ -195,7 +192,7 @@ describe("Error tracking", () => {
 
     expect(response.status).toBe(500);
     expect(sentEvents).toHaveLength(1);
-    expect(sentEvents[0].exception.values[0].value).toBe("route exploded");
+    expect(exceptionValue(sentEvents[0])).toBe("route exploded");
     expect(sentEvents[0].tags).toMatchObject({
       routePath: "/api/checkout",
       routeType: "route",
@@ -222,9 +219,7 @@ describe("Error tracking", () => {
     await settled();
 
     expect(sentEvents).toHaveLength(1);
-    expect(sentEvents[0].exception.values[0].value).toBe(
-      "stripe down for [email]",
-    );
+    expect(exceptionValue(sentEvents[0])).toBe("stripe down for [email]");
     expect(sentEvents[0].tags).toMatchObject({ log: "checkout failed" });
     expect(sentEvents[0].request).toEqual({
       method: "POST",
@@ -249,10 +244,8 @@ describe("Error tracking", () => {
     );
     await settled();
 
-    expect(sentEvents.map((e) => e.exception.values[0].value)).toEqual([
-      "database unreachable",
-    ]);
-    expect(sentEvents[0].exception.values[0].mechanism.type).toBe(
+    expect(sentEvents.map(exceptionValue)).toEqual(["database unreachable"]);
+    expect(sentEvents[0].exception?.values?.[0]?.mechanism?.type).toBe(
       "auto.faas.cloudflare.scheduled",
     );
   });
