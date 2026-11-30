@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Show, SignUpButton } from "@clerk/nextjs";
-import { parseApiError } from "@/lib/http";
+import { startCheckout } from "@/lib/billing/start-checkout";
 import { cn, pluralize } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { BuyPackButton } from "@/components/marketing/buy-pack-button";
@@ -44,32 +44,9 @@ export function LandingPricing() {
     if (busy !== null) return;
     setBusy(packageId);
     setError(null);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageId }),
-      });
-      const data: unknown = await res.json().catch(() => null);
-      if (
-        !res.ok ||
-        !data ||
-        typeof data !== "object" ||
-        !("checkoutUrl" in data) ||
-        typeof data.checkoutUrl !== "string"
-      ) {
-        setError(
-          parseApiError({
-            data,
-            fallback: "Couldn't start checkout. Please try again.",
-          }),
-        );
-        setBusy(null);
-        return;
-      }
-      window.location.assign(data.checkoutUrl);
-    } catch {
-      setError("Couldn't start checkout. Please try again.");
+    const failure = await startCheckout(packageId);
+    if (failure) {
+      setError(failure.error);
       setBusy(null);
     }
   }

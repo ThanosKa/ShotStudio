@@ -23,6 +23,33 @@ function dataUrlToBytes(dataUrl: string): Uint8Array {
   return bytes;
 }
 
+async function saveZip({
+  images,
+  slug,
+}: {
+  images: string[];
+  slug: string;
+}): Promise<boolean> {
+  try {
+    const zip = new JSZip();
+    images.forEach((src, i) => {
+      zip.file(`${slug}-shot-${i + 1}.png`, dataUrlToBytes(src));
+    });
+    const blob = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${slug}-shots.zip`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function ResultPanel({
   images,
   appName,
@@ -39,25 +66,9 @@ export function ResultPanel({
   async function downloadAll() {
     setZipping(true);
     setError(null);
-    try {
-      const zip = new JSZip();
-      images.forEach((src, i) => {
-        zip.file(`${slug}-shot-${i + 1}.png`, dataUrlToBytes(src));
-      });
-      const blob = await zip.generateAsync({ type: "blob" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${slug}-shots.zip`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    } catch {
-      setError("Couldn't build the ZIP. Please try again.");
-    } finally {
-      setZipping(false);
-    }
+    const saved = await saveZip({ images, slug });
+    if (!saved) setError("Couldn't build the ZIP. Please try again.");
+    setZipping(false);
   }
 
   return (
