@@ -8,6 +8,7 @@ import {
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
+import { DEFAULT_LANGUAGE, type LanguageId } from "./languages";
 import type { StylePresetId } from "./presets";
 import { generateSet } from "./shot-set";
 
@@ -18,6 +19,7 @@ export type RunGenerationInput = {
   audience?: string;
   category: string;
   stylePreset: StylePresetId;
+  language?: LanguageId;
   screenshots: [File, File, File];
 };
 
@@ -58,7 +60,10 @@ function validateScreenshots(
 }
 
 async function debitAndStartGeneration(
-  input: Omit<RunGenerationInput, "pitch" | "audience" | "screenshots">,
+  input: Omit<
+    RunGenerationInput,
+    "pitch" | "audience" | "screenshots" | "language"
+  > & { language: LanguageId },
 ): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
     await debit({
@@ -74,6 +79,7 @@ async function debitAndStartGeneration(
         appName: input.appName,
         stylePreset: input.stylePreset,
         category: input.category,
+        language: input.language,
         status: "pending",
       })
       .returning({ id: generations.id });
@@ -174,10 +180,12 @@ export function runGeneration(
 async function runGenerationToEnd(
   input: RunGenerationInput,
 ): Promise<GenerationOutcome> {
+  const language = input.language ?? DEFAULT_LANGUAGE;
   const log = logger.child({
     action: "generation.run",
     userId: input.userId,
     stylePreset: input.stylePreset,
+    language,
   });
 
   const invalid = validateScreenshots(input.screenshots);
@@ -185,7 +193,7 @@ async function runGenerationToEnd(
 
   let generationId: string;
   try {
-    const started = await debitAndStartGeneration(input);
+    const started = await debitAndStartGeneration({ ...input, language });
     generationId = started.generationId;
   } catch (err) {
     if (err instanceof InsufficientCreditsError) {
@@ -218,6 +226,7 @@ async function runGenerationToEnd(
       audience: input.audience,
       category: input.category,
       stylePreset: input.stylePreset,
+      language,
       referenceScreenshots: screenshotDataUrls,
     },
     log: shotLog,

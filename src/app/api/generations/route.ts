@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { runGeneration } from "@/lib/generation/lifecycle";
+import { DEFAULT_LANGUAGE, LANGUAGE_IDS } from "@/lib/generation/languages";
 import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 import { jsonError } from "@/lib/http";
 import { generationRateLimit } from "@/lib/ratelimit";
@@ -17,6 +18,9 @@ const Body = z.object({
   audience: audienceSchema,
   category: z.string().min(1),
   stylePreset: z.enum(STYLE_PRESET_IDS),
+  language: z
+    .enum(LANGUAGE_IDS, "Choose a supported language.")
+    .default(DEFAULT_LANGUAGE),
 });
 
 export async function POST(req: NextRequest) {
@@ -41,6 +45,7 @@ export async function POST(req: NextRequest) {
         audience: typeof audienceRaw === "string" ? audienceRaw : undefined,
         category: formData.get("category"),
         stylePreset: formData.get("stylePreset"),
+        language: formData.get("language") ?? undefined,
       });
       if (!parsed.success) {
         return jsonError({
@@ -71,6 +76,7 @@ export async function POST(req: NextRequest) {
         audience: input.audience,
         category: input.category,
         stylePreset: input.stylePreset,
+        language: input.language,
         screenshots: [shot0, shot1, shot2],
       });
       const durationMs = Date.now() - startedAt;

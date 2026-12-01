@@ -10,6 +10,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
+import { LANGUAGE_IDS } from "@/lib/generation/languages";
 import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 
 export const transactionType = pgEnum("transaction_type", [
@@ -25,6 +26,8 @@ export const generationStatus = pgEnum("generation_status", [
 ]);
 
 export const stylePreset = pgEnum("style_preset", STYLE_PRESET_IDS);
+
+export const generationLanguage = pgEnum("generation_language", LANGUAGE_IDS);
 
 export const users = pgTable(
   "users",
@@ -78,6 +81,7 @@ export const generations = pgTable(
     appName: text("app_name").notNull(),
     stylePreset: stylePreset("style_preset").notNull(),
     category: text("category").notNull(),
+    language: generationLanguage("language").notNull().default("en"),
     status: generationStatus("status").notNull(),
     failureReason: text("failure_reason"),
     createdAt: timestamp("created_at", { withTimezone: true })

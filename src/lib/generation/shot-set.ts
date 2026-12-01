@@ -1,6 +1,7 @@
 import "server-only";
 import type { Logger } from "pino";
 import { generateImage } from "@/lib/openrouter";
+import type { LanguageId } from "./languages";
 import { STYLE_PRESETS, type StylePresetId } from "./presets";
 import { buildPrompt, type ShotRole } from "./prompts";
 import { upscaleToAppStore } from "@/lib/generation/upscale";
@@ -11,6 +12,7 @@ export type Brief = {
   audience?: string;
   category: string;
   stylePreset: StylePresetId;
+  language: LanguageId;
   referenceScreenshots: readonly [string, string, string];
 };
 
@@ -41,6 +43,7 @@ async function runShot({
     audience?: string;
     category: string;
     stylePreset: StylePresetId;
+    language: LanguageId;
     screenshotDataUrls: readonly [string, string, string];
   };
   log: Logger;
@@ -53,6 +56,7 @@ async function runShot({
     category: ctx.category,
     role,
     preset,
+    language: ctx.language,
   });
   const idx = REF_INDEX[role];
   const referenceImages = [ctx.screenshotDataUrls[idx]];
@@ -96,6 +100,7 @@ export async function generateSet({
           audience: brief.audience,
           category: brief.category,
           stylePreset: brief.stylePreset,
+          language: brief.language,
           screenshotDataUrls: brief.referenceScreenshots,
         },
         log,

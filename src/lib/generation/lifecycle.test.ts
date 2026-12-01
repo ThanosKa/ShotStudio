@@ -78,6 +78,68 @@ describe("runGeneration", () => {
     expect(gen?.completedAt).not.toBeNull();
   });
 
+  test("a Brief with Language el asks the image model for a Greek Tagline and records el", async () => {
+    await userWithCredits("u_el", 2);
+    vi.mocked(generateImage).mockClear();
+
+    const outcome = await runGeneration({
+      ...inputFor("u_el"),
+      language: "el",
+    });
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const prompts = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args.prompt);
+    expect(prompts).toHaveLength(3);
+    for (const prompt of prompts) {
+      expect(prompt).toContain("tagline in Greek");
+      expect(prompt).toContain("Greek alphabet");
+      expect(prompt).not.toContain("tagline in English");
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.language).toBe("el");
+  });
+
+  test("a Brief without Language asks for an English Tagline and records en", async () => {
+    await userWithCredits("u_en", 2);
+    vi.mocked(generateImage).mockClear();
+
+    const outcome = await runGeneration(inputFor("u_en"));
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const prompts = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args.prompt);
+    for (const prompt of prompts) {
+      expect(prompt).toContain("tagline in English");
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.language).toBe("en");
+  });
+
+  test("a non-English Generation whose shots fail is refunded exactly once", async () => {
+    await userWithCredits("u_de_fail", 2);
+    vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
+
+    const outcome = await runGeneration({
+      ...inputFor("u_de_fail"),
+      language: "de",
+    });
+
+    expect(outcome.kind).toBe("failed_and_refunded");
+    expect(await creditsOf("u_de_fail")).toBe(2);
+    expect(await refundsOf("u_de_fail")).toHaveLength(1);
+  });
+
   test("when shots fail: balance restored, matched usage+refund pair, generation failed", async () => {
     await ensureUser({ userId: "u_fail", email: "u_fail@test" });
     await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_fail"));

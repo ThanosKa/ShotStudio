@@ -12,6 +12,7 @@ const brief: Brief = {
   pitch: "Track calories from a meal photo.",
   category: "productivity",
   stylePreset: "friendly",
+  language: "en",
   referenceScreenshots: ["data:ref-0", "data:ref-1", "data:ref-2"],
 };
 

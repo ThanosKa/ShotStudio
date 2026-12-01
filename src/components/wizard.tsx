@@ -17,6 +17,19 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_IDS,
+  LANGUAGES,
+  type LanguageId,
+} from "@/lib/generation/languages";
+import {
   CATEGORY_DEFAULT_PRESET,
   STYLE_PRESETS,
   formatCategory,
@@ -73,6 +86,7 @@ async function requestGeneration({
   audience,
   category,
   stylePreset,
+  language,
   shots,
 }: {
   appName: string;
@@ -80,6 +94,7 @@ async function requestGeneration({
   audience: string;
   category: string;
   stylePreset: string;
+  language: LanguageId;
   shots: ShotState[];
 }): Promise<{ imageUrls: string[] } | { error: string }> {
   try {
@@ -89,6 +104,7 @@ async function requestGeneration({
     if (audience.trim()) fd.append("audience", audience.trim());
     fd.append("category", category);
     fd.append("stylePreset", stylePreset);
+    fd.append("language", language);
     shots.forEach((s, i) => {
       if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
     });
@@ -117,6 +133,7 @@ export function Wizard() {
   const [pitch, setPitch] = useState("");
   const [audience, setAudience] = useState("");
   const [category, setCategory] = useState<string>("");
+  const [language, setLanguage] = useState<LanguageId>(DEFAULT_LANGUAGE);
   const [shots, setShots] = useState<ShotState[]>([
     EMPTY_SHOT,
     EMPTY_SHOT,
@@ -272,6 +289,7 @@ export function Wizard() {
       audience,
       category,
       stylePreset: effectivePreset,
+      language,
       shots,
     });
     if ("error" in result) {
@@ -293,7 +311,14 @@ export function Wizard() {
   }
 
   if (status === "done" && images) {
-    return <ResultPanel images={images} appName={appName} onReset={reset} />;
+    return (
+      <ResultPanel
+        images={images}
+        appName={appName}
+        language={language}
+        onReset={reset}
+      />
+    );
   }
 
   if (status === "submitting") {
@@ -329,6 +354,8 @@ export function Wizard() {
                   setCategory(v);
                   setPreset("");
                 }}
+                language={language}
+                setLanguage={setLanguage}
               />
             )}
             {step === 1 && (
@@ -395,6 +422,8 @@ function StepApp({
   audienceChars,
   category,
   setCategory,
+  language,
+  setLanguage,
 }: {
   appName: string;
   setAppName: (v: string) => void;
@@ -406,6 +435,8 @@ function StepApp({
   audienceChars: number;
   category: string;
   setCategory: (v: string) => void;
+  language: LanguageId;
+  setLanguage: (v: LanguageId) => void;
 }) {
   const pitchInvalid =
     pitchChars > 0 &&
@@ -413,7 +444,7 @@ function StepApp({
   const audienceInvalid = audienceChars > AUDIENCE_MAX_CHARS;
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-3">
         <div className="grid gap-2">
           <Label htmlFor="appName">App name</Label>
           <Input
@@ -446,6 +477,30 @@ function StepApp({
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="language">Language</Label>
+          <Select
+            value={language}
+            onValueChange={(v) => {
+              const picked = LANGUAGE_IDS.find((id) => id === v);
+              if (picked) setLanguage(picked);
+            }}
+          >
+            <SelectTrigger id="language" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="dark">
+              {LANGUAGE_IDS.map((id) => (
+                <SelectItem key={id} value={id}>
+                  {LANGUAGES[id].label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            The language of your taglines.
+          </p>
         </div>
       </div>
 
