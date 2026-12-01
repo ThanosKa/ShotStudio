@@ -1,12 +1,12 @@
 # UX Writing Guidelines
 
-Rules for all user-facing strings in Odyrides — validation errors, toasts, empty states, and confirmation copy.
+Rules for all user-facing strings in ShotStudio — validation errors, route errors, status messages, empty states, and confirmation copy. The examples come from another product; the patterns are what apply.
 
 Applies to:
 
-- `apps/web/i18n/locales/en.json` and `el.json`
-- `apps/mobile/lib/i18n/locales/en.json` and `el.json`
-- Hardcoded Zod `.message()` strings in `packages/shared/src/validation/`
+- `jsonError({ status, error })` messages in `src/app/api/` and `src/lib/route-auth.ts`, which the client shows as is
+- Outcome messages in `src/lib/generation/lifecycle.ts`
+- Copy in `src/components/` and `src/app/`
 
 ---
 
@@ -95,7 +95,6 @@ Use this as the benchmark when reviewing or writing any validation message:
 ## General Tone Rules
 
 1. **Address the user directly** — use "your", "you", not "the user's"
-2. **No ellipsis in translation values** — use `"Saving"` not `"Saving..."` (CLAUDE.md rule)
-3. **Don't blame the user** — `"That code isn't correct"` not `"You entered an invalid code"`
-4. **Be specific** — include a concrete example `(e.g. 25.00)` whenever the expected format isn't obvious
-5. **Consistent sentence case** — all messages sentence case, period at end of full sentences only
+2. **Don't blame the user** — `"That code isn't correct"` not `"You entered an invalid code"`
+3. **Be specific** — include a concrete example `(e.g. 25.00)` whenever the expected format isn't obvious
+4. **Consistent sentence case** — all messages sentence case, period at end of full sentences only
