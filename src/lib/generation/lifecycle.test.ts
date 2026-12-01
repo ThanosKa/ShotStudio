@@ -193,6 +193,26 @@ describe("runGeneration", () => {
     }
   });
 
+  test("every prompt tells the model not to name a device in the Tagline", async () => {
+    await userWithCredits("u_nodevice", 4);
+
+    for (const device of ["ipad", "iphone"] as const) {
+      vi.mocked(generateImage).mockReset();
+      await runGeneration({
+        ...inputFor("u_nodevice"),
+        language: "es",
+        device,
+      });
+      const prompts = vi
+        .mocked(generateImage)
+        .mock.calls.map(([args]) => args.prompt);
+      expect(prompts.length).toBeGreaterThan(0);
+      for (const prompt of prompts) {
+        expect(prompt).toContain("Do not name a device or platform");
+      }
+    }
+  });
+
   test("a Brief with Device iphone asks for 9:16 with an iPhone mockup, delivers 1290x2796 Shots and records iphone", async () => {
     await userWithCredits("u_iphone", 2);
     vi.mocked(generateImage).mockReset();

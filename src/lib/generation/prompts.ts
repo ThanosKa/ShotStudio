@@ -42,7 +42,7 @@ export function buildPrompt(input: ShotInput): string {
     "A reference screenshot of the real app UI is attached. Use it as the visual source of truth — colors, layout, typography, real UI elements. Do NOT invent new UI.",
     device.mockup,
     "Match the theme (light vs dark) and dominant palette of the attached reference. Sample 1-2 accent colors and use them sparingly for chips, buttons, highlights. Never force a theme that conflicts with the reference (no dark backdrops behind a light app, no light backdrops behind a dark app).",
-    `Write a punchy 2-7 word marketing tagline in ${language.label}, rendered prominently above the device. Write it as native ${language.label} marketing copy, not a translation of an English line, and spell every word exactly, in the ${language.script}. Voice: ${input.preset.voice}.`,
+    `Write a punchy 2-7 word marketing tagline in ${language.label}, rendered prominently above the device. Write it as native ${language.label} marketing copy, not a translation of an English line, and spell every word exactly, in the ${language.script}. Do not name a device or platform in the tagline. Voice: ${input.preset.voice}.`,
     `Typography: ${input.preset.typography}.`,
     `Portrait orientation. No watermarks. No fake App Store badges. No fake status bars added on top of the real one. Do not crop the device. Do not stretch the ${device.label}.`,
     `Safe area: keep ALL text (tagline, any labels) and the entire device fully within the centre 80% of the canvas. Leave at least 10% empty padding on the left edge and 10% on the right edge${
