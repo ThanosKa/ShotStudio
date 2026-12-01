@@ -15,7 +15,7 @@
 
 ## Upscaling on the Worker
 
-`upscaleToAppStore` has two versions with the same signature: `upscale.ts` (sharp, for `next dev`, `next build` and Vitest) and `upscale.worker.ts` (Cloudflare Images binding). The `workerUpscale` plugin in `vite.config.ts` swaps them for the Worker build only, whatever the import spelling, so sharp is not in the Worker bundle; `pnpm check:worker-bundle` fails if it ever gets in.
+`upscaleShot` has two versions with the same signature: `upscale.ts` (sharp, for `next dev`, `next build` and Vitest) and `upscale.worker.ts` (Cloudflare Images binding). The `workerUpscale` plugin in `vite.config.ts` swaps them for the Worker build only, whatever the import spelling, so sharp is not in the Worker bundle; `pnpm check:worker-bundle` fails if it ever gets in.
 
 Why the binding, not a WebAssembly library: Cloudflare documents all three needs (`fit: "cover"` enlarges and crops, the centre is the default crop point, PNG is a listed output format), and the decode and encode run in Cloudflare's service, not in the Worker's CPU and memory. Use `cover`, not `crop`: `crop` does not enlarge, and AI images arrive smaller than 1290x2796 (iPhone) and 2064x2752 (iPad).
 

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { logger } from "@/lib/logger";
-import { upscaleToAppStore } from "./upscale.worker";
+import { upscaleShot } from "./upscale.worker";
 
 const calls = vi.hoisted(() => ({
   input: [] as Uint8Array[],
@@ -33,7 +33,7 @@ vi.mock("cloudflare:workers", () => ({
   },
 }));
 
-describe("upscaleToAppStore (Worker runtime)", () => {
+describe("upscaleShot (Worker runtime)", () => {
   beforeEach(() => {
     calls.input.length = 0;
     calls.transform.length = 0;
@@ -48,7 +48,7 @@ describe("upscaleToAppStore (Worker runtime)", () => {
     );
 
     await expect(
-      upscaleToAppStore({
+      upscaleShot({
         b64: Buffer.from([1]).toString("base64"),
         width: 1290,
         height: 2796,
@@ -63,7 +63,7 @@ describe("upscaleToAppStore (Worker runtime)", () => {
   });
 
   test("asks the Images binding for a 1290x2796 PNG, enlarged if needed and centre-cropped", async () => {
-    const png = await upscaleToAppStore({
+    const png = await upscaleShot({
       b64: Buffer.from([9, 8, 7]).toString("base64"),
       width: 1290,
       height: 2796,
@@ -78,7 +78,7 @@ describe("upscaleToAppStore (Worker runtime)", () => {
   });
 
   test("asks the Images binding for a 2064x2752 PNG for an iPad Shot", async () => {
-    await upscaleToAppStore({
+    await upscaleShot({
       b64: Buffer.from([9, 8, 7]).toString("base64"),
       width: 2064,
       height: 2752,

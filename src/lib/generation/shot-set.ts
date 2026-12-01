@@ -5,7 +5,7 @@ import { DEVICES, type DeviceId } from "./devices";
 import type { LanguageId } from "./languages";
 import { STYLE_PRESETS, type StylePresetId } from "./presets";
 import { buildPrompt, type ShotRole } from "./prompts";
-import { upscaleToAppStore } from "@/lib/generation/upscale";
+import { upscaleShot } from "@/lib/generation/upscale";
 
 export type Brief = {
   appName: string;
@@ -79,7 +79,7 @@ async function runShot({
         aspectRatio: device.aspectRatio,
         imageSize: "1K",
       });
-      const png = await upscaleToAppStore({
+      const png = await upscaleShot({
         b64,
         width: device.width,
         height: device.height,

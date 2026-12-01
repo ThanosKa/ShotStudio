@@ -5,7 +5,7 @@ import { logger } from "@/lib/logger";
 // Cloudflare Images error 9422 means the usage limit is reached: https://developers.cloudflare.com/images/reference/troubleshooting/
 const MONTHLY_LIMIT_CODE = /\b9422\b/;
 
-export async function upscaleToAppStore({
+export async function upscaleShot({
   b64,
   width,
   height,

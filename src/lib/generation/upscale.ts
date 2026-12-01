@@ -1,6 +1,6 @@
 import sharp from "sharp";
 
-export async function upscaleToAppStore({
+export async function upscaleShot({
   b64,
   width,
   height,
