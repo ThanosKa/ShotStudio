@@ -34,11 +34,8 @@ type RequestScope = {
 
 const requestScope = new AsyncLocalStorage<RequestScope>();
 
-/**
- * The one place a Worker chooses its database. There is no fallback to
- * DATABASE_URL: Postgres.js would send those queries in the clear, and a Worker
- * cannot open TLS to Supabase's pooler itself (it rejects the private CA).
- */
+// oxlint-disable-next-line local/no-comments -- Postgres.js and Cloudflare Workers TLS
+// A Worker cannot open TLS to Supabase's pooler itself (it rejects the private CA), and Postgres.js would send DATABASE_URL queries in the clear, so only Hyperdrive is used.
 export function resolveConnectionString(env: {
   HYPERDRIVE?: { connectionString: string };
 }): string | undefined {
@@ -69,10 +66,6 @@ function openScope({
   return { scope, close };
 }
 
-/**
- * Runs a Worker job that has no Response, such as a Cron Trigger, with its own
- * database client, closed once the job and its kept-alive work have finished.
- */
 export function runWithJobDb<T>({
   connectionString,
   ctx,
@@ -92,14 +85,6 @@ export function runWithJobDb<T>({
   });
 }
 
-/**
- * Runs one Worker request with its own database client, opened on first use.
- * A Worker cannot reuse a socket across requests, so nothing may outlive this.
- * The client closes once the response body ends or the reader cancels it,
- * because streamed pages can still query after the Response is returned, and
- * not before every promise handed to `keepRequestAliveUntil` has settled.
- * After that, using `db` in this request throws.
- */
 export function runWithRequestDb({
   connectionString,
   ctx,
@@ -146,12 +131,6 @@ export function runWithRequestDb({
   });
 }
 
-/**
- * Keeps `work` running on a Worker after the response is sent or the visitor
- * hangs up (through `waitUntil`, which Cloudflare honours for about 30 seconds
- * after a disconnect), and keeps this request's database client open for it.
- * Under Node there is no request scope and nothing to do: the process keeps running.
- */
 export function keepRequestAliveUntil(work: Promise<unknown>): void {
   const scope = requestScope.getStore();
   if (!scope) return;
@@ -197,7 +176,6 @@ function currentDb(): Db {
 // oxlint-disable-next-line typescript/no-unsafe-assignment -- a forwarding Proxy needs a Db-typed target, and no property of it is ever read
 const dbTarget: Db = Object.create(Object.prototype);
 
-/** Resolves on every access: the request's client on a Worker, a shared one under Node. */
 export const db = new Proxy(dbTarget, {
   get: (_target, property): unknown => Reflect.get(currentDb(), property),
 });

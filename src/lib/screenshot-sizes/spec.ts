@@ -1,7 +1,5 @@
-/**
- *  - Apple: https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications
- *  - Google Play: https://support.google.com/googleplay/android-developer/answer/9866151
- */
+// oxlint-disable-next-line local/no-comments -- Apple and Google Play publish the screenshot size rules
+// Sources: https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications and https://support.google.com/googleplay/android-developer/answer/9866151
 
 export type Orientation = "portrait" | "landscape";
 

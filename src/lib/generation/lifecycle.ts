@@ -130,11 +130,6 @@ async function failAndRefund({
 const ABANDONED_AFTER_MS = 10 * 60 * 1000;
 const SWEEP_BATCH = 100;
 
-/**
- * Refunds Generations whose run was stopped before it recorded an outcome
- * (a Worker cancelled on disconnect, or killed for CPU or memory). Runs from the
- * Worker's Cron Trigger. Returns how many it refunded.
- */
 export async function refundAbandonedGenerations(
   cutoff: Date = new Date(Date.now() - ABANDONED_AFTER_MS),
 ): Promise<number> {
@@ -168,11 +163,6 @@ export async function refundAbandonedGenerations(
   return refunded;
 }
 
-/**
- * On a Worker the whole run is handed to the request's `waitUntil`, so the
- * Refund on failure still happens when the visitor closes the tab mid-run.
- * Anything that outlives even that is caught by `refundAbandonedGenerations`.
- */
 export function runGeneration(
   input: RunGenerationInput,
 ): Promise<GenerationOutcome> {

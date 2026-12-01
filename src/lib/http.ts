@@ -10,10 +10,6 @@ export function jsonError({
   return Response.json({ error }, { status, ...init });
 }
 
-/**
- * Returns a user-facing error message from an API response. If the body
- * carries a string `error`, surface that. Otherwise, return the fallback.
- */
 export function parseApiError({
   data,
   fallback,

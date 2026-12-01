@@ -164,12 +164,6 @@ export type ResizePlan = {
   upscaled: boolean;
 };
 
-/**
- * Where to draw a source image on a target-size canvas. Never distorts: the
- * source keeps its aspect ratio and is either padded (contain) or cropped
- * (cover). Draw rectangles are rounded to whole pixels and clamped so the
- * result always fills exactly the target size.
- */
 export function planResize({
   source,
   target,

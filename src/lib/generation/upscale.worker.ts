@@ -2,7 +2,8 @@ import { env } from "cloudflare:workers";
 import { logger } from "@/lib/logger";
 import { APP_STORE_PORTRAIT_H, APP_STORE_PORTRAIT_W } from "./app-store-size";
 
-// Cloudflare Images error 9422, usage limit reached: https://developers.cloudflare.com/images/reference/troubleshooting/
+// oxlint-disable-next-line local/no-comments -- Cloudflare Images error code
+// Cloudflare Images error 9422 means the usage limit is reached: https://developers.cloudflare.com/images/reference/troubleshooting/
 const MONTHLY_LIMIT_CODE = /\b9422\b/;
 
 export async function upscaleToAppStore(b64: string): Promise<Buffer> {

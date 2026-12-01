@@ -21,10 +21,6 @@ export type ClerkEventOutcome =
       reason: "no_email" | "no_id" | "not_deleted" | "unhandled_type";
     };
 
-/**
- * The User Email rule: the address whose id is the primary address id; else
- * the first address; null when there is none. Addresses are kept as they are.
- */
 export function pickUserEmail(input: {
   addresses: readonly { id: string; email: string }[];
   primaryId?: string | null;
@@ -36,11 +32,6 @@ export function pickUserEmail(input: {
   return (primary ?? addresses[0])?.email ?? null;
 }
 
-/**
- * Just-in-time user sync. Idempotent: safe to call on every authenticated page
- * load and from server routes before any credit operation, to close the
- * Clerk-vs-Stripe webhook race.
- */
 export async function ensureUser({
   userId,
   email,
@@ -168,12 +159,6 @@ async function anonymizeUser(id: string): Promise<boolean> {
   return result.length > 0;
 }
 
-/**
- * Inserts the User row with 0 Credits, or does nothing: it never updates an
- * existing row, and an email that already belongs to another User creates
- * nothing instead of throwing. For an email that is not the User Email's
- * source (the Stripe payment email); `ensureUser` overwrites the email instead.
- */
 export async function createUserIfAbsent({
   userId,
   email,
@@ -187,7 +172,6 @@ export async function createUserIfAbsent({
     .onConflictDoNothing();
 }
 
-/** JIT User Sync for the signed-in user. Call AFTER the rate limit. */
 export async function syncSignedInUser(userId: string): Promise<string | null> {
   const user = await currentUser();
   const email = pickUserEmail({
@@ -200,11 +184,6 @@ export async function syncSignedInUser(userId: string): Promise<string | null> {
   return email;
 }
 
-/**
- * Applies a verified Clerk event to the `users` table. Throws only on database
- * errors. A welcome email that rejects comes back in the outcome (`thrown`), so
- * the route can log the insert before answering 500.
- */
 export async function applyClerkEvent(
   evt: WebhookEvent,
 ): Promise<ClerkEventOutcome> {

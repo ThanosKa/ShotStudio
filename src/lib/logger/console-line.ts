@@ -2,11 +2,6 @@
 
 const LEVEL = /"level":"(\w+)"/;
 
-/**
- * Writes one pino JSON line to the console method that matches its level.
- * Workers Logs files each line under that method, so this is what lets an
- * error be found under `level = error`.
- */
 export function writeLineToConsole(line: string): void {
   const text = line.trimEnd();
   const level = LEVEL.exec(text)?.[1];
