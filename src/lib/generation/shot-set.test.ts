@@ -51,6 +51,7 @@ describe("generateSet", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
     vi.useRealTimers();
   });
@@ -187,4 +188,39 @@ describe("generateSet", () => {
       expect(callsFor("data:ref-1")).toHaveLength(2);
     },
   );
+
+  describe("which Shot Roles run", () => {
+    test("in development with DEV_FULL_SET on, all three run", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("DEV_FULL_SET", "true");
+
+      const outcome = await run();
+
+      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(3);
+      expect(calls()).toHaveLength(3);
+    });
+
+    test("in development without DEV_FULL_SET, only hero_feature runs", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("DEV_FULL_SET", "");
+
+      const outcome = await run();
+
+      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(1);
+      expect(calls()).toHaveLength(1);
+      expect(calls()[0]?.prompt).toContain("hero_feature");
+    });
+
+    test.each(["true", "false", ""])(
+      "in production, DEV_FULL_SET=%j changes nothing: all three run",
+      async (flag) => {
+        vi.stubEnv("NODE_ENV", "production");
+        vi.stubEnv("DEV_FULL_SET", flag);
+
+        const outcome = await run();
+
+        expect(outcome.kind === "ok" && outcome.shots).toHaveLength(3);
+      },
+    );
+  });
 });
