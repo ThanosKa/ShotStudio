@@ -71,11 +71,6 @@ const SHOT_LABELS = [
   "Another feature",
 ] as const;
 
-const SHOT_ASPECT: Record<DeviceId, string> = {
-  iphone: "aspect-[1290/2796]",
-  ipad: "aspect-[2064/2752]",
-};
-
 type Status = "idle" | "submitting" | "done" | "error";
 type Step = number;
 
@@ -660,7 +655,7 @@ function StepScreenshots({
             key={label}
             idx={idx}
             label={label}
-            aspect={SHOT_ASPECT[device]}
+            aspectRatio={`${DEVICES[device].width} / ${DEVICES[device].height}`}
             shot={shots[idx] ?? EMPTY_SHOT}
             onFile={(f) => setShotFile({ idx, file: f })}
           />
@@ -673,13 +668,13 @@ function StepScreenshots({
 function ScreenshotTile({
   idx,
   label,
-  aspect,
+  aspectRatio,
   shot,
   onFile,
 }: {
   idx: number;
   label: string;
-  aspect: string;
+  aspectRatio: string;
   shot: ShotState;
   onFile: (f: File | null) => void;
 }) {
@@ -692,8 +687,8 @@ function ScreenshotTile({
       <div className="relative">
         <label
           htmlFor={inputId}
+          style={{ aspectRatio }}
           className={cn(
-            aspect,
             "relative flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-foreground/[0.02] transition hover:border-foreground/40 hover:bg-foreground/[0.04]",
             shot.previewUrl && "border-solid",
           )}
@@ -812,7 +807,7 @@ function GeneratingPanel({ device }: { device: DeviceId }) {
             key={i}
             index={i}
             label={label}
-            aspect={SHOT_ASPECT[device]}
+            aspectRatio={`${DEVICES[device].width} / ${DEVICES[device].height}`}
           />
         ))}
       </div>
@@ -823,18 +818,18 @@ function GeneratingPanel({ device }: { device: DeviceId }) {
 function GeneratingTile({
   index,
   label,
-  aspect,
+  aspectRatio,
 }: {
   index: number;
   label: string;
-  aspect: string;
+  aspectRatio: string;
 }) {
   return (
     <div
       className={cn(
         "relative overflow-hidden rounded-2xl border border-border bg-[#1a1a1a]",
-        aspect,
       )}
+      style={{ aspectRatio }}
     >
       <DottedGlowBackground
         className="pointer-events-none"
