@@ -43,6 +43,13 @@
       "when": 1796156928965,
       "tag": "0005_fuzzy_malcolm_colcord",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796160274843,
+      "tag": "0006_exotic_the_executioner",
+      "breakpoints": true
     }
   ]
 }

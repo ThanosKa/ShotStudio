@@ -8,6 +8,7 @@ import {
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
+import { DEFAULT_DEVICE, type DeviceId } from "./devices";
 import { DEFAULT_LANGUAGE, type LanguageId } from "./languages";
 import type { StylePresetId } from "./presets";
 import { generateSet } from "./shot-set";
@@ -20,6 +21,7 @@ export type RunGenerationInput = {
   category: string;
   stylePreset: StylePresetId;
   language?: LanguageId;
+  device?: DeviceId;
   screenshots: [File, File, File];
 };
 
@@ -62,8 +64,8 @@ function validateScreenshots(
 async function debitAndStartGeneration(
   input: Omit<
     RunGenerationInput,
-    "pitch" | "audience" | "screenshots" | "language"
-  > & { language: LanguageId },
+    "pitch" | "audience" | "screenshots" | "language" | "device"
+  > & { language: LanguageId; device: DeviceId },
 ): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
     await debit({
@@ -80,6 +82,7 @@ async function debitAndStartGeneration(
         stylePreset: input.stylePreset,
         category: input.category,
         language: input.language,
+        device: input.device,
         status: "pending",
       })
       .returning({ id: generations.id });
@@ -181,11 +184,13 @@ async function runGenerationToEnd(
   input: RunGenerationInput,
 ): Promise<GenerationOutcome> {
   const language = input.language ?? DEFAULT_LANGUAGE;
+  const device = input.device ?? DEFAULT_DEVICE;
   const log = logger.child({
     action: "generation.run",
     userId: input.userId,
     stylePreset: input.stylePreset,
     language,
+    device,
   });
 
   const invalid = validateScreenshots(input.screenshots);
@@ -193,7 +198,11 @@ async function runGenerationToEnd(
 
   let generationId: string;
   try {
-    const started = await debitAndStartGeneration({ ...input, language });
+    const started = await debitAndStartGeneration({
+      ...input,
+      language,
+      device,
+    });
     generationId = started.generationId;
   } catch (err) {
     if (err instanceof InsufficientCreditsError) {
@@ -227,6 +236,7 @@ async function runGenerationToEnd(
       category: input.category,
       stylePreset: input.stylePreset,
       language,
+      device,
       referenceScreenshots: screenshotDataUrls,
     },
     log: shotLog,

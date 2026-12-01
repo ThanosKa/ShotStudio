@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import sharp from "sharp";
 import { describe, expect, test, vi } from "vitest";
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
@@ -140,6 +141,80 @@ describe("runGeneration", () => {
     expect(await refundsOf("u_de_fail")).toHaveLength(1);
   });
 
+  test("a Brief with Device ipad asks for 3:4 with an iPad mockup, delivers 2064x2752 Shots and records ipad", async () => {
+    await userWithCredits("u_ipad", 2);
+    vi.mocked(generateImage).mockReset();
+
+    const outcome = await runGeneration({
+      ...inputFor("u_ipad"),
+      device: "ipad",
+    });
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
+    expect(calls).toHaveLength(3);
+    for (const call of calls) {
+      expect(call.aspectRatio).toBe("3:4");
+      expect(call.prompt).toContain("iPad Pro");
+      expect(call.prompt).not.toContain("iPhone");
+    }
+    expect(outcome.imageUrls).toHaveLength(3);
+    for (const url of outcome.imageUrls) {
+      expect(await shotSize(url)).toEqual({ width: 2064, height: 2752 });
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.device).toBe("ipad");
+  });
+
+  test("a Brief without Device asks for 9:16 with an iPhone mockup, delivers 1290x2796 Shots and records iphone", async () => {
+    await userWithCredits("u_iphone", 2);
+    vi.mocked(generateImage).mockReset();
+
+    const outcome = await runGeneration(inputFor("u_iphone"));
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
+    expect(calls).toHaveLength(3);
+    for (const call of calls) {
+      expect(call.aspectRatio).toBe("9:16");
+      expect(call.prompt).toContain("iPhone 16 Pro");
+      expect(call.prompt).not.toContain("iPad");
+    }
+    for (const url of outcome.imageUrls) {
+      expect(await shotSize(url)).toEqual({ width: 1290, height: 2796 });
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.device).toBe("iphone");
+  });
+
+  test("an iPad Generation whose shot fails is refunded exactly once", async () => {
+    await userWithCredits("u_ipad_fail", 2);
+    vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
+
+    const outcome = await runGeneration({
+      ...inputFor("u_ipad_fail"),
+      device: "ipad",
+    });
+
+    expect(outcome.kind).toBe("failed_and_refunded");
+    expect(await creditsOf("u_ipad_fail")).toBe(2);
+    expect(await refundsOf("u_ipad_fail")).toHaveLength(1);
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.userId, "u_ipad_fail"));
+    expect(gen?.status).toBe("failed");
+    expect(gen?.device).toBe("ipad");
+  });
+
   test("when shots fail: balance restored, matched usage+refund pair, generation failed", async () => {
     await ensureUser({ userId: "u_fail", email: "u_fail@test" });
     await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_fail"));
@@ -241,6 +316,12 @@ describe("runGeneration", () => {
 async function userWithCredits(userId: string, credits: number) {
   await ensureUser({ userId, email: `${userId}@test` });
   await db.update(users).set({ credits }).where(eq(users.id, userId));
+}
+
+async function shotSize(dataUrl: string) {
+  const b64 = dataUrl.replace(/^data:image\/png;base64,/, "");
+  const meta = await sharp(Buffer.from(b64, "base64")).metadata();
+  return { width: meta.width, height: meta.height };
 }
 
 async function creditsOf(userId: string) {

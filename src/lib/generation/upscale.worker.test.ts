@@ -48,7 +48,11 @@ describe("upscaleToAppStore (Worker runtime)", () => {
     );
 
     await expect(
-      upscaleToAppStore(Buffer.from([1]).toString("base64")),
+      upscaleToAppStore({
+        b64: Buffer.from([1]).toString("base64"),
+        width: 1290,
+        height: 2796,
+      }),
     ).rejects.toThrow("9422");
 
     expect(error).toHaveBeenCalledWith(
@@ -59,9 +63,11 @@ describe("upscaleToAppStore (Worker runtime)", () => {
   });
 
   test("asks the Images binding for a 1290x2796 PNG, enlarged if needed and centre-cropped", async () => {
-    const png = await upscaleToAppStore(
-      Buffer.from([9, 8, 7]).toString("base64"),
-    );
+    const png = await upscaleToAppStore({
+      b64: Buffer.from([9, 8, 7]).toString("base64"),
+      width: 1290,
+      height: 2796,
+    });
 
     expect(calls.input).toEqual([new Uint8Array([9, 8, 7])]);
     expect(calls.transform).toEqual([
@@ -69,5 +75,18 @@ describe("upscaleToAppStore (Worker runtime)", () => {
     ]);
     expect(calls.output).toEqual([{ format: "image/png" }]);
     expect([...png]).toEqual([1, 2, 3]);
+  });
+
+  test("asks the Images binding for a 2064x2752 PNG for an iPad Shot", async () => {
+    await upscaleToAppStore({
+      b64: Buffer.from([9, 8, 7]).toString("base64"),
+      width: 2064,
+      height: 2752,
+    });
+
+    expect(calls.transform).toEqual([
+      { width: 2064, height: 2752, fit: "cover" },
+    ]);
+    expect(calls.output).toEqual([{ format: "image/png" }]);
   });
 });

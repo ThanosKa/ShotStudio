@@ -4,9 +4,8 @@ import { useState } from "react";
 import JSZip from "jszip";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DEVICES, type DeviceId } from "@/lib/generation/devices";
 import { LANGUAGES, type LanguageId } from "@/lib/generation/languages";
-
-const DEVICE = "iphone";
 
 function slugify(s: string) {
   return (
@@ -30,16 +29,18 @@ async function saveZip({
   images,
   slug,
   language,
+  device,
 }: {
   images: string[];
   slug: string;
   language: LanguageId;
+  device: DeviceId;
 }): Promise<boolean> {
   try {
     const zip = new JSZip();
     images.forEach((src, i) => {
       zip.file(
-        `${slug}-${language}-${DEVICE}-shot-${i + 1}.png`,
+        `${slug}-${language}-${device}-shot-${i + 1}.png`,
         dataUrlToBytes(src),
       );
     });
@@ -47,7 +48,7 @@ async function saveZip({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${slug}-${language}-${DEVICE}-shots.zip`;
+    a.download = `${slug}-${language}-${device}-shots.zip`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -62,11 +63,13 @@ export function ResultPanel({
   images,
   appName,
   language,
+  device,
   onReset,
 }: {
   images: string[];
   appName: string;
   language: LanguageId;
+  device: DeviceId;
   onReset: () => void;
 }) {
   const slug = slugify(appName);
@@ -76,7 +79,7 @@ export function ResultPanel({
   async function downloadAll() {
     setZipping(true);
     setError(null);
-    const saved = await saveZip({ images, slug, language });
+    const saved = await saveZip({ images, slug, language, device });
     if (!saved) setError("Couldn't build the ZIP. Please try again.");
     setZipping(false);
   }
@@ -91,7 +94,8 @@ export function ResultPanel({
           Privacy-first · nothing is stored on our side
         </p>
         <p className="text-sm text-muted-foreground">
-          Taglines in {LANGUAGES[language].label}
+          {DEVICES[device].label}, {DEVICES[device].width}×
+          {DEVICES[device].height} · Taglines in {LANGUAGES[language].label}
         </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {images.map((src, i) => (

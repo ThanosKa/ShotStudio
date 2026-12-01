@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
+import { DEFAULT_DEVICE, DEVICE_IDS } from "@/lib/generation/devices";
 import { runGeneration } from "@/lib/generation/lifecycle";
 import { DEFAULT_LANGUAGE, LANGUAGE_IDS } from "@/lib/generation/languages";
 import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
@@ -21,6 +22,7 @@ const Body = z.object({
   language: z
     .enum(LANGUAGE_IDS, "Choose a supported language.")
     .default(DEFAULT_LANGUAGE),
+  device: z.enum(DEVICE_IDS, "Choose iPhone or iPad.").default(DEFAULT_DEVICE),
 });
 
 export async function POST(req: NextRequest) {
@@ -46,6 +48,7 @@ export async function POST(req: NextRequest) {
         category: formData.get("category"),
         stylePreset: formData.get("stylePreset"),
         language: formData.get("language") ?? undefined,
+        device: formData.get("device") ?? undefined,
       });
       if (!parsed.success) {
         return jsonError({
@@ -77,6 +80,7 @@ export async function POST(req: NextRequest) {
         category: input.category,
         stylePreset: input.stylePreset,
         language: input.language,
+        device: input.device,
         screenshots: [shot0, shot1, shot2],
       });
       const durationMs = Date.now() - startedAt;

@@ -1,3 +1,4 @@
+import { DEVICES, type DeviceId } from "./devices";
 import { LANGUAGES, type LanguageId } from "./languages";
 import type { StylePreset } from "./presets";
 
@@ -11,6 +12,7 @@ export type ShotInput = {
   role: ShotRole;
   preset: StylePreset;
   language: LanguageId;
+  device: DeviceId;
 };
 
 const ROLE_INTENT: Record<ShotRole, string> = {
@@ -31,17 +33,18 @@ export function buildPrompt(input: ShotInput): string {
     ? stripTrailingPunctuation(input.audience)
     : undefined;
   const language = LANGUAGES[input.language];
+  const device = DEVICES[input.device];
   const lines = [
     `App Store screenshot for "${input.appName}" (${input.category}).`,
     `Shot role: ${input.role} — ${ROLE_INTENT[input.role]}.`,
     `What the app does: ${pitch}.`,
     audience ? `For: ${audience}.` : null,
     "A reference screenshot of the real app UI is attached. Use it as the visual source of truth — colors, layout, typography, real UI elements. Do NOT invent new UI.",
-    "Render the app's screen inside a modern iPhone 16 Pro device mockup: slim uniform bezels, Dynamic Island, titanium frame, no home button. Keep the device at its natural proportions — do not stretch vertically. Center the phone with breathing room above and below.",
+    device.mockup,
     "Match the theme (light vs dark) and dominant palette of the attached reference. Sample 1-2 accent colors and use them sparingly for chips, buttons, highlights. Never force a theme that conflicts with the reference (no dark backdrops behind a light app, no light backdrops behind a dark app).",
     `Write a punchy 2-7 word marketing tagline in ${language.label}, rendered prominently above the device. Write it as native ${language.label} marketing copy, not a translation of an English line, and spell every word exactly, in the ${language.script}. Voice: ${input.preset.voice}.`,
     `Typography: ${input.preset.typography}.`,
-    "Portrait orientation. No watermarks. No fake App Store badges. No fake status bars added on top of the real one. Do not crop the device. Do not stretch the iPhone.",
+    `Portrait orientation. No watermarks. No fake App Store badges. No fake status bars added on top of the real one. Do not crop the device. Do not stretch the ${device.label}.`,
     "Safe area: keep ALL text (tagline, any labels) and the entire device fully within the centre 80% of the canvas. Leave at least 10% empty padding on the left edge and 10% on the right edge — the final image is cropped to a narrower aspect ratio and anything near the side edges will be cut off.",
   ];
   return lines.filter(Boolean).join("\n");

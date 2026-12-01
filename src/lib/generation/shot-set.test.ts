@@ -13,6 +13,7 @@ const brief: Brief = {
   category: "productivity",
   stylePreset: "friendly",
   language: "en",
+  device: "iphone",
   referenceScreenshots: ["data:ref-0", "data:ref-1", "data:ref-2"],
 };
 

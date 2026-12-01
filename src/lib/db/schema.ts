@@ -10,6 +10,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
+import { DEVICE_IDS } from "@/lib/generation/devices";
 import { LANGUAGE_IDS } from "@/lib/generation/languages";
 import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 
@@ -28,6 +29,8 @@ export const generationStatus = pgEnum("generation_status", [
 export const stylePreset = pgEnum("style_preset", STYLE_PRESET_IDS);
 
 export const generationLanguage = pgEnum("generation_language", LANGUAGE_IDS);
+
+export const generationDevice = pgEnum("generation_device", DEVICE_IDS);
 
 export const users = pgTable(
   "users",
@@ -82,6 +85,7 @@ export const generations = pgTable(
     stylePreset: stylePreset("style_preset").notNull(),
     category: text("category").notNull(),
     language: generationLanguage("language").notNull().default("en"),
+    device: generationDevice("device").notNull().default("iphone"),
     status: generationStatus("status").notNull(),
     failureReason: text("failure_reason"),
     createdAt: timestamp("created_at", { withTimezone: true })

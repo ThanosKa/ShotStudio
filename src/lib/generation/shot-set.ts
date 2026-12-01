@@ -1,6 +1,7 @@
 import "server-only";
 import type { Logger } from "pino";
 import { generateImage } from "@/lib/openrouter";
+import { DEVICES, type DeviceId } from "./devices";
 import type { LanguageId } from "./languages";
 import { STYLE_PRESETS, type StylePresetId } from "./presets";
 import { buildPrompt, type ShotRole } from "./prompts";
@@ -13,6 +14,7 @@ export type Brief = {
   category: string;
   stylePreset: StylePresetId;
   language: LanguageId;
+  device: DeviceId;
   referenceScreenshots: readonly [string, string, string];
 };
 
@@ -48,6 +50,7 @@ async function runShot({
     category: string;
     stylePreset: StylePresetId;
     language: LanguageId;
+    device: DeviceId;
     screenshotDataUrls: readonly [string, string, string];
   };
   log: Logger;
@@ -61,7 +64,9 @@ async function runShot({
     role,
     preset,
     language: ctx.language,
+    device: ctx.device,
   });
+  const device = DEVICES[ctx.device];
   const idx = REF_INDEX[role];
   const referenceImages = [ctx.screenshotDataUrls[idx]];
 
@@ -71,9 +76,14 @@ async function runShot({
       const b64 = await generateImage({
         prompt,
         referenceImages,
+        aspectRatio: device.aspectRatio,
         imageSize: "1K",
       });
-      const png = await upscaleToAppStore(b64);
+      const png = await upscaleToAppStore({
+        b64,
+        width: device.width,
+        height: device.height,
+      });
       return `data:image/png;base64,${png.toString("base64")}`;
     } catch (err) {
       lastError = err;
@@ -106,6 +116,7 @@ export async function generateSet({
           category: brief.category,
           stylePreset: brief.stylePreset,
           language: brief.language,
+          device: brief.device,
           screenshotDataUrls: brief.referenceScreenshots,
         },
         log,

@@ -24,6 +24,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  DEFAULT_DEVICE,
+  DEVICE_IDS,
+  DEVICES,
+  type DeviceId,
+} from "@/lib/generation/devices";
+import {
   DEFAULT_LANGUAGE,
   LANGUAGE_IDS,
   LANGUAGES,
@@ -65,6 +71,11 @@ const SHOT_LABELS = [
   "Another feature",
 ] as const;
 
+const SHOT_ASPECT: Record<DeviceId, string> = {
+  iphone: "aspect-[1290/2796]",
+  ipad: "aspect-[2064/2752]",
+};
+
 type Status = "idle" | "submitting" | "done" | "error";
 type Step = number;
 
@@ -87,6 +98,7 @@ async function requestGeneration({
   category,
   stylePreset,
   language,
+  device,
   shots,
 }: {
   appName: string;
@@ -95,6 +107,7 @@ async function requestGeneration({
   category: string;
   stylePreset: string;
   language: LanguageId;
+  device: DeviceId;
   shots: ShotState[];
 }): Promise<{ imageUrls: string[] } | { error: string }> {
   try {
@@ -105,6 +118,7 @@ async function requestGeneration({
     fd.append("category", category);
     fd.append("stylePreset", stylePreset);
     fd.append("language", language);
+    fd.append("device", device);
     shots.forEach((s, i) => {
       if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
     });
@@ -134,6 +148,7 @@ export function Wizard() {
   const [audience, setAudience] = useState("");
   const [category, setCategory] = useState<string>("");
   const [language, setLanguage] = useState<LanguageId>(DEFAULT_LANGUAGE);
+  const [device, setDevice] = useState<DeviceId>(DEFAULT_DEVICE);
   const [shots, setShots] = useState<ShotState[]>([
     EMPTY_SHOT,
     EMPTY_SHOT,
@@ -290,6 +305,7 @@ export function Wizard() {
       category,
       stylePreset: effectivePreset,
       language,
+      device,
       shots,
     });
     if ("error" in result) {
@@ -316,13 +332,14 @@ export function Wizard() {
         images={images}
         appName={appName}
         language={language}
+        device={device}
         onReset={reset}
       />
     );
   }
 
   if (status === "submitting") {
-    return <GeneratingPanel />;
+    return <GeneratingPanel device={device} />;
   }
 
   return (
@@ -356,10 +373,13 @@ export function Wizard() {
                 }}
                 language={language}
                 setLanguage={setLanguage}
+                device={device}
+                setDevice={setDevice}
               />
             )}
             {step === 1 && (
               <StepScreenshots
+                device={device}
                 shots={shots}
                 setShotFile={setShotFile}
                 fillEmptySlots={fillEmptySlots}
@@ -424,6 +444,8 @@ function StepApp({
   setCategory,
   language,
   setLanguage,
+  device,
+  setDevice,
 }: {
   appName: string;
   setAppName: (v: string) => void;
@@ -437,6 +459,8 @@ function StepApp({
   setCategory: (v: string) => void;
   language: LanguageId;
   setLanguage: (v: LanguageId) => void;
+  device: DeviceId;
+  setDevice: (v: DeviceId) => void;
 }) {
   const pitchInvalid =
     pitchChars > 0 &&
@@ -444,7 +468,7 @@ function StepApp({
   const audienceInvalid = audienceChars > AUDIENCE_MAX_CHARS;
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 sm:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="appName">App name</Label>
           <Input
@@ -500,6 +524,30 @@ function StepApp({
           </Select>
           <p className="text-xs text-muted-foreground">
             The language of your taglines.
+          </p>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="device">Device</Label>
+          <Select
+            value={device}
+            onValueChange={(v) => {
+              const picked = DEVICE_IDS.find((id) => id === v);
+              if (picked) setDevice(picked);
+            }}
+          >
+            <SelectTrigger id="device" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="dark">
+              {DEVICE_IDS.map((id) => (
+                <SelectItem key={id} value={id}>
+                  {DEVICES[id].label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            Shots come out at {DEVICES[device].width}×{DEVICES[device].height}.
           </p>
         </div>
       </div>
@@ -564,10 +612,12 @@ function StepApp({
 }
 
 function StepScreenshots({
+  device,
   shots,
   setShotFile,
   fillEmptySlots,
 }: {
+  device: DeviceId;
   shots: ShotState[];
   setShotFile: (args: { idx: number; file: File | null }) => void;
   fillEmptySlots: (files: File[]) => void;
@@ -583,7 +633,8 @@ function StepScreenshots({
             <span className="text-muted-foreground"> / 3</span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            PNG or JPEG. Each role tells the AI which feature to highlight.
+            Upload {DEVICES[device].label} screenshots, PNG or JPEG. Each role
+            tells the AI which feature to highlight.
           </p>
         </div>
         <Button asChild variant="outline" disabled={allFilled}>
@@ -609,6 +660,7 @@ function StepScreenshots({
             key={label}
             idx={idx}
             label={label}
+            aspect={SHOT_ASPECT[device]}
             shot={shots[idx] ?? EMPTY_SHOT}
             onFile={(f) => setShotFile({ idx, file: f })}
           />
@@ -621,11 +673,13 @@ function StepScreenshots({
 function ScreenshotTile({
   idx,
   label,
+  aspect,
   shot,
   onFile,
 }: {
   idx: number;
   label: string;
+  aspect: string;
   shot: ShotState;
   onFile: (f: File | null) => void;
 }) {
@@ -639,7 +693,8 @@ function ScreenshotTile({
         <label
           htmlFor={inputId}
           className={cn(
-            "relative flex aspect-[1290/2796] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-foreground/[0.02] transition hover:border-foreground/40 hover:bg-foreground/[0.04]",
+            aspect,
+            "relative flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-foreground/[0.02] transition hover:border-foreground/40 hover:bg-foreground/[0.04]",
             shot.previewUrl && "border-solid",
           )}
         >
@@ -736,7 +791,7 @@ const SHOT_OUTPUT_LABELS = [
   "Another feature",
 ] as const;
 
-function GeneratingPanel() {
+function GeneratingPanel({ device }: { device: DeviceId }) {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mx-auto max-w-md rounded-xl border border-border bg-card px-5 py-4">
@@ -753,16 +808,34 @@ function GeneratingPanel() {
       </div>
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
         {SHOT_OUTPUT_LABELS.map((label, i) => (
-          <GeneratingTile key={i} index={i} label={label} />
+          <GeneratingTile
+            key={i}
+            index={i}
+            label={label}
+            aspect={SHOT_ASPECT[device]}
+          />
         ))}
       </div>
     </div>
   );
 }
 
-function GeneratingTile({ index, label }: { index: number; label: string }) {
+function GeneratingTile({
+  index,
+  label,
+  aspect,
+}: {
+  index: number;
+  label: string;
+  aspect: string;
+}) {
   return (
-    <div className="relative aspect-[1290/2796] overflow-hidden rounded-2xl border border-border bg-[#1a1a1a]">
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-2xl border border-border bg-[#1a1a1a]",
+        aspect,
+      )}
+    >
       <DottedGlowBackground
         className="pointer-events-none"
         gap={14}

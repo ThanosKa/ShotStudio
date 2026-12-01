@@ -40,7 +40,11 @@ async function pixelAt(png: Buffer, left: number, top: number) {
 
 describe("upscaleToAppStore (Next runtime)", () => {
   test("turns an image of another shape into a 1290x2796 PNG, cropped from the centre", async () => {
-    const png = await upscaleToAppStore(await sideBandedImageB64());
+    const png = await upscaleToAppStore({
+      b64: await sideBandedImageB64(),
+      width: 1290,
+      height: 2796,
+    });
 
     expect([...png.subarray(0, 8)]).toEqual(PNG_SIGNATURE);
     const meta = await sharp(png).metadata();
@@ -49,5 +53,23 @@ describe("upscaleToAppStore (Next runtime)", () => {
     expect(meta.height).toBe(2796);
     expect(await pixelAt(png, 0, 1398)).toEqual(GREEN);
     expect(await pixelAt(png, 1289, 1398)).toEqual(GREEN);
+  });
+
+  test("turns a 3:4 image into a 2064x2752 PNG for the 13-inch iPad slot", async () => {
+    const b64 = (
+      await sharp({
+        create: { width: 1152, height: 1536, channels: 3, background: GREEN },
+      })
+        .png()
+        .toBuffer()
+    ).toString("base64");
+
+    const png = await upscaleToAppStore({ b64, width: 2064, height: 2752 });
+
+    expect([...png.subarray(0, 8)]).toEqual(PNG_SIGNATURE);
+    const meta = await sharp(png).metadata();
+    expect(meta.format).toBe("png");
+    expect(meta.width).toBe(2064);
+    expect(meta.height).toBe(2752);
   });
 });

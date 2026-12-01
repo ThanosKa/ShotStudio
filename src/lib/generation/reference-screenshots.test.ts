@@ -87,7 +87,11 @@ describe("runGeneration reference screenshots", () => {
     expect(outcome.imageUrls).toHaveLength(3);
     const expected = await Promise.all(
       generated.map(async (png) => {
-        const out = await upscaleToAppStore(png.toString("base64"));
+        const out = await upscaleToAppStore({
+          b64: png.toString("base64"),
+          width: 1290,
+          height: 2796,
+        });
         return `data:image/png;base64,${out.toString("base64")}`;
       }),
     );
