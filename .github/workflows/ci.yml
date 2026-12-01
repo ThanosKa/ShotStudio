@@ -41,18 +41,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # This repo declares no `packageManager` field, so pin pnpm here
-      # (lockfileVersion 9, matches local pnpm 10).
+      # pnpm version comes from `packageManager` in package.json.
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: 10
 
-      # No Node version is declared in the repo; the cf CLI needs 24.22 or later.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
