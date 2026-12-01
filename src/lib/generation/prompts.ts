@@ -45,7 +45,11 @@ export function buildPrompt(input: ShotInput): string {
     `Write a punchy 2-7 word marketing tagline in ${language.label}, rendered prominently above the device. Write it as native ${language.label} marketing copy, not a translation of an English line, and spell every word exactly, in the ${language.script}. Voice: ${input.preset.voice}.`,
     `Typography: ${input.preset.typography}.`,
     `Portrait orientation. No watermarks. No fake App Store badges. No fake status bars added on top of the real one. Do not crop the device. Do not stretch the ${device.label}.`,
-    "Safe area: keep ALL text (tagline, any labels) and the entire device fully within the centre 80% of the canvas. Leave at least 10% empty padding on the left edge and 10% on the right edge — the final image is cropped to a narrower aspect ratio and anything near the side edges will be cut off.",
+    `Safe area: keep ALL text (tagline, any labels) and the entire device fully within the centre 80% of the canvas. Leave at least 10% empty padding on the left edge and 10% on the right edge${
+      input.device === "iphone"
+        ? " — the final image is cropped to a narrower aspect ratio and anything near the side edges will be cut off."
+        : "."
+    }`,
   ];
   return lines.filter(Boolean).join("\n");
 }

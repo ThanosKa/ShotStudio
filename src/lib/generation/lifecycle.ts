@@ -8,8 +8,8 @@ import {
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
-import { DEFAULT_DEVICE, type DeviceId } from "./devices";
-import { DEFAULT_LANGUAGE, type LanguageId } from "./languages";
+import type { DeviceId } from "./devices";
+import type { LanguageId } from "./languages";
 import type { StylePresetId } from "./presets";
 import { generateSet } from "./shot-set";
 
@@ -20,8 +20,8 @@ export type RunGenerationInput = {
   audience?: string;
   category: string;
   stylePreset: StylePresetId;
-  language?: LanguageId;
-  device?: DeviceId;
+  language: LanguageId;
+  device: DeviceId;
   screenshots: [File, File, File];
 };
 
@@ -62,10 +62,7 @@ function validateScreenshots(
 }
 
 async function debitAndStartGeneration(
-  input: Omit<
-    RunGenerationInput,
-    "pitch" | "audience" | "screenshots" | "language" | "device"
-  > & { language: LanguageId; device: DeviceId },
+  input: Omit<RunGenerationInput, "pitch" | "audience" | "screenshots">,
 ): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
     await debit({
@@ -183,8 +180,7 @@ export function runGeneration(
 async function runGenerationToEnd(
   input: RunGenerationInput,
 ): Promise<GenerationOutcome> {
-  const language = input.language ?? DEFAULT_LANGUAGE;
-  const device = input.device ?? DEFAULT_DEVICE;
+  const { language, device } = input;
   const log = logger.child({
     action: "generation.run",
     userId: input.userId,
@@ -198,11 +194,7 @@ async function runGenerationToEnd(
 
   let generationId: string;
   try {
-    const started = await debitAndStartGeneration({
-      ...input,
-      language,
-      device,
-    });
+    const started = await debitAndStartGeneration(input);
     generationId = started.generationId;
   } catch (err) {
     if (err instanceof InsufficientCreditsError) {

@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { users } from "@/lib/db/schema";
 import { generateImage } from "@/lib/openrouter";
-import { upscaleToAppStore } from "@/lib/generation/upscale";
+import { upscaleShot } from "@/lib/generation/upscale";
 import { eq } from "drizzle-orm";
 import { runGeneration } from "./lifecycle";
 
@@ -68,6 +68,8 @@ describe("runGeneration reference screenshots", () => {
       pitch: "Track calories from a meal photo, no manual logging.",
       category: "productivity",
       stylePreset: "friendly",
+      language: "en",
+      device: "iphone",
       screenshots,
     });
 
@@ -87,7 +89,7 @@ describe("runGeneration reference screenshots", () => {
     expect(outcome.imageUrls).toHaveLength(3);
     const expected = await Promise.all(
       generated.map(async (png) => {
-        const out = await upscaleToAppStore({
+        const out = await upscaleShot({
           b64: png.toString("base64"),
           width: 1290,
           height: 2796,

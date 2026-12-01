@@ -19,6 +19,8 @@ function inputFor(userId: string) {
     audience: "Busy parents",
     category: "productivity",
     stylePreset: "friendly" as const,
+    language: "en" as const,
+    device: "iphone" as const,
     screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
   };
 }
@@ -106,7 +108,7 @@ describe("runGeneration", () => {
     expect(gen?.language).toBe("el");
   });
 
-  test("a Brief without Language asks for an English Tagline and records en", async () => {
+  test("a Brief with Language en asks for an English Tagline and records en", async () => {
     await userWithCredits("u_en", 2);
     vi.mocked(generateImage).mockClear();
 
@@ -170,7 +172,28 @@ describe("runGeneration", () => {
     expect(gen?.device).toBe("ipad");
   });
 
-  test("a Brief without Device asks for 9:16 with an iPhone mockup, delivers 1290x2796 Shots and records iphone", async () => {
+  test("an iPad prompt keeps the safe-area margins but does not claim a crop, while iPhone does", async () => {
+    await userWithCredits("u_safe", 4);
+
+    vi.mocked(generateImage).mockReset();
+    await runGeneration({ ...inputFor("u_safe"), device: "ipad" });
+    const ipadPrompts = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args.prompt);
+    expect(ipadPrompts.length).toBeGreaterThan(0);
+    for (const prompt of ipadPrompts) {
+      expect(prompt).toContain("at least 10% empty padding");
+      expect(prompt).not.toMatch(/cropped/i);
+    }
+
+    vi.mocked(generateImage).mockClear();
+    await runGeneration(inputFor("u_safe"));
+    for (const [args] of vi.mocked(generateImage).mock.calls) {
+      expect(args.prompt).toContain("the final image is cropped");
+    }
+  });
+
+  test("a Brief with Device iphone asks for 9:16 with an iPhone mockup, delivers 1290x2796 Shots and records iphone", async () => {
     await userWithCredits("u_iphone", 2);
     vi.mocked(generateImage).mockReset();
 
