@@ -52,10 +52,6 @@ function isImagesResponse(value: unknown): value is ImagesResponse {
   return !("data" in value) || Array.isArray(value.data);
 }
 
-/**
- * Returns raw base64 (no `data:image/...` prefix) so callers can hand it to
- * `Buffer.from(b64, "base64")` directly.
- */
 export async function generateImage(
   input: ImageGenerationInput,
 ): Promise<string> {

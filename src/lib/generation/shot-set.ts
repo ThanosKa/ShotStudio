@@ -79,7 +79,6 @@ async function runShot({
   throw lastError;
 }
 
-/** No database, never throws. Up to 2 attempts per Shot. One failed Shot fails the Set. */
 export async function generateSet({
   brief,
   log,

@@ -9,8 +9,6 @@ export type DeliveryResult<T> =
   | { kind: "in_progress" }
   | { kind: "duplicate" };
 
-/** Key `stripe:event:<id>`. `processing` 120 s; `done` 24 h only if result.ok.
- *  If work throws: delete the claim and rethrow. Without Redis: just run the work. */
 export async function runStripeEventOnce<T extends { ok: boolean }>({
   eventId,
   work,

@@ -1,10 +1,8 @@
 import { captureException, flush } from "@sentry/core";
 import type { Instrumentation } from "next";
 
-/**
- * vinext answers a failing route handler, page render or server action with a
- * 500 itself, so the error never reaches the Worker entry's `withSentry`.
- */
+// oxlint-disable-next-line local/no-comments -- vinext
+// vinext answers a failing route handler, page render or server action with a 500 itself, so the error never reaches the Worker entry's withSentry.
 export const onRequestError: Instrumentation.onRequestError = async (
   error,
   request,

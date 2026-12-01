@@ -88,7 +88,6 @@ export const checkoutRateLimit = buildLimiter({
   prefix: "ratelimit:checkout",
 });
 
-/** Standard rate-limit response headers, per draft-ietf-httpapi-ratelimit-headers. */
 export function rateLimitHeaders(r: LimitResult): Record<string, string> {
   return {
     "X-RateLimit-Limit": String(r.limit),

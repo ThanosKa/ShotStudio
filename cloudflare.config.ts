@@ -8,7 +8,6 @@ export default defineConfig({
     compatibilityFlags: ["nodejs_compat"],
     observability: {
       enabled: true,
-      // https://developers.cloudflare.com/workers/observability/exporting-opentelemetry-data/ (logs also go to Better Stack, source "ShotStudio (Cloudflare Worker)")
       logs: { enabled: true, destinations: ["betterstack-shotstudio"] },
     },
     domains: ["shotstudio.dev"],
