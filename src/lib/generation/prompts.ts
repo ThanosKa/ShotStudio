@@ -22,7 +22,7 @@ export type SetPalette = {
   accent: string;
 };
 
-export type BrandHeroInput = Omit<ShotInput, "role" | "device">;
+export type BrandHeroInput = Omit<ShotInput, "role">;
 
 const ROLE_INTENT: Record<ShotRole, string> = {
   hero_feature:
@@ -61,9 +61,9 @@ function paletteLine(palette: SetPalette): string {
   return `Background: identical on every image of this Set — a soft vertical gradient from ${palette.background} at the top to a slightly deeper shade of ${palette.background} at the bottom, plain, with at most one large soft shape in a lighter tint of it. Tagline text in ${palette.ink}; the highlighted word in ${palette.accent}.`;
 }
 
-function safeAreaLine(device: DeviceId | "brand"): string {
+function safeAreaLine(device: DeviceId): string {
   const cropNote =
-    device === "iphone" || device === "brand"
+    device === "iphone"
       ? " — the final image is cropped to a narrower aspect ratio, so anything near the side edges is cut off."
       : ".";
   return `Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge${cropNote}`;
@@ -99,6 +99,6 @@ export function buildBrandHeroPrompt(input: BrandHeroInput): string {
     input.palette
       ? `${paletteLine(input.palette)} App name in ${input.palette.ink}. Simple and poster-like, with the icon as the only object.`
       : "Background: built from the icon's own colors — a calm gradient or flat field in its main color or its darkest color, with at most a few large, soft shapes echoing the icon's forms. Bold, simple and poster-like, with the icon as the only object.",
-    safeAreaLine("brand"),
+    safeAreaLine(input.device),
   ].join("\n");
 }

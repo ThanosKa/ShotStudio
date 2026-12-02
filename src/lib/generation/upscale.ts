@@ -18,3 +18,17 @@ export async function upscaleShot({
     .png({ compressionLevel: 9 })
     .toBuffer();
 }
+
+export const ICON_SAMPLE_EDGE = 32;
+
+export async function sampleIconPixels(icon: Buffer): Promise<Uint8Array> {
+  const data = await sharp(icon)
+    .resize(ICON_SAMPLE_EDGE, ICON_SAMPLE_EDGE, {
+      fit: "cover",
+      kernel: "nearest",
+    })
+    .ensureAlpha()
+    .raw()
+    .toBuffer();
+  return new Uint8Array(data);
+}

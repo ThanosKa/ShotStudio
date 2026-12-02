@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
+import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { generations, transactions, users } from "@/lib/db/schema";
@@ -18,8 +19,23 @@ function png(): File {
   return new File([new Uint8Array(1024)], "shot.png", { type: "image/png" });
 }
 
-function post(fields: Record<string, string>) {
+const ICON_PNG = await sharp({
+  create: { width: 16, height: 16, channels: 3, background: "#1E3A8A" },
+})
+  .png()
+  .toBuffer();
+
+function post(
+  fields: Record<string, string>,
+  { withIcon = true }: { withIcon?: boolean } = {},
+) {
   const body = new FormData();
+  if (withIcon) {
+    body.append(
+      "app_icon",
+      new File([new Uint8Array(ICON_PNG)], "icon.png", { type: "image/png" }),
+    );
+  }
   const base = {
     appName: "Acme",
     pitch: "Track calories from a meal photo, no manual logging.",
@@ -81,6 +97,33 @@ describe("POST /api/generations", () => {
     expect(await creditsOfUser()).toBe(2);
     expect(await db.select().from(transactions)).toHaveLength(0);
     expect(await db.select().from(generations)).toHaveLength(0);
+  });
+
+  it("refuses a Brief without an App Icon with 400 before any Debit", async () => {
+    const res = await post({}, { withIcon: false });
+
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({
+      error: "Please upload your app icon.",
+    });
+    expect(await creditsOfUser()).toBe(2);
+    expect(await db.select().from(transactions)).toHaveLength(0);
+    expect(await db.select().from(generations)).toHaveLength(0);
+  });
+
+  it("answers a full Brief with four images", async () => {
+    const res = await post({});
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      generationId: expect.any(String),
+      imageUrls: [
+        expect.any(String),
+        expect.any(String),
+        expect.any(String),
+        expect.any(String),
+      ],
+    });
   });
 
   it("records the Device the Brief asked for", async () => {

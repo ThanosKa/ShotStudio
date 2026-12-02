@@ -97,7 +97,7 @@ export function ResultPanel({
           {DEVICES[device].label}, {DEVICES[device].width}×
           {DEVICES[device].height} · Taglines in {LANGUAGES[language].label}
         </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {images.map((src, i) => (
             // oxlint-disable-next-line nextjs/no-img-element
             <img

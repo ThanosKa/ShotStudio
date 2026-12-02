@@ -1,11 +1,11 @@
 # ShotStudio
 
-AI App Store screenshot generator: 3 raw mobile screenshots → a polished 3-image set via OpenRouter, paid with one-time credit packs, images never stored. Next.js 16 on a Cloudflare Worker (vinext), Clerk, Drizzle over Hyperdrive, Stripe.
+AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → a polished 4-image set (Brand Hero + 3 Shots) via OpenRouter, paid with one-time credit packs, images never stored. Next.js 16 on a Cloudflare Worker (vinext), Clerk, Drizzle over Hyperdrive, Stripe.
 
 ## Where things are
 
 - `src/app/home/`: the signed-in app. `src/app/(marketing)/`: the public SEO site, fed by `src/data/`. `src/proxy.ts`: the Next 16 middleware, where Clerk guards routes.
-- Generation: `src/components/wizard.tsx` → `POST /api/generations` → `runGeneration` (`src/lib/generation/lifecycle.ts`): debit one credit, generate each shot through OpenRouter, upscale (sharp under Next, the Cloudflare Images binding on the Worker), return data URLs.
+- Generation: `src/components/wizard.tsx` → `POST /api/generations` → `runGeneration` (`src/lib/generation/lifecycle.ts`): debit one credit, take the Set Palette from the app icon, generate the Brand Hero and each shot through OpenRouter, upscale (sharp under Next, the Cloudflare Images binding on the Worker), return data URLs.
 - Purchase: `POST /api/checkout` → Stripe Checkout → `/api/webhooks/stripe` → `runCheckoutFulfillment` (`src/lib/billing/checkout.ts`) → `grant()` → purchase email.
 - Users: `src/lib/identity/user-sync.ts` owns creating the `users` row and its email; the Clerk webhook and `ensureUser` both write it, because either can arrive first. `src/lib/credits.ts` changes only the credits column.
 - Emails: `src/lib/emails/templates.ts` builds them as plain strings, because the Worker cannot run react-email's `render`; `emails/` holds the react-email originals (`pnpm email` previews), and a test keeps the two identical.

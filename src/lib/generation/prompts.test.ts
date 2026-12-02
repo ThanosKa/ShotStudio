@@ -12,12 +12,22 @@ const brief = {
 
 describe("buildBrandHeroPrompt", () => {
   test("asks for the icon, the exact app name and a native tagline, with no device", () => {
-    const prompt = buildBrandHeroPrompt(brief);
+    const prompt = buildBrandHeroPrompt({ ...brief, device: "iphone" });
     expect(prompt).toContain("the attached image is the app icon");
     expect(prompt).toContain('the app name "Sweypee"');
     expect(prompt).toContain("tagline in Greek");
     expect(prompt).toContain("Greek alphabet");
     expect(prompt).not.toMatch(/iPhone|iPad/);
+  });
+});
+
+describe("buildBrandHeroPrompt safe area", () => {
+  test("an iPhone Brand Hero warns about the crop, an iPad one does not", () => {
+    const iphone = buildBrandHeroPrompt({ ...brief, device: "iphone" });
+    const ipad = buildBrandHeroPrompt({ ...brief, device: "ipad" });
+    expect(iphone).toContain("the final image is cropped");
+    expect(ipad).toContain("at least 10% empty padding");
+    expect(ipad).not.toMatch(/cropped/i);
   });
 });
 
