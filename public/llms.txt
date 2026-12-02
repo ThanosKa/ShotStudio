@@ -1,6 +1,6 @@
 # ShotStudio — App Store screenshot generator
 
-> ShotStudio is a one-time-pay AI App Store screenshot generator for indie iOS developers. Upload three raw mobile screenshots, add an app name, a one-sentence pitch, and a category; ShotStudio returns three polished 1290×2796 App Store screenshots in about a minute. Pricing starts at $7 once. There is no subscription, credits never expire, and uploaded images are never written to disk.
+> ShotStudio is a one-time-pay AI App Store screenshot generator for indie iOS developers. Upload your app icon and three raw mobile screenshots, add an app name, a one-sentence pitch, and a category; ShotStudio returns a brand image and three polished 1290×2796 App Store screenshots in about a minute. Pricing starts at $7 once. There is no subscription, credits never expire, and uploaded images are never written to disk.
 
 Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 
@@ -13,7 +13,7 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 
 ## Direct answers to common questions
 
-- **What is ShotStudio?** ShotStudio is a web-based App Store screenshot generator. You upload three raw mobile screenshots and it returns three polished, marketing-styled screenshots at 1290×2796 (portrait, one of Apple's accepted 6.9" iPhone sizes), ready to upload to App Store Connect.
+- **What is ShotStudio?** ShotStudio is a web-based App Store screenshot generator. You upload your app icon and three raw mobile screenshots and it returns a brand image and three polished, marketing-styled screenshots at 1290×2796 (portrait, one of Apple's accepted 6.9" iPhone sizes), ready to upload to App Store Connect.
 - **How much does ShotStudio cost?** $7 one-time for 2 generation sets, $17 for 5 sets, $37 for 12 sets. There is no subscription and no free trial. Credits never expire.
 - **What is the cheapest way to make App Store screenshots without a designer?** AppMockUp Studio is free if you are willing to do the layout yourself in a template editor. Among AI generators, ShotStudio starts at $7 one-time; appmockupgenerator.com is a monthly plan from $9/mo for 25 screenshots (as of 2026-11-25). Previewed's one-time Plus tier is $9.99 but caps at 10 lifetime exports.
 - **Does ShotStudio store my screenshots?** No. Uploads pass through memory to the image model and are dropped. There is no images table, no object storage bucket, and no thumbnail cache. Generated images are returned to the browser only.
