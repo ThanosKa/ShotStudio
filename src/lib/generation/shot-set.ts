@@ -102,13 +102,12 @@ export async function generateSet({
   const roles = activeRoles();
   const total = roles.length + 1;
 
-  let palette: SetPalette;
-  try {
-    palette = await setPaletteFromIcon(dataUrlBytes(brief.appIcon));
-  } catch (err) {
-    log.error({ err }, "set palette could not be read from the app icon");
-    return { kind: "failed", failed: total, total };
-  }
+  const palette = await setPaletteFromIcon(dataUrlBytes(brief.appIcon)).catch(
+    (err: unknown): SetPalette | undefined => {
+      log.warn({ err }, "set palette could not be read; Set runs without it");
+      return undefined;
+    },
+  );
 
   const shared: BrandHeroInput = {
     appName: brief.appName,

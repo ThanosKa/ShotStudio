@@ -138,7 +138,7 @@ export function welcomeEmail({
 }): RenderedEmail {
   const greeting = greetingFor(firstName);
   const paragraph =
-    "Upload three mobile screenshots, give us your app name and tagline, and you'll have three polished App Store shots in under a minute. No subscriptions, no design tools.";
+    "Upload your app icon and three mobile screenshots, give us your app name and tagline, and you'll have four polished App Store images in under a minute. No subscriptions, no design tools.";
 
   const html = layoutHtml({
     preview: "Welcome to ShotStudio — App Store screenshots in a minute.",

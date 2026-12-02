@@ -270,7 +270,7 @@ describe("generateSet", () => {
     expect(callsFor(APP_ICON)).toHaveLength(2);
   });
 
-  test("an App Icon that cannot be read fails the Set before any image is asked for", async () => {
+  test("an App Icon whose colors cannot be read still makes the Set, without a Set Palette", async () => {
     const outcome = await settle(
       generateSet({
         brief: { ...brief, appIcon: "data:image/png;base64,bm90IGFuIGltYWdl" },
@@ -278,8 +278,11 @@ describe("generateSet", () => {
       }),
     );
 
-    expect(outcome).toEqual({ kind: "failed", failed: 4, total: 4 });
-    expect(calls()).toHaveLength(0);
+    expect(outcome.kind).toBe("ok");
+    expect(calls()).toHaveLength(4);
+    for (const call of calls()) {
+      expect(call.prompt).not.toContain("identical on every image of this Set");
+    }
   });
 
   describe("which Shot Roles run", () => {
