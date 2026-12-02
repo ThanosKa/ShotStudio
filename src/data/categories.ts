@@ -77,7 +77,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "Why does ShotStudio default finance apps to Professional?",
-        a: "Because finance buyers expect Inter-style typography and confident-not-cute copy. Professional gives you that — restrained type, declarative headline voice. The light-vs-dark theme is sampled from your uploaded screenshots, so the output matches your actual app. Light brand stays light, dark brand stays dark.",
+        a: "Because finance buyers expect Inter-style typography and confident-not-cute copy. Professional gives you that — restrained type, declarative headline voice. The background, ink and accent colors are taken from your app icon, so the whole set reads as one series with your brand.",
       },
     ],
   },
@@ -373,7 +373,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "Why Friendly for dating apps?",
-        a: "Because warmth and approachability convert better than edge in this category — Friendly gives you rounded type and a plainspoken headline voice. The palette is sampled from your uploads, so a soft-pink app stays soft and a dark, moody app keeps its mood.",
+        a: "Because warmth and approachability convert better than edge in this category — Friendly gives you rounded type and a plainspoken headline voice. The palette is taken from your app icon, so a soft-pink icon gives a soft set and a dark, moody one keeps its mood.",
       },
     ],
   },

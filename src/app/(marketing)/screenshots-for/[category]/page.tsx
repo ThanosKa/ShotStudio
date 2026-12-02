@@ -209,7 +209,7 @@ export default async function CategoryPage({
         <Section
           eyebrow={`Preset · ${preset.label}`}
           title={`The ${preset.label.toLowerCase()} preset, applied`}
-          description={`ShotStudio defaults ${data.noun} to the ${preset.label} personality preset. Voice: ${preset.voice}. Typography: ${preset.typography}. Theme and palette are sampled from your uploads, so the marketing matches your actual app — override the personality on the wizard step if you want a different one.`}
+          description={`ShotStudio defaults ${data.noun} to the ${preset.label} personality preset. Voice: ${preset.voice}. Typography: ${preset.typography}. The palette is taken from your app icon, so the whole set matches your brand — override the personality on the wizard step if you want a different one.`}
         >
           <div className="max-w-xl">
             <ShowcaseCard set={example} />

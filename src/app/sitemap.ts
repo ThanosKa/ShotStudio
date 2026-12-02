@@ -6,8 +6,8 @@ import { getAllPostMetas } from "@/lib/blog";
 import { isCategoryPruned, isCompetitorPruned } from "@/lib/marketing/pruned";
 
 const REVISED = {
-  home: "2026-11-04",
-  pricing: "2026-11-04",
+  home: "2026-12-02",
+  pricing: "2026-12-02",
   screenshotsForHub: "2026-11-13",
   alternativesHub: "2026-11-25",
   blogHub: "2026-11-13",
@@ -19,24 +19,24 @@ const REVISED = {
 } as const;
 
 const CATEGORY_REVISED: Record<string, string> = {
-  "fitness-apps": "2026-11-09",
-  "finance-apps": "2026-11-25",
-  "education-apps": "2026-11-09",
-  "music-apps": "2026-11-09",
-  "weather-apps": "2026-11-09",
-  "vpn-apps": "2026-11-09",
-  "pet-care-apps": "2026-11-09",
-  "running-apps": "2026-11-09",
-  "ai-chatbot-apps": "2026-11-09",
-  "indie-games": "2026-11-09",
+  "fitness-apps": "2026-12-02",
+  "finance-apps": "2026-12-02",
+  "education-apps": "2026-12-02",
+  "music-apps": "2026-12-02",
+  "weather-apps": "2026-12-02",
+  "vpn-apps": "2026-12-02",
+  "pet-care-apps": "2026-12-02",
+  "running-apps": "2026-12-02",
+  "ai-chatbot-apps": "2026-12-02",
+  "indie-games": "2026-12-02",
 };
 
 const COMPETITOR_REVISED: Record<string, string> = {
-  appmockup: "2026-11-25",
-  previewed: "2026-11-25",
-  shotbot: "2026-11-16",
-  applaunchpad: "2026-11-09",
-  appscreens: "2026-11-09",
+  appmockup: "2026-12-02",
+  previewed: "2026-12-02",
+  shotbot: "2026-12-02",
+  applaunchpad: "2026-12-02",
+  appscreens: "2026-12-02",
 };
 
 function revisedAt(iso: string | undefined): Date {

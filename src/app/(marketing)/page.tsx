@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     absolute: "ShotStudio: AI App Store Screenshot Generator",
   },
   description:
-    "Your icon and three raw mobile screenshots in, a brand image and three polished App Store shots out — in under a minute. One-time pay, never stored.",
+    "Your icon and three raw mobile screenshots in, a brand image and three polished App Store shots out, for iPhone or iPad — in under a minute. One-time pay, never stored.",
   alternates: { canonical: "/" },
 };
 
@@ -53,7 +53,7 @@ export default function LandingPage() {
         id="how-it-works"
         eyebrow="How it works"
         title="How do you make App Store screenshots without a designer?"
-        description="ShotStudio is a one-time-pay App Store screenshot generator for indie iOS developers. Upload your app icon and three raw mobile screenshots, add your app name and a one-line pitch, and get a brand image plus three polished 1290×2796 shots back in about a minute. No design tool, no template gallery, nothing to learn. The flow is opinionated on purpose."
+        description="ShotStudio is a one-time-pay App Store screenshot generator for indie iOS developers. Upload your app icon and three raw mobile screenshots, add your app name and a one-line pitch, and get a brand image plus three polished shots back (1290×2796 for iPhone, 2064×2752 for iPad) in about a minute. No design tool, no template gallery, nothing to learn. The flow is opinionated on purpose."
       >
         <FadeIn>
           <HowItWorks />
@@ -105,7 +105,7 @@ export default function LandingPage() {
         id="pricing"
         eyebrow="Pricing"
         title="How much does ShotStudio cost?"
-        description="$7 once for two sets, $17 for five, $37 for twelve. There is no subscription. 1 credit = 1 set = 3 polished shots, credits never expire, and failed generations return the credit automatically."
+        description="$7 once for two sets, $17 for five, $37 for twelve. There is no subscription. 1 credit = 1 set = 4 polished images (a brand image plus 3 shots), credits never expire, and failed generations return the credit automatically."
       >
         <FadeIn>
           <LandingPricing />
