@@ -197,7 +197,7 @@ export function categorySnippet(category: Category): Snippet {
   const phrase = `${searchNoun(category.noun)} screenshots`;
   return {
     title: `${phrase} that convert`,
-    description: `${phrase} that sell the outcome, not the feature. Three raw uploads in, three polished 1290×2796 shots back. $7 once, never stored.`,
+    description: `${phrase} that sell the outcome, not the feature. Three uploads in, a brand image and three shots back. $7 once, never stored.`,
   };
 }
 
@@ -205,7 +205,7 @@ const COMPETITOR_SNIPPETS: Record<string, Snippet> = {
   appscreens: {
     title: "AppScreens alternatives — ShotStudio, $7 one-time",
     description:
-      "AppScreens Pro is $25/mo or $99/yr. ShotStudio turns three uploads into three polished 1290×2796 App Store shots for $7 one-time, no subscription.",
+      "AppScreens Pro is $25/mo or $99/yr. ShotStudio turns three uploads into a brand image and three polished App Store shots for $7 one-time, no subscription.",
   },
   appmockup: {
     title: "AppMockUp alternatives — ShotStudio, $7 one-time",

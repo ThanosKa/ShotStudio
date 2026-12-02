@@ -48,7 +48,7 @@ function creditPackOffers() {
     "@type": "Offer",
     "@id": `${APP_URL}/pricing#${pack.id}`,
     name: `${pack.name} — ${pack.credits} ${pack.credits === 1 ? "set" : "sets"}`,
-    description: `${pack.credits} generation ${pack.credits === 1 ? "set" : "sets"} (${pack.credits * 3} polished 1290×2796 App Store screenshots). One-time purchase, credits never expire.`,
+    description: `${pack.credits} generation ${pack.credits === 1 ? "set" : "sets"} (${pack.credits * 4} polished App Store images: a brand image plus three shots per set). One-time purchase, credits never expire.`,
     price: formatUsd(pack.priceCents),
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",

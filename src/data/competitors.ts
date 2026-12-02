@@ -93,7 +93,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to AppMockUp?",
-        a: "For AI-generated screenshots without manual template work or a subscription, ShotStudio ($7 one-time) takes you from upload to polished output in about a minute, with the light or dark theme sampled from your actual app. For pixel-precise control, Rotato or Previewed offer more layout flexibility at higher cost.",
+        a: "For AI-generated screenshots without manual template work or a subscription, ShotStudio ($7 one-time) takes you from upload to polished output in about a minute, with the colors taken from your app icon. For pixel-precise control, Rotato or Previewed offer more layout flexibility at higher cost.",
       },
       {
         q: "Can AppMockUp output 1290×2796 screenshots for App Store Connect?",
@@ -267,11 +267,11 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to AppLaunchpad?",
-        a: "For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.",
+        a: "For iPhone or iPad App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.",
       },
       {
         q: "Does AppLaunchpad export the right App Store sizes?",
-        a: "Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796, one of Apple's accepted 6.9\" iPhone sizes, and nothing else: no iPad, no Android.",
+        a: "Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796 for iPhone or 2064×2752 for iPad, one device per set, and nothing else: no Mac, no Android.",
       },
     ],
   },
@@ -309,7 +309,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to AppScreens?",
-        a: "For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. AppLaunchpad is a cheaper subscription editor for both stores.",
+        a: "For iPhone or iPad App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. AppLaunchpad is a cheaper subscription editor for both stores.",
       },
       {
         q: "Does AppScreens write the screenshot captions for you?",
