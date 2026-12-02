@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { logger } from "@/lib/logger";
-import { upscaleShot } from "./upscale.worker";
+import { sampleIconPixels, upscaleShot } from "./upscale.worker";
 
 const calls = vi.hoisted(() => ({
   input: [] as Uint8Array[],
   transform: [] as unknown[],
   output: [] as unknown[],
   failWith: null as Error | null,
+  respondWith: new Uint8Array([1, 2, 3]),
 }));
 
 vi.mock("cloudflare:workers", () => ({
@@ -24,7 +25,7 @@ vi.mock("cloudflare:workers", () => ({
             calls.input.push(
               new Uint8Array(await new Response(stream).arrayBuffer()),
             );
-            return { response: () => new Response(new Uint8Array([1, 2, 3])) };
+            return { response: () => new Response(calls.respondWith) };
           },
         };
         return chain;
@@ -39,6 +40,7 @@ describe("upscaleShot (Worker runtime)", () => {
     calls.transform.length = 0;
     calls.output.length = 0;
     calls.failWith = null;
+    calls.respondWith = new Uint8Array([1, 2, 3]);
   });
 
   test("logs an error naming the monthly Images limit when the binding answers 9422", async () => {
@@ -88,5 +90,32 @@ describe("upscaleShot (Worker runtime)", () => {
       { width: 2064, height: 2752, fit: "cover" },
     ]);
     expect(calls.output).toEqual([{ format: "image/png" }]);
+  });
+});
+
+describe("sampleIconPixels (Worker runtime)", () => {
+  beforeEach(() => {
+    calls.input.length = 0;
+    calls.transform.length = 0;
+    calls.output.length = 0;
+    calls.failWith = null;
+  });
+
+  test("asks the Images binding for the icon as 32x32 raw RGBA pixels", async () => {
+    const pixels = new Uint8Array(32 * 32 * 4).fill(7);
+    calls.respondWith = pixels;
+
+    const sample = await sampleIconPixels(Buffer.from([4, 5, 6]));
+
+    expect(calls.input).toEqual([new Uint8Array([4, 5, 6])]);
+    expect(calls.transform).toEqual([{ width: 32, height: 32, fit: "cover" }]);
+    expect(calls.output).toEqual([{ format: "rgba" }]);
+    expect(sample).toEqual(pixels);
+  });
+
+  test("refuses an answer that is not 32x32 RGBA pixels", async () => {
+    calls.respondWith = new Uint8Array([1, 2, 3]);
+
+    await expect(sampleIconPixels(Buffer.from([4]))).rejects.toThrow();
   });
 });

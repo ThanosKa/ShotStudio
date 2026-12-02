@@ -36,3 +36,22 @@ export async function upscaleShot({
     throw err;
   }
 }
+
+export const ICON_SAMPLE_EDGE = 32;
+
+export async function sampleIconPixels(icon: Buffer): Promise<Uint8Array> {
+  const input = new Response(new Uint8Array(icon)).body;
+  if (!input) throw new Error("App icon is empty");
+  const result = await env.IMAGES.input(input)
+    .transform({
+      width: ICON_SAMPLE_EDGE,
+      height: ICON_SAMPLE_EDGE,
+      fit: "cover",
+    })
+    .output({ format: "rgba" });
+  const pixels = new Uint8Array(await result.response().arrayBuffer());
+  if (pixels.length !== ICON_SAMPLE_EDGE * ICON_SAMPLE_EDGE * 4) {
+    throw new Error(`App icon sample has ${pixels.length} bytes, not RGBA`);
+  }
+  return pixels;
+}

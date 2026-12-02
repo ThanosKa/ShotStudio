@@ -46,6 +46,7 @@ import { useMountEffect } from "@/hooks/use-mount-effect";
 import { ResultPanel } from "@/components/result-panel";
 import { WizardStepper, WIZARD_STEPS } from "@/components/wizard-stepper";
 import { parseApiError } from "@/lib/http";
+import { checkAppIcon } from "@/lib/image/app-icon";
 import { compressImage } from "@/lib/image/compress";
 import { cn } from "@/lib/utils";
 import {
@@ -95,6 +96,7 @@ async function requestGeneration({
   language,
   device,
   shots,
+  icon,
 }: {
   appName: string;
   pitch: string;
@@ -104,6 +106,7 @@ async function requestGeneration({
   language: LanguageId;
   device: DeviceId;
   shots: ShotState[];
+  icon: ShotState;
 }): Promise<{ imageUrls: string[] } | { error: string }> {
   try {
     const fd = new FormData();
@@ -117,6 +120,7 @@ async function requestGeneration({
     shots.forEach((s, i) => {
       if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
     });
+    if (icon.file) fd.append("app_icon", icon.file, icon.file.name);
     const res = await fetch("/api/generations", {
       method: "POST",
       body: fd,
@@ -149,6 +153,7 @@ export function Wizard() {
     EMPTY_SHOT,
     EMPTY_SHOT,
   ]);
+  const [icon, setIcon] = useState<ShotState>(EMPTY_SHOT);
   const [preset, setPreset] = useState<StylePresetId | "">("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -215,6 +220,32 @@ export function Wizard() {
     void compressIntoSlot({ idx, raw: file });
   }
 
+  async function setIconFile(raw: File | null) {
+    setIcon((s) => {
+      if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
+      return raw
+        ? { file: null, previewUrl: null, compressing: true }
+        : EMPTY_SHOT;
+    });
+    if (!raw) return;
+    try {
+      const problem = await checkAppIcon(raw);
+      if (problem) {
+        setIcon(EMPTY_SHOT);
+        setError(problem);
+        return;
+      }
+      const compressed = await compressImage(raw);
+      const url = URL.createObjectURL(compressed);
+      previewUrls.current.add(url);
+      setIcon({ file: compressed, previewUrl: url, compressing: false });
+      setError(null);
+    } catch {
+      setIcon(EMPTY_SHOT);
+      setError("Couldn't process that image. Please try a PNG or JPEG file.");
+    }
+  }
+
   function fillEmptySlots(files: File[]) {
     const emptyIndices: number[] = [];
     shots.forEach((s, i) => {
@@ -256,6 +287,8 @@ export function Wizard() {
           return `Screenshot ${i + 1} is processing. Please wait.`;
         if (!shot.file) return `Please upload screenshot ${i + 1}.`;
       }
+      if (icon.compressing) return "Your app icon is processing. Please wait.";
+      if (!icon.file) return "Please upload your app icon.";
       return null;
     }
     if (s === 2) {
@@ -302,6 +335,7 @@ export function Wizard() {
       language,
       device,
       shots,
+      icon,
     });
     if ("error" in result) {
       setStatus("error");
@@ -376,7 +410,9 @@ export function Wizard() {
               <StepScreenshots
                 device={device}
                 shots={shots}
+                icon={icon}
                 setShotFile={setShotFile}
+                setIconFile={(f) => void setIconFile(f)}
                 fillEmptySlots={fillEmptySlots}
               />
             )}
@@ -609,27 +645,33 @@ function StepApp({
 function StepScreenshots({
   device,
   shots,
+  icon,
   setShotFile,
+  setIconFile,
   fillEmptySlots,
 }: {
   device: DeviceId;
   shots: ShotState[];
+  icon: ShotState;
   setShotFile: (args: { idx: number; file: File | null }) => void;
+  setIconFile: (file: File | null) => void;
   fillEmptySlots: (files: File[]) => void;
 }) {
-  const filled = shots.filter((s) => s.file).length;
-  const allFilled = filled === 3;
+  const filledShots = shots.filter((s) => s.file).length;
+  const allFilled = filledShots === 3;
+  const filled = filledShots + (icon.file ? 1 : 0);
   return (
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4">
         <div>
           <div className="text-3xl font-semibold tracking-tight">
             {filled}
-            <span className="text-muted-foreground"> / 3</span>
+            <span className="text-muted-foreground"> / 4</span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Upload {DEVICES[device].label} screenshots, PNG or JPEG. Each role
-            tells the AI which feature to highlight.
+            Upload your square app icon and 3 {DEVICES[device].label}{" "}
+            screenshots, PNG or JPEG. The icon opens your set; each screenshot
+            role tells the AI which feature to highlight.
           </p>
         </div>
         <Button asChild variant="outline" disabled={allFilled}>
@@ -649,12 +691,23 @@ function StepScreenshots({
           </label>
         </Button>
       </div>
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ScreenshotTile
+          inputId="app-icon"
+          position={1}
+          label="App icon"
+          removeLabel="Remove app icon"
+          aspectRatio="1 / 1"
+          shot={icon}
+          onFile={setIconFile}
+        />
         {SHOT_LABELS.map((label, idx) => (
           <ScreenshotTile
             key={label}
-            idx={idx}
+            inputId={`shot-${idx}`}
+            position={idx + 2}
             label={label}
+            removeLabel={`Remove screenshot ${idx + 1}`}
             aspectRatio={`${DEVICES[device].width} / ${DEVICES[device].height}`}
             shot={shots[idx] ?? EMPTY_SHOT}
             onFile={(f) => setShotFile({ idx, file: f })}
@@ -666,23 +719,26 @@ function StepScreenshots({
 }
 
 function ScreenshotTile({
-  idx,
+  inputId,
+  position,
   label,
+  removeLabel,
   aspectRatio,
   shot,
   onFile,
 }: {
-  idx: number;
+  inputId: string;
+  position: number;
   label: string;
+  removeLabel: string;
   aspectRatio: string;
   shot: ShotState;
   onFile: (f: File | null) => void;
 }) {
-  const inputId = `shot-${idx}`;
   return (
     <div className="group/tile space-y-3">
       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        {String(idx + 1).padStart(2, "0")} · {label}
+        {String(position).padStart(2, "0")} · {label}
       </div>
       <div className="relative">
         <label
@@ -722,7 +778,7 @@ function ScreenshotTile({
         {shot.previewUrl && (
           <button
             type="button"
-            aria-label={`Remove screenshot ${idx + 1}`}
+            aria-label={removeLabel}
             onClick={() => onFile(null)}
             className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-background/80 text-foreground opacity-0 backdrop-blur transition hover:bg-background group-hover/tile:opacity-100 focus-visible:opacity-100"
           >
@@ -781,6 +837,7 @@ function StepStyle({
 }
 
 const SHOT_OUTPUT_LABELS = [
+  "Brand hero",
   "Hero feature",
   "Differentiator",
   "Another feature",
@@ -795,13 +852,13 @@ function GeneratingPanel({ device }: { device: DeviceId }) {
           <span className="font-medium">Generating your set</span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          Running 3 parallel jobs · 30–120 seconds.
+          Running 4 parallel jobs · 30–120 seconds.
         </p>
         <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-foreground/10">
           <span className="block h-full animate-generating-progress rounded-full bg-foreground" />
         </div>
       </div>
-      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {SHOT_OUTPUT_LABELS.map((label, i) => (
           <GeneratingTile
             key={i}

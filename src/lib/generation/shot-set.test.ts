@@ -7,6 +7,23 @@ import { generateSet, type Brief } from "./shot-set";
 
 const log = pino({ level: "silent" });
 
+async function navyIconDataUrl(): Promise<string> {
+  const mark = await sharp({
+    create: { width: 24, height: 24, channels: 3, background: "#FFFFFF" },
+  })
+    .png()
+    .toBuffer();
+  const png = await sharp({
+    create: { width: 64, height: 64, channels: 3, background: "#1E3A8A" },
+  })
+    .composite([{ input: mark, left: 4, top: 4 }])
+    .png()
+    .toBuffer();
+  return `data:image/png;base64,${png.toString("base64")}`;
+}
+
+const APP_ICON = await navyIconDataUrl();
+
 const brief: Brief = {
   appName: "Acme",
   pitch: "Track calories from a meal photo.",
@@ -15,6 +32,7 @@ const brief: Brief = {
   language: "en",
   device: "iphone",
   referenceScreenshots: ["data:ref-0", "data:ref-1", "data:ref-2"],
+  appIcon: APP_ICON,
 };
 
 const PURPOSES = ["the hook", "the journey", "the closer"] as const;
@@ -38,10 +56,26 @@ async function solidPng(background = "white"): Promise<string> {
   return png.toString("base64");
 }
 
-async function run(): Promise<ReturnType<typeof generateSet>> {
-  const pending = generateSet({ brief, log });
-  await vi.runAllTimersAsync();
+async function settle<T>(pending: Promise<T>): Promise<T> {
+  let done = false;
+  void pending.finally(() => {
+    done = true;
+  });
+  while (!done) {
+    await vi.runAllTimersAsync();
+    await realSleep(5);
+  }
   return pending;
+}
+
+function run(): Promise<Awaited<ReturnType<typeof generateSet>>> {
+  return settle(generateSet({ brief, log }));
+}
+
+async function untilAsked(ref: string): Promise<void> {
+  for (let i = 0; i < 400 && callsFor(ref).length === 0; i++) {
+    await realSleep(10);
+  }
 }
 
 describe("generateSet", () => {
@@ -57,12 +91,12 @@ describe("generateSet", () => {
     vi.useRealTimers();
   });
 
-  test("ok returns three 1290x2796 PNG data URLs, in Shot Role order", async () => {
+  test("ok returns four 1290x2796 PNG data URLs: the Brand Hero, then the three Shots", async () => {
     const outcome = await run();
 
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
-    expect(outcome.shots).toHaveLength(3);
+    expect(outcome.shots).toHaveLength(4);
     for (const url of outcome.shots) {
       expect(url.startsWith("data:image/png;base64,")).toBe(true);
       const png = Buffer.from(
@@ -75,15 +109,18 @@ describe("generateSet", () => {
     }
   });
 
-  test("keeps Shot Role order even when the shots finish out of order", async () => {
-    const colours = ["red", "green", "blue"];
-    const images = await Promise.all(colours.map((c) => solidPng(c)));
+  test("keeps the Brand Hero first and Shot Role order even when the images finish out of order", async () => {
+    const byReference = new Map([
+      [APP_ICON, { colour: "yellow", delay: 400 }],
+      ["data:ref-0", { colour: "red", delay: 300 }],
+      ["data:ref-1", { colour: "lime", delay: 200 }],
+      ["data:ref-2", { colour: "blue", delay: 100 }],
+    ]);
     vi.mocked(generateImage).mockImplementation(async ({ referenceImages }) => {
-      const idx = Number(referenceImages?.[0]?.slice(-1));
-      await new Promise((r) => setTimeout(r, (3 - idx) * 100));
-      const image = images[idx];
-      if (!image) throw new Error(`no image for reference ${idx}`);
-      return image;
+      const pick = byReference.get(referenceImages?.[0] ?? "");
+      if (!pick) throw new Error("unknown reference");
+      await new Promise((r) => setTimeout(r, pick.delay));
+      return solidPng(pick.colour);
     });
 
     const outcome = await run();
@@ -101,15 +138,18 @@ describe("generateSet", () => {
         return [...data];
       }),
     );
-    expect(centres[0]?.[0]).toBeGreaterThan(200);
-    expect(centres[1]?.[1]).toBeGreaterThan(100);
-    expect(centres[2]?.[2]).toBeGreaterThan(200);
+    expect(centres).toEqual([
+      [255, 255, 0],
+      [255, 0, 0],
+      [0, 255, 0],
+      [0, 0, 255],
+    ]);
   });
 
   test("sends each Shot Role its own Reference Screenshot", async () => {
     await run();
 
-    expect(calls()).toHaveLength(3);
+    expect(calls()).toHaveLength(4);
     PURPOSES.forEach((purpose, i) => {
       const matching = callsFor(`data:ref-${i}`);
       expect(matching).toHaveLength(1);
@@ -139,7 +179,7 @@ describe("generateSet", () => {
     expect(callsFor("data:ref-2")).toHaveLength(1);
   });
 
-  test("a Shot Role that fails twice gives failed 1 of 3 and does not throw", async () => {
+  test("a Shot Role that fails twice gives failed 1 of 4 and does not throw", async () => {
     vi.mocked(generateImage).mockImplementation(async ({ referenceImages }) => {
       if (referenceImages![0] === "data:ref-2") throw new Error("down");
       return solidPng();
@@ -147,7 +187,7 @@ describe("generateSet", () => {
 
     const outcome = await run();
 
-    expect(outcome).toEqual({ kind: "failed", failed: 1, total: 3 });
+    expect(outcome).toEqual({ kind: "failed", failed: 1, total: 4 });
     expect(callsFor("data:ref-2")).toHaveLength(2);
   });
   test("a Shot Role whose two attempts both fail settles after the single wait between them", async () => {
@@ -161,10 +201,11 @@ describe("generateSet", () => {
       settled = o;
     });
 
+    await untilAsked("data:ref-2");
     await vi.advanceTimersByTimeAsync(1000);
     for (let i = 0; i < 100 && !settled; i++) await realSleep(50);
 
-    expect(settled).toEqual({ kind: "failed", failed: 1, total: 3 });
+    expect(settled).toEqual({ kind: "failed", failed: 1, total: 4 });
     expect(vi.getTimerCount()).toBe(0);
   });
 
@@ -183,6 +224,7 @@ describe("generateSet", () => {
       );
       void generateSet({ brief, log });
 
+      await untilAsked("data:ref-1");
       await vi.advanceTimersByTimeAsync(Math.floor(waitMs) - 1);
       expect(callsFor("data:ref-1")).toHaveLength(1);
       await vi.advanceTimersByTimeAsync(2);
@@ -190,37 +232,91 @@ describe("generateSet", () => {
     },
   );
 
+  test("the Brand Hero gets the App Icon as its only reference, the Brand Hero prompt and the Device's aspect ratio", async () => {
+    await run();
+
+    const hero = callsFor(APP_ICON);
+    expect(hero).toHaveLength(1);
+    expect(hero[0]?.referenceImages).toEqual([APP_ICON]);
+    expect(hero[0]?.prompt).toContain("brand hero");
+    expect(hero[0]?.prompt).not.toMatch(/iPhone|iPad/);
+    const heroCall = vi
+      .mocked(generateImage)
+      .mock.calls.find(([args]) => args.referenceImages?.[0] === APP_ICON);
+    expect(heroCall?.[0].aspectRatio).toBe("9:16");
+  });
+
+  test("every prompt of the Set carries the same Set Palette, taken from the App Icon", async () => {
+    await run();
+
+    expect(calls()).toHaveLength(4);
+    for (const call of calls()) {
+      expect(call.prompt).toContain(
+        "from #1E3A8A at the top to a slightly deeper shade of #1E3A8A",
+      );
+      expect(call.prompt).toContain("Tagline text in #FFFFFF");
+    }
+  });
+
+  test("a Brand Hero that fails twice fails the Set like a Shot", async () => {
+    vi.mocked(generateImage).mockImplementation(async ({ referenceImages }) => {
+      if (referenceImages![0] === APP_ICON) throw new Error("down");
+      return solidPng();
+    });
+
+    const outcome = await run();
+
+    expect(outcome).toEqual({ kind: "failed", failed: 1, total: 4 });
+    expect(callsFor(APP_ICON)).toHaveLength(2);
+  });
+
+  test("an App Icon whose colors cannot be read still makes the Set, without a Set Palette", async () => {
+    const outcome = await settle(
+      generateSet({
+        brief: { ...brief, appIcon: "data:image/png;base64,bm90IGFuIGltYWdl" },
+        log,
+      }),
+    );
+
+    expect(outcome.kind).toBe("ok");
+    expect(calls()).toHaveLength(4);
+    for (const call of calls()) {
+      expect(call.prompt).not.toContain("identical on every image of this Set");
+    }
+  });
+
   describe("which Shot Roles run", () => {
-    test("in development with DEV_FULL_SET on, all three run", async () => {
+    test("in development with DEV_FULL_SET on, all four run", async () => {
       vi.stubEnv("NODE_ENV", "development");
       vi.stubEnv("DEV_FULL_SET", "true");
 
       const outcome = await run();
 
-      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(3);
-      expect(calls()).toHaveLength(3);
+      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(4);
+      expect(calls()).toHaveLength(4);
     });
 
-    test("in development without DEV_FULL_SET, only hero_feature runs", async () => {
+    test("in development without DEV_FULL_SET, only the Brand Hero and hero_feature run", async () => {
       vi.stubEnv("NODE_ENV", "development");
       vi.stubEnv("DEV_FULL_SET", "");
 
       const outcome = await run();
 
-      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(1);
-      expect(calls()).toHaveLength(1);
-      expect(calls()[0]?.prompt).toContain("hero_feature");
+      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(2);
+      expect(calls()).toHaveLength(2);
+      expect(callsFor(APP_ICON)).toHaveLength(1);
+      expect(callsFor("data:ref-0")[0]?.prompt).toContain("hero_feature");
     });
 
     test.each(["true", "false", ""])(
-      "in production, DEV_FULL_SET=%j changes nothing: all three run",
+      "in production, DEV_FULL_SET=%j changes nothing: all four run",
       async (flag) => {
         vi.stubEnv("NODE_ENV", "production");
         vi.stubEnv("DEV_FULL_SET", flag);
 
         const outcome = await run();
 
-        expect(outcome.kind === "ok" && outcome.shots).toHaveLength(3);
+        expect(outcome.kind === "ok" && outcome.shots).toHaveLength(4);
       },
     );
   });

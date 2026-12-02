@@ -23,6 +23,7 @@ export type RunGenerationInput = {
   language: LanguageId;
   device: DeviceId;
   screenshots: [File, File, File];
+  appIcon: File;
 };
 
 export type GenerationOutcome =
@@ -61,8 +62,29 @@ function validateScreenshots(
   return null;
 }
 
+function validateAppIcon(
+  icon: File,
+): { kind: "invalid_input"; message: string } | null {
+  if (!isAllowedScreenshotMime(icon.type)) {
+    return {
+      kind: "invalid_input",
+      message: "Please upload your app icon as a PNG or JPEG.",
+    };
+  }
+  if (icon.size > MAX_SCREENSHOT_BYTES) {
+    return {
+      kind: "invalid_input",
+      message: "App icon too large after compression.",
+    };
+  }
+  return null;
+}
+
 async function debitAndStartGeneration(
-  input: Omit<RunGenerationInput, "pitch" | "audience" | "screenshots">,
+  input: Omit<
+    RunGenerationInput,
+    "pitch" | "audience" | "screenshots" | "appIcon"
+  >,
 ): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
     await debit({
@@ -189,7 +211,8 @@ async function runGenerationToEnd(
     device,
   });
 
-  const invalid = validateScreenshots(input.screenshots);
+  const invalid =
+    validateScreenshots(input.screenshots) ?? validateAppIcon(input.appIcon);
   if (invalid) return invalid;
 
   let generationId: string;
@@ -219,6 +242,7 @@ async function runGenerationToEnd(
     toDataUrl(input.screenshots[2]),
   ]);
   input.screenshots.splice(0);
+  const appIconDataUrl = await toDataUrl(input.appIcon);
 
   const set = await generateSet({
     brief: {
@@ -230,12 +254,13 @@ async function runGenerationToEnd(
       language,
       device,
       referenceScreenshots: screenshotDataUrls,
+      appIcon: appIconDataUrl,
     },
     log: shotLog,
   });
 
   if (set.kind === "failed") {
-    const reason = `Generation failed: ${set.failed}/${set.total} shots failed`;
+    const reason = `Generation failed: ${set.failed}/${set.total} images failed`;
     try {
       await failAndRefund({
         generation: { id: generationId, userId: input.userId },

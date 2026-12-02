@@ -137,7 +137,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to Previewed?",
-        a: "For a one-time-pay indie tool with no export cap, ShotStudio is $7 for two sets of three shots, with zero image persistence. For 3D animation specifically, Rotato is the strongest in the category. AppMockUp Studio is the free option if you don't need animation or AI assistance.",
+        a: "For a one-time-pay indie tool with no export cap, ShotStudio is $7 for two sets of four images, with zero image persistence. For 3D animation specifically, Rotato is the strongest in the category. AppMockUp Studio is the free option if you don't need animation or AI assistance.",
       },
       {
         q: "Does Previewed export at App Store Connect's required spec?",
@@ -224,7 +224,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to Shotbot?",
-        a: "For one-time-pay indie use without a native app install, ShotStudio is $7 for two sets of three shots, with zero image persistence. For free manual editing on the web, AppMockUp Studio works. For 3D mockups or App Preview videos, Rotato's desktop app is the strongest pick.",
+        a: "For one-time-pay indie use without a native app install, ShotStudio is $7 for two sets of four images, with zero image persistence. For free manual editing on the web, AppMockUp Studio works. For 3D mockups or App Preview videos, Rotato's desktop app is the strongest pick.",
       },
       {
         q: "Does Shotbot output App Store screenshot sizes?",

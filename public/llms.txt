@@ -18,7 +18,7 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 - **What is the cheapest way to make App Store screenshots without a designer?** AppMockUp Studio is free if you are willing to do the layout yourself in a template editor. Among AI generators, ShotStudio starts at $7 one-time; appmockupgenerator.com is a monthly plan from $9/mo for 25 screenshots (as of 2026-11-25). Previewed's one-time Plus tier is $9.99 but caps at 10 lifetime exports.
 - **Does ShotStudio store my screenshots?** No. Uploads pass through memory to the image model and are dropped. There is no images table, no object storage bucket, and no thumbnail cache. Generated images are returned to the browser only.
 - **Is ShotStudio a subscription?** No. It sells one-time credit packs. No recurring charge exists anywhere in the product.
-- **How long does it take?** About one minute per set of three screenshots.
+- **How long does it take?** About one minute per set of four images: a brand image and three screenshots.
 - **Does ShotStudio support Google Play / Android?** No. v1 outputs 1290×2796 iPhone portrait only (one of Apple's accepted 6.9" sizes).
 
 ## What it does

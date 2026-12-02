@@ -11,6 +11,25 @@ function makeFile(name = "shot.png", type = "image/png", size = 1024): File {
   return new File([new Uint8Array(size)], name, { type });
 }
 
+const ICON_PNG = await sharp({
+  create: { width: 64, height: 64, channels: 3, background: "#1E3A8A" },
+})
+  .png()
+  .toBuffer();
+
+function appIcon(): File {
+  return new File([new Uint8Array(ICON_PNG)], "icon.png", {
+    type: "image/png",
+  });
+}
+
+function shotPrompts(): string[] {
+  return vi
+    .mocked(generateImage)
+    .mock.calls.map(([args]) => args.prompt)
+    .filter((prompt) => prompt.includes("Shot role:"));
+}
+
 function inputFor(userId: string) {
   return {
     userId,
@@ -22,6 +41,7 @@ function inputFor(userId: string) {
     language: "en" as const,
     device: "iphone" as const,
     screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
+    appIcon: appIcon(),
   };
 }
 
@@ -46,7 +66,7 @@ describe("runGeneration", () => {
     expect(txs).toHaveLength(0);
   });
 
-  test("happy path: balance −1, one usage row, generation complete, three image URLs", async () => {
+  test("happy path: balance −1, one usage row, generation complete, four image URLs", async () => {
     await ensureUser({ userId: "u_ok", email: "u_ok@test" });
     await db.update(users).set({ credits: 3 }).where(eq(users.id, "u_ok"));
 
@@ -54,7 +74,7 @@ describe("runGeneration", () => {
 
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
-    expect(outcome.imageUrls).toHaveLength(3);
+    expect(outcome.imageUrls).toHaveLength(4);
     for (const url of outcome.imageUrls) {
       expect(url.startsWith("data:image/png;base64,")).toBe(true);
     }
@@ -95,7 +115,7 @@ describe("runGeneration", () => {
     const prompts = vi
       .mocked(generateImage)
       .mock.calls.map(([args]) => args.prompt);
-    expect(prompts).toHaveLength(3);
+    expect(prompts).toHaveLength(4);
     for (const prompt of prompts) {
       expect(prompt).toContain("tagline in Greek");
       expect(prompt).toContain("Greek alphabet");
@@ -155,13 +175,16 @@ describe("runGeneration", () => {
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
     const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
-    expect(calls).toHaveLength(3);
+    expect(calls).toHaveLength(4);
     for (const call of calls) {
       expect(call.aspectRatio).toBe("3:4");
-      expect(call.prompt).toContain("iPad Pro");
       expect(call.prompt).not.toContain("iPhone");
     }
-    expect(outcome.imageUrls).toHaveLength(3);
+    expect(shotPrompts()).toHaveLength(3);
+    for (const prompt of shotPrompts()) {
+      expect(prompt).toContain("iPad Pro");
+    }
+    expect(outcome.imageUrls).toHaveLength(4);
     for (const url of outcome.imageUrls) {
       expect(await shotSize(url)).toEqual({ width: 2064, height: 2752 });
     }
@@ -193,7 +216,7 @@ describe("runGeneration", () => {
     }
   });
 
-  test("every prompt tells the model not to name a device in the Tagline", async () => {
+  test("every prompt keeps device and platform names out of the Tagline", async () => {
     await userWithCredits("u_nodevice", 4);
 
     for (const device of ["ipad", "iphone"] as const) {
@@ -208,7 +231,7 @@ describe("runGeneration", () => {
         .mock.calls.map(([args]) => args.prompt);
       expect(prompts.length).toBeGreaterThan(0);
       for (const prompt of prompts) {
-        expect(prompt).toContain("Do not name a device or platform");
+        expect(prompt).toContain("leave device and platform names out");
       }
     }
   });
@@ -222,12 +245,16 @@ describe("runGeneration", () => {
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
     const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
-    expect(calls).toHaveLength(3);
+    expect(calls).toHaveLength(4);
     for (const call of calls) {
       expect(call.aspectRatio).toBe("9:16");
-      expect(call.prompt).toContain("iPhone 16 Pro");
       expect(call.prompt).not.toContain("iPad");
     }
+    expect(shotPrompts()).toHaveLength(3);
+    for (const prompt of shotPrompts()) {
+      expect(prompt).toContain("iPhone 16 Pro");
+    }
+    expect(outcome.imageUrls).toHaveLength(4);
     for (const url of outcome.imageUrls) {
       expect(await shotSize(url)).toEqual({ width: 1290, height: 2796 });
     }
@@ -334,6 +361,72 @@ describe("runGeneration", () => {
       .select()
       .from(transactions)
       .where(eq(transactions.userId, "u_big"));
+    expect(txs).toHaveLength(0);
+  });
+
+  test("the Set leads with a Brand Hero made from the App Icon, in the Device's size", async () => {
+    await userWithCredits("u_brand", 2);
+    vi.mocked(generateImage).mockReset();
+
+    const outcome = await runGeneration(inputFor("u_brand"));
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const heroCalls = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args)
+      .filter((args) => args.prompt.includes("brand hero"));
+    expect(heroCalls).toHaveLength(1);
+    expect(heroCalls[0]?.referenceImages).toEqual([
+      `data:image/png;base64,${ICON_PNG.toString("base64")}`,
+    ]);
+    expect(await shotSize(outcome.imageUrls[0] ?? "")).toEqual({
+      width: 1290,
+      height: 2796,
+    });
+  });
+
+  test("a Generation whose Brand Hero fails is failed and refunded exactly once", async () => {
+    await userWithCredits("u_brand_fail", 2);
+    vi.mocked(generateImage).mockImplementation(async ({ prompt }) => {
+      if (prompt.includes("brand hero")) throw new Error("down");
+      return sharp({
+        create: { width: 4, height: 4, channels: 3, background: "white" },
+      })
+        .png()
+        .toBuffer()
+        .then((b) => b.toString("base64"));
+    });
+
+    const outcome = await runGeneration(inputFor("u_brand_fail"));
+
+    expect(outcome.kind).toBe("failed_and_refunded");
+    expect(await creditsOf("u_brand_fail")).toBe(2);
+    expect(await refundsOf("u_brand_fail")).toHaveLength(1);
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.userId, "u_brand_fail"));
+    expect(gen?.status).toBe("failed");
+  });
+
+  test.each([
+    ["a GIF", makeFile("icon.gif", "image/gif")],
+    ["an oversized file", makeFile("icon.png", "image/png", 6 * 1024 * 1024)],
+  ])("rejects %s as the App Icon before any debit", async (_label, icon) => {
+    await userWithCredits("u_icon_bad", 5);
+
+    const outcome = await runGeneration({
+      ...inputFor("u_icon_bad"),
+      appIcon: icon,
+    });
+
+    expect(outcome.kind).toBe("invalid_input");
+    expect(await creditsOf("u_icon_bad")).toBe(5);
+    const txs = await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.userId, "u_icon_bad"));
     expect(txs).toHaveLength(0);
   });
 

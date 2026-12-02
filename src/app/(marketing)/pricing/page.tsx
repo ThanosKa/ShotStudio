@@ -80,7 +80,7 @@ export default function PricingPage() {
       <Section
         eyebrow="What you get for it"
         title="What $7 actually buys in your category"
-        description="One credit is one set: three polished 1290×2796 shots, one per screen you upload. What those three shots should say depends entirely on what you're shipping."
+        description="One credit is one set: four polished 1290×2796 images, a brand image from your app icon plus one shot per screen you upload. What those shots should say depends entirely on what you're shipping."
       >
         <LinkCards
           items={featuredCategories.map((c) => ({

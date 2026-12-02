@@ -1,6 +1,6 @@
 # Pricing — ShotStudio
 
-ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit = 1 generation set = 3 polished App Store screenshots at 1290×2796 (one per source screen the user uploads).
+ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit = 1 generation set = 4 polished App Store images at 1290×2796 (a brand image made from the app icon, plus one per source screen the user uploads).
 
 ## Starter
 - Price: $7 USD (one-time)
@@ -22,7 +22,7 @@ ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit =
 - Four personality presets: Friendly, Professional, Minimal, Bold (typography and headline voice).
 - Theme and palette derived from your uploaded screenshots — light apps stay light, dark apps stay dark. The marketing output always matches your actual app.
 - AI-written headline from your pitch and audience.
-- All three PNGs download together as one ZIP.
+- All four PNGs download together as one ZIP.
 - Credits never expire.
 
 ## Notes

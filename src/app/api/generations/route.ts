@@ -70,6 +70,13 @@ export async function POST(req: NextRequest) {
       if (!(shot2 instanceof File)) {
         return jsonError({ status: 400, error: "Missing screenshot_2" });
       }
+      const appIcon = formData.get("app_icon");
+      if (!(appIcon instanceof File)) {
+        return jsonError({
+          status: 400,
+          error: "Please upload your app icon.",
+        });
+      }
 
       const startedAt = Date.now();
       const outcome = await runGeneration({
@@ -82,6 +89,7 @@ export async function POST(req: NextRequest) {
         language: input.language,
         device: input.device,
         screenshots: [shot0, shot1, shot2],
+        appIcon,
       });
       const durationMs = Date.now() - startedAt;
 

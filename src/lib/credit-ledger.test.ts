@@ -27,6 +27,9 @@ function inputFor(userId: string) {
     language: "en" as const,
     device: "iphone" as const,
     screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
+    appIcon: new File([Buffer.from(ONE_PX_PNG_B64, "base64")], "icon.png", {
+      type: "image/png",
+    }),
   };
 }
 

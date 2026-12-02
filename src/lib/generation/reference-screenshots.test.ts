@@ -47,12 +47,14 @@ describe("runGeneration reference screenshots", () => {
       dataUrlOf(screenshots[2], 3),
     ];
 
+    const brandHero = await solidPng([255, 255, 0]);
     const generated = await Promise.all([
       solidPng([255, 0, 0]),
       solidPng([0, 255, 0]),
       solidPng([0, 0, 255]),
     ]);
     vi.mocked(generateImage).mockImplementation(async ({ prompt }) => {
+      if (prompt.includes("brand hero")) return brandHero.toString("base64");
       const i = ROLES.findIndex((role) =>
         prompt.includes(`Shot role: ${role}`),
       );
@@ -71,13 +73,16 @@ describe("runGeneration reference screenshots", () => {
       language: "en",
       device: "iphone",
       screenshots,
+      appIcon: new File([new Uint8Array(brandHero)], "icon.png", {
+        type: "image/png",
+      }),
     });
 
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
 
     const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
-    expect(calls).toHaveLength(3);
+    expect(calls).toHaveLength(4);
     ROLES.forEach((role, i) => {
       const forRole = calls.filter((c) =>
         c.prompt.includes(`Shot role: ${role}`),
@@ -86,9 +91,9 @@ describe("runGeneration reference screenshots", () => {
       expect(forRole[0]?.referenceImages).toEqual([sent[i]]);
     });
 
-    expect(outcome.imageUrls).toHaveLength(3);
+    expect(outcome.imageUrls).toHaveLength(4);
     const expected = await Promise.all(
-      generated.map(async (png) => {
+      [brandHero, ...generated].map(async (png) => {
         const out = await upscaleShot({
           b64: png.toString("base64"),
           width: 1290,

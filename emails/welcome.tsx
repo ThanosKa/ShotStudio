@@ -59,9 +59,10 @@ export default function WelcomeEmail({ firstName, appUrl }: WelcomeEmailProps) {
                 {greeting}
               </Text>
               <Text className="text-base leading-6 text-ink mt-3 mb-0">
-                Upload three mobile screenshots, give us your app name and
-                tagline, and you&apos;ll have three polished App Store shots in
-                under a minute. No subscriptions, no design tools.
+                Upload your app icon and three mobile screenshots, give us your
+                app name and tagline, and you&apos;ll have four polished App
+                Store images in under a minute. No subscriptions, no design
+                tools.
               </Text>
             </Section>
 

@@ -65,8 +65,8 @@ export default function TermsPage() {
             VAT/sales tax is added at checkout via Stripe Tax.
           </li>
           <li>
-            One credit covers one full generation set (three images, one per
-            uploaded source screen).
+            One credit covers one full generation set (four images: a brand
+            image made from your app icon and one per uploaded source screen).
           </li>
           <li>
             Credits do not expire while your account is active. Credits have no
@@ -114,7 +114,7 @@ export default function TermsPage() {
         <h2>Ownership of output</h2>
         <p>
           Subject to your compliance with these Terms and to applicable law, you
-          own the three images returned by a successful generation and may use
+          own the four images returned by a successful generation and may use
           them for any purpose, including commercial App Store and Play Store
           listings. You are responsible for ensuring the inputs you provide
           (screenshots, logos, taglines) are yours to use.
