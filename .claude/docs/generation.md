@@ -4,6 +4,7 @@
 - In development only the `hero_feature` shot runs (`activeRoles` in `src/lib/generation/shot-set.ts`), so a dev set has 1 image, unless `DEV_FULL_SET=true` is set in `.env.local`, which makes all 3; other environments, tests included, produce 3.
 - The Brief's Language (`en`, `el`, `de`, `es`; list in `src/lib/generation/languages.ts`, default `en`) changes only the Tagline line of the prompt (`buildPrompt`): it asks for native copy in that language and script, and every other prompt line stays English. The route refuses an unknown Language with 400 before the Debit, and the `generations` row records it.
 - The Brief's Device (`iphone` or `ipad`; list in `src/lib/generation/devices.ts`, default `iphone`) picks the mockup line of the prompt, the aspect ratio sent to the image model (9:16 for iPhone, 3:4 for iPad; both on the model's list in OpenRouter's `GET /api/v1/images/models`) and the upscale size (1290x2796 for iPhone, 2064x2752 for the 13" iPad slot). The route refuses an unknown Device with 400 before the Debit, and the `generations` row records it.
+- `buildBrandHeroPrompt` (`src/lib/generation/prompts.ts`) writes the prompt for a Brand Hero: the app icon as the reference image, the app name and a Tagline, with no device. It is not part of a Set yet.
 - Any shot failing after its retry fails the whole generation: the row is marked `failed` and the one credit is refunded, in one transaction that only acts on a `pending` row (see `.claude/docs/credits.md`).
 
 ## When the run is cut off

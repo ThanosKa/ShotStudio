@@ -15,6 +15,8 @@ export type ShotInput = {
   device: DeviceId;
 };
 
+export type BrandHeroInput = Omit<ShotInput, "role" | "device">;
+
 const ROLE_INTENT: Record<ShotRole, string> = {
   hero_feature:
     "the hook — lead with the single biggest outcome the app delivers",
@@ -27,29 +29,61 @@ function stripTrailingPunctuation(s: string): string {
   return s.replace(/[.!?]+$/u, "").trimEnd();
 }
 
-export function buildPrompt(input: ShotInput): string {
-  const pitch = stripTrailingPunctuation(input.pitch);
+function aboutLines(input: BrandHeroInput): string[] {
   const audience = input.audience
     ? stripTrailingPunctuation(input.audience)
     : undefined;
+  return [
+    `What the app does: ${stripTrailingPunctuation(input.pitch)}.`,
+    ...(audience ? [`For: ${audience}.`] : []),
+  ];
+}
+
+function taglineLine({
+  input,
+  words,
+}: {
+  input: BrandHeroInput;
+  words: string;
+}): string {
   const language = LANGUAGES[input.language];
+  return `Tagline: a punchy ${words} word marketing tagline in ${language.label}, written as native ${language.label} copy (not a translation of an English line), every word spelled exactly, in the ${language.script}. Voice: ${input.preset.voice}. Write it about what the user gets; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.`;
+}
+
+function safeAreaLine(device: DeviceId | "brand"): string {
+  const cropNote =
+    device === "iphone" || device === "brand"
+      ? " — the final image is cropped to a narrower aspect ratio, so anything near the side edges is cut off."
+      : ".";
+  return `Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge${cropNote}`;
+}
+
+export function buildPrompt(input: ShotInput): string {
   const device = DEVICES[input.device];
-  const lines = [
+  return [
     `App Store screenshot for "${input.appName}" (${input.category}).`,
     `Shot role: ${input.role} — ${ROLE_INTENT[input.role]}.`,
-    `What the app does: ${pitch}.`,
-    audience ? `For: ${audience}.` : null,
-    "A reference screenshot of the real app UI is attached. Use it as the visual source of truth — colors, layout, typography, real UI elements. Do NOT invent new UI.",
-    device.mockup,
-    "Match the theme (light vs dark) and dominant palette of the attached reference. Sample 1-2 accent colors and use them sparingly for chips, buttons, highlights. Never force a theme that conflicts with the reference (no dark backdrops behind a light app, no light backdrops behind a dark app).",
-    `Write a punchy 2-7 word marketing tagline in ${language.label}, rendered prominently above the device. Write it as native ${language.label} marketing copy, not a translation of an English line, and spell every word exactly, in the ${language.script}. Do not name a device or platform in the tagline. Voice: ${input.preset.voice}.`,
+    ...aboutLines(input),
+    `Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the ${device.label} showing the app. Everything else is background.`,
+    taglineLine({ input, words: "2-7" }),
     `Typography: ${input.preset.typography}.`,
-    `Portrait orientation. No watermarks. No fake App Store badges. No fake status bars added on top of the real one. Do not crop the device. Do not stretch the ${device.label}.`,
-    `Safe area: keep ALL text (tagline, any labels) and the entire device fully within the centre 80% of the canvas. Leave at least 10% empty padding on the left edge and 10% on the right edge${
-      input.device === "iphone"
-        ? " — the final image is cropped to a narrower aspect ratio and anything near the side edges will be cut off."
-        : "."
-    }`,
-  ];
-  return lines.filter(Boolean).join("\n");
+    `Device: ${device.mockup}`,
+    `Screen: the attached reference screenshot is the ${device.label}'s screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.`,
+    "Background: a soft backdrop in the reference's own theme (light behind a light app, dark behind a dark app), built from its dominant palette. Use 1-2 accent colors sampled from the reference, sparingly, for the highlighted tagline word and at most one subtle decorative shape.",
+    safeAreaLine(input.device),
+  ].join("\n");
+}
+
+export function buildBrandHeroPrompt(input: BrandHeroInput): string {
+  return [
+    `App Store brand hero image for "${input.appName}" (${input.category}): the first image in the listing, the app's poster.`,
+    ...aboutLines(input),
+    `Canvas: portrait. It holds exactly three elements, stacked and centered top to bottom: the app icon, the app name "${input.appName}", then the tagline. Everything else is background.`,
+    "Icon: the attached image is the app icon. Reproduce it exactly — same shape, colors and proportions — as a large rounded-square tile with a soft shadow, about a third of the canvas width.",
+    `App name: "${input.appName}" spelled exactly, large and bold, directly under the icon.`,
+    taglineLine({ input, words: "2-5" }),
+    `Typography: ${input.preset.typography}.`,
+    "Background: built from the icon's own colors — a calm gradient or flat field in its main color or its darkest color, with at most a few large, soft shapes echoing the icon's forms. Bold, simple and poster-like, with the icon as the only object.",
+    safeAreaLine("brand"),
+  ].join("\n");
 }

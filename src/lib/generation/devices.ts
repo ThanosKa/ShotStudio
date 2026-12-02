@@ -21,7 +21,7 @@ export const DEVICES: Record<DeviceId, Device> = {
     width: 1290,
     height: 2796,
     mockup:
-      "Render the app's screen inside a modern iPhone 16 Pro device mockup: slim uniform bezels, Dynamic Island, titanium frame, no home button. Keep the device at its natural proportions — do not stretch vertically. Center the phone with breathing room above and below.",
+      "a modern iPhone 16 Pro mockup at its natural proportions: slim uniform bezels, Dynamic Island, titanium frame. The whole phone is visible, centered, with breathing room below it.",
   },
   ipad: {
     id: "ipad",
@@ -30,6 +30,6 @@ export const DEVICES: Record<DeviceId, Device> = {
     width: 2064,
     height: 2752,
     mockup:
-      "Render the app's screen inside a modern iPad Pro device mockup in portrait: slim uniform bezels on all four sides, rounded display corners, aluminium frame, no home button, no notch. Keep the device at its natural iPad proportions — do not stretch it or make it look like a phone. Center the tablet with breathing room above and below.",
+      "a modern iPad Pro mockup in portrait at its natural tablet proportions: slim uniform bezels on all four sides, rounded display corners, aluminium frame, full-screen display. The whole tablet is visible, centered, with breathing room below it.",
   },
 };

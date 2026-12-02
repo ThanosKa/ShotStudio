@@ -193,7 +193,7 @@ describe("runGeneration", () => {
     }
   });
 
-  test("every prompt tells the model not to name a device in the Tagline", async () => {
+  test("every prompt keeps device and platform names out of the Tagline", async () => {
     await userWithCredits("u_nodevice", 4);
 
     for (const device of ["ipad", "iphone"] as const) {
@@ -208,7 +208,7 @@ describe("runGeneration", () => {
         .mock.calls.map(([args]) => args.prompt);
       expect(prompts.length).toBeGreaterThan(0);
       for (const prompt of prompts) {
-        expect(prompt).toContain("Do not name a device or platform");
+        expect(prompt).toContain("leave device and platform names out");
       }
     }
   });
