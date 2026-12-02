@@ -24,6 +24,8 @@ function inputFor(userId: string) {
     pitch: "Track calories from a meal photo, no manual logging.",
     category: "productivity",
     stylePreset: "friendly" as const,
+    language: "en" as const,
+    device: "iphone" as const,
     screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
   };
 }

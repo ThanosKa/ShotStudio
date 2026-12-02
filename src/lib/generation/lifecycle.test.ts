@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import sharp from "sharp";
 import { describe, expect, test, vi } from "vitest";
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
@@ -18,6 +19,8 @@ function inputFor(userId: string) {
     audience: "Busy parents",
     category: "productivity",
     stylePreset: "friendly" as const,
+    language: "en" as const,
+    device: "iphone" as const,
     screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
   };
 }
@@ -76,6 +79,183 @@ describe("runGeneration", () => {
       .where(eq(generations.id, outcome.generationId));
     expect(gen?.status).toBe("complete");
     expect(gen?.completedAt).not.toBeNull();
+  });
+
+  test("a Brief with Language el asks the image model for a Greek Tagline and records el", async () => {
+    await userWithCredits("u_el", 2);
+    vi.mocked(generateImage).mockClear();
+
+    const outcome = await runGeneration({
+      ...inputFor("u_el"),
+      language: "el",
+    });
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const prompts = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args.prompt);
+    expect(prompts).toHaveLength(3);
+    for (const prompt of prompts) {
+      expect(prompt).toContain("tagline in Greek");
+      expect(prompt).toContain("Greek alphabet");
+      expect(prompt).not.toContain("tagline in English");
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.language).toBe("el");
+  });
+
+  test("a Brief with Language en asks for an English Tagline and records en", async () => {
+    await userWithCredits("u_en", 2);
+    vi.mocked(generateImage).mockClear();
+
+    const outcome = await runGeneration(inputFor("u_en"));
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const prompts = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args.prompt);
+    for (const prompt of prompts) {
+      expect(prompt).toContain("tagline in English");
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.language).toBe("en");
+  });
+
+  test("a non-English Generation whose shots fail is refunded exactly once", async () => {
+    await userWithCredits("u_de_fail", 2);
+    vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
+
+    const outcome = await runGeneration({
+      ...inputFor("u_de_fail"),
+      language: "de",
+    });
+
+    expect(outcome.kind).toBe("failed_and_refunded");
+    expect(await creditsOf("u_de_fail")).toBe(2);
+    expect(await refundsOf("u_de_fail")).toHaveLength(1);
+  });
+
+  test("a Brief with Device ipad asks for 3:4 with an iPad mockup, delivers 2064x2752 Shots and records ipad", async () => {
+    await userWithCredits("u_ipad", 2);
+    vi.mocked(generateImage).mockReset();
+
+    const outcome = await runGeneration({
+      ...inputFor("u_ipad"),
+      device: "ipad",
+    });
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
+    expect(calls).toHaveLength(3);
+    for (const call of calls) {
+      expect(call.aspectRatio).toBe("3:4");
+      expect(call.prompt).toContain("iPad Pro");
+      expect(call.prompt).not.toContain("iPhone");
+    }
+    expect(outcome.imageUrls).toHaveLength(3);
+    for (const url of outcome.imageUrls) {
+      expect(await shotSize(url)).toEqual({ width: 2064, height: 2752 });
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.device).toBe("ipad");
+  });
+
+  test("an iPad prompt keeps the safe-area margins but does not claim a crop, while iPhone does", async () => {
+    await userWithCredits("u_safe", 4);
+
+    vi.mocked(generateImage).mockReset();
+    await runGeneration({ ...inputFor("u_safe"), device: "ipad" });
+    const ipadPrompts = vi
+      .mocked(generateImage)
+      .mock.calls.map(([args]) => args.prompt);
+    expect(ipadPrompts.length).toBeGreaterThan(0);
+    for (const prompt of ipadPrompts) {
+      expect(prompt).toContain("at least 10% empty padding");
+      expect(prompt).not.toMatch(/cropped/i);
+    }
+
+    vi.mocked(generateImage).mockClear();
+    await runGeneration(inputFor("u_safe"));
+    for (const [args] of vi.mocked(generateImage).mock.calls) {
+      expect(args.prompt).toContain("the final image is cropped");
+    }
+  });
+
+  test("every prompt tells the model not to name a device in the Tagline", async () => {
+    await userWithCredits("u_nodevice", 4);
+
+    for (const device of ["ipad", "iphone"] as const) {
+      vi.mocked(generateImage).mockReset();
+      await runGeneration({
+        ...inputFor("u_nodevice"),
+        language: "es",
+        device,
+      });
+      const prompts = vi
+        .mocked(generateImage)
+        .mock.calls.map(([args]) => args.prompt);
+      expect(prompts.length).toBeGreaterThan(0);
+      for (const prompt of prompts) {
+        expect(prompt).toContain("Do not name a device or platform");
+      }
+    }
+  });
+
+  test("a Brief with Device iphone asks for 9:16 with an iPhone mockup, delivers 1290x2796 Shots and records iphone", async () => {
+    await userWithCredits("u_iphone", 2);
+    vi.mocked(generateImage).mockReset();
+
+    const outcome = await runGeneration(inputFor("u_iphone"));
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
+    expect(calls).toHaveLength(3);
+    for (const call of calls) {
+      expect(call.aspectRatio).toBe("9:16");
+      expect(call.prompt).toContain("iPhone 16 Pro");
+      expect(call.prompt).not.toContain("iPad");
+    }
+    for (const url of outcome.imageUrls) {
+      expect(await shotSize(url)).toEqual({ width: 1290, height: 2796 });
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.device).toBe("iphone");
+  });
+
+  test("an iPad Generation whose shot fails is refunded exactly once", async () => {
+    await userWithCredits("u_ipad_fail", 2);
+    vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
+
+    const outcome = await runGeneration({
+      ...inputFor("u_ipad_fail"),
+      device: "ipad",
+    });
+
+    expect(outcome.kind).toBe("failed_and_refunded");
+    expect(await creditsOf("u_ipad_fail")).toBe(2);
+    expect(await refundsOf("u_ipad_fail")).toHaveLength(1);
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.userId, "u_ipad_fail"));
+    expect(gen?.status).toBe("failed");
+    expect(gen?.device).toBe("ipad");
   });
 
   test("when shots fail: balance restored, matched usage+refund pair, generation failed", async () => {
@@ -179,6 +359,12 @@ describe("runGeneration", () => {
 async function userWithCredits(userId: string, credits: number) {
   await ensureUser({ userId, email: `${userId}@test` });
   await db.update(users).set({ credits }).where(eq(users.id, userId));
+}
+
+async function shotSize(dataUrl: string) {
+  const b64 = dataUrl.replace(/^data:image\/png;base64,/, "");
+  const meta = await sharp(Buffer.from(b64, "base64")).metadata();
+  return { width: meta.width, height: meta.height };
 }
 
 async function creditsOf(userId: string) {

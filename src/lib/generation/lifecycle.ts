@@ -8,6 +8,8 @@ import {
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
+import type { DeviceId } from "./devices";
+import type { LanguageId } from "./languages";
 import type { StylePresetId } from "./presets";
 import { generateSet } from "./shot-set";
 
@@ -18,6 +20,8 @@ export type RunGenerationInput = {
   audience?: string;
   category: string;
   stylePreset: StylePresetId;
+  language: LanguageId;
+  device: DeviceId;
   screenshots: [File, File, File];
 };
 
@@ -74,6 +78,8 @@ async function debitAndStartGeneration(
         appName: input.appName,
         stylePreset: input.stylePreset,
         category: input.category,
+        language: input.language,
+        device: input.device,
         status: "pending",
       })
       .returning({ id: generations.id });
@@ -174,10 +180,13 @@ export function runGeneration(
 async function runGenerationToEnd(
   input: RunGenerationInput,
 ): Promise<GenerationOutcome> {
+  const { language, device } = input;
   const log = logger.child({
     action: "generation.run",
     userId: input.userId,
     stylePreset: input.stylePreset,
+    language,
+    device,
   });
 
   const invalid = validateScreenshots(input.screenshots);
@@ -218,6 +227,8 @@ async function runGenerationToEnd(
       audience: input.audience,
       category: input.category,
       stylePreset: input.stylePreset,
+      language,
+      device,
       referenceScreenshots: screenshotDataUrls,
     },
     log: shotLog,
