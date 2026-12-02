@@ -18,12 +18,6 @@ export class UserNotFoundError extends Error {
 
 export type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
-/**
- * Takes one Credit and writes a `usage` Transaction of -1, directly inside the
- * caller's transaction (no savepoint): a Debit never happens alone, only
- * together with the Generation it pays for. Throws InsufficientCreditsError or
- * UserNotFoundError. Returns the new balance.
- */
 export async function debit({
   userId,
   metadata,
@@ -39,7 +33,8 @@ export async function debit({
     .where(sql`${users.id} = ${userId} AND ${users.credits} >= 1`)
     .returning({ credits: users.credits });
 
-  if (updated.length === 0) {
+  const [debited] = updated;
+  if (!debited) {
     const [exists] = await within
       .select({ id: users.id })
       .from(users)
@@ -56,13 +51,9 @@ export async function debit({
     metadata,
   });
 
-  return updated[0].credits;
+  return debited.credits;
 }
 
-/**
- * Pass `within` to make the Refund part of a caller's transaction (it runs as a
- * savepoint), so it commits or rolls back together with the caller's own writes.
- */
 export async function refund({
   userId,
   credits,
@@ -81,7 +72,8 @@ export async function refund({
       .where(eq(users.id, userId))
       .returning({ credits: users.credits });
 
-    if (updated.length === 0) throw new UserNotFoundError(userId);
+    const [refunded] = updated;
+    if (!refunded) throw new UserNotFoundError(userId);
 
     await tx.insert(transactions).values({
       userId,
@@ -90,15 +82,10 @@ export async function refund({
       metadata: metadata ?? null,
     });
 
-    return updated[0].credits;
+    return refunded.credits;
   });
 }
 
-/**
- * Idempotent on `stripePaymentId` via the unique index. If the same payment id
- * is granted twice, the second call changes nothing and returns
- * `granted: false` with the current balance.
- */
 export async function grant({
   userId,
   credits,
@@ -119,7 +106,8 @@ export async function grant({
       })
       .onConflictDoNothing({
         target: transactions.stripePaymentId,
-        // Required so Postgres can infer the partial unique index as the arbiter: https://www.postgresql.org/docs/current/sql-insert.html
+        // oxlint-disable-next-line local/no-comments -- Postgres
+        // Postgres needs this predicate to infer the partial unique index as the arbiter: https://www.postgresql.org/docs/current/sql-insert.html
         where: sql`${transactions.stripePaymentId} is not null`,
       })
       .returning({ id: transactions.id });
@@ -140,7 +128,8 @@ export async function grant({
       .where(eq(users.id, userId))
       .returning({ credits: users.credits });
 
-    if (updated.length === 0) throw new UserNotFoundError(userId);
-    return { granted: true, balance: updated[0].credits };
+    const [granted] = updated;
+    if (!granted) throw new UserNotFoundError(userId);
+    return { granted: true, balance: granted.credits };
   });
 }

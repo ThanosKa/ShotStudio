@@ -6,16 +6,16 @@
 
 ## At a glance
 
-| Metric | Value (source, as of 2026-11-06) |
-|---|---|
-| Product | Browser template editor for App Store and Google Play screenshots (homepage) |
-| Users claimed | "1 Million" users, "20 Million" images downloaded (homepage) |
-| Free plan | $0: drag-and-drop editor, 100+ graphics, 10 templates, 100 layouts and 70 fonts, "Pro features with limited Exports" (pricing page) |
-| Pro plan | $15/mo billed monthly, or $10/mo billed annually ("SAVE 33%") (pricing page, monthly/annual toggle) |
-| Pro adds | Unlimited exports, 1000+ templates, 10K+ graphics, localization with an AI translator, automatic scaling to all iOS and Android sizes, mockup generator, clone project, brand assets, up to 100 projects (pricing page + FAQ) |
-| Enterprise | Up to 500 projects, contact sales (pricing FAQ) |
-| Devices | Latest iPhones (iPhone 18 family, iPhone Duo), iPad Pro/Air/Mini, Android phones and tablets (pricing FAQ) |
-| Cancel | Any time (pricing FAQ) |
+| Metric        | Value (source, as of 2026-11-06)                                                                                                                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product       | Browser template editor for App Store and Google Play screenshots (homepage)                                                                                                                                                  |
+| Users claimed | "1 Million" users, "20 Million" images downloaded (homepage)                                                                                                                                                                  |
+| Free plan     | $0: drag-and-drop editor, 100+ graphics, 10 templates, 100 layouts and 70 fonts, "Pro features with limited Exports" (pricing page)                                                                                           |
+| Pro plan      | $15/mo billed monthly, or $10/mo billed annually ("SAVE 33%") (pricing page, monthly/annual toggle)                                                                                                                           |
+| Pro adds      | Unlimited exports, 1000+ templates, 10K+ graphics, localization with an AI translator, automatic scaling to all iOS and Android sizes, mockup generator, clone project, brand assets, up to 100 projects (pricing page + FAQ) |
+| Enterprise    | Up to 500 projects, contact sales (pricing FAQ)                                                                                                                                                                               |
+| Devices       | Latest iPhones (iPhone 18 family, iPhone Duo), iPad Pro/Air/Mini, Android phones and tablets (pricing FAQ)                                                                                                                    |
+| Cancel        | Any time (pricing FAQ)                                                                                                                                                                                                        |
 
 ## Positioning vs ShotStudio
 

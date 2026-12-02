@@ -1,63 +1,45 @@
 # ShotStudio
 
-One-time-pay AI App Store screenshot generator: 3 raw mobile screenshots → a polished 3-image set via OpenRouter. Single-tenant, credit-pack billing, privacy-first (images are never stored).
+AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → a polished 4-image set (Brand Hero + 3 Shots) via OpenRouter, paid with one-time credit packs, images never stored. Next.js 16 on a Cloudflare Worker (vinext), Clerk, Drizzle over Hyperdrive, Stripe.
 
-## Data flow
+## Where things are
 
-- **Generation**: `src/components/wizard.tsx` → `POST /api/generations` → `runGeneration` (`src/lib/generation/lifecycle.ts`): debit one credit, generate each shot through OpenRouter, upscale (sharp under Next, the Cloudflare Images binding on the Worker), return data URLs.
-- **Purchase**: `POST /api/checkout` → Stripe Checkout → `/api/webhooks/stripe` → `runCheckoutFulfillment` (`src/lib/billing/checkout.ts`) → `grant()` → purchase email.
-- **Users**: User Sync (`src/lib/identity/user-sync.ts`) owns creating the `users` row and writing its email (`src/lib/credits.ts` changes only the credits column): the Clerk webhook and `ensureUser` (on authenticated routes) both write the `users` row, because either can arrive first. Checkout fulfilment only creates a missing row with the Stripe email (`createUserIfAbsent`) and never changes an existing User's email.
+- `src/app/home/`: the signed-in app. `src/app/(marketing)/`: the public SEO site, fed by `src/data/`. `src/proxy.ts`: the Next 16 middleware, where Clerk guards routes.
+- Generation: `src/components/wizard.tsx` → `POST /api/generations` → `runGeneration` (`src/lib/generation/lifecycle.ts`): debit one credit, take the Set Palette from the app icon, generate the Brand Hero and each shot through OpenRouter, upscale (sharp under Next, the Cloudflare Images binding on the Worker), return data URLs.
+- Purchase: `POST /api/checkout` → Stripe Checkout → `/api/webhooks/stripe` → `runCheckoutFulfillment` (`src/lib/billing/checkout.ts`) → `grant()` → purchase email.
+- Users: `src/lib/identity/user-sync.ts` owns creating the `users` row and its email; the Clerk webhook and `ensureUser` both write it, because either can arrive first. `src/lib/credits.ts` changes only the credits column.
+- Emails: `src/lib/emails/templates.ts` builds them as plain strings, because the Worker cannot run react-email's `render`; `emails/` holds the react-email originals (`pnpm email` previews), and a test keeps the two identical.
+- Database: `src/lib/db/`; migrations in `drizzle/`.
+- Terms: `GLOSSARY.md`. Look and feel: `.doc/DESIGN.md`, tokens in `src/app/globals.css`. Dashboard is dark-only.
+- Before writing user-facing errors or empty states, read `.doc/ux-writing.md`.
+- Before working on credit balances, debit, `grant` or `refund`, read `.claude/docs/credits.md`.
+- Before working on the generation route or `src/lib/generation/`, read `.claude/docs/generation.md`.
+- Before working on Stripe or Clerk webhooks or transactional email, read `.claude/docs/webhooks.md`.
+- Before changing the schema, migrations, DB scripts or DB-backed tests, read `.claude/docs/database.md`.
+- Before writing marketing copy, blog posts or SEO pages, read `.agents/product-marketing.md` (code wins on product facts).
+- Before changing `src/app/sitemap.ts` or `src/app/robots.ts`, read `.claude/docs/seo-files.md`.
+- Before pruning or restoring a `/screenshots-for` or `/alternatives` URL, read "How pruning works" in `PRUNED.md`.
+- Before using a Next.js API or file convention this repo does not use yet, read its guide in `node_modules/next/dist/docs/`: Next 16 differs from older versions.
 
-`src/app/home/` is the signed-in app; `src/app/(marketing)/` is the public SEO site, fed by `src/data/`. `src/proxy.ts` is the Next 16 middleware file, where Clerk guards routes. `src/lib/emails/` builds and sends the transactional emails as plain strings (`templates.ts`), because the Worker cannot run react-email's `render`; `emails/` holds the react-email originals for `pnpm email` previews, and a test keeps the two identical.
+## Run it
 
-## Commands
+- The developer keeps `pnpm dev` running.
+- `pnpm test:user` creates the Clerk login `test@test.com` (password in `scripts/create-test-user.ts`) in whatever Clerk instance `.env.local` points at.
+- Tests: `pnpm test` runs once on in-memory PGlite (`pnpm test:watch` watches).
+- `db:migrate`, `db:push`, `db:reset` (drops every table), `db:reconcile` and `test:user` act on whatever `.env.local` points at.
 
-- Package manager: **pnpm**. Never run `npm` or `yarn`.
-- Before declaring done, run `pnpm lint`, `pnpm exec tsc --noEmit` and `pnpm test`. CI runs lint, type-check, tests, the Next build, the Worker build (`pnpm build:vinext`) and `pnpm check:worker-bundle` on PRs into `main`, but check locally first.
-- Production is the Cloudflare Worker `shot-studio`. Merging to `main` updates it: `.github/workflows/deploy.yml` deploys once CI passes, and stops if `drizzle/` changed, so apply the migration first and then press Run workflow. Deploy by hand only with the developer's yes (README, "Deploy on Cloudflare Workers", Node 24.22 or newer).
-- Logs: `npx wrangler tail shot-studio --format pretty` streams live requests through the owner's `wrangler login`, so start it before the request you want to see. The last 3 days of production logs are in Better Stack Logs, source "ShotStudio (Cloudflare Worker)", which the Better Stack MCP can query.
-- Errors: Better Stack Errors (Sentry SDK, `src/lib/error-tracking.ts`) gets server, Cron Trigger and browser errors, plus every `log.error({ err }, ...)`, from the live site only; a build without `NEXT_PUBLIC_ERROR_TRACKING_ENV` sends nothing.
-- `pnpm test` runs once; `pnpm test:watch` watches. Tests use in-memory PGlite, no real database.
-- The developer runs dev servers: ask them to start or restart `pnpm dev`, and never run it yourself.
-- Ask before any script that acts on whatever `.env.local` points at: `db:migrate`, `db:push`, `db:reset` (drops every table), `db:reconcile`, `test:user`.
+## Deploy
 
-## Before working on
+- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it once CI passes (`.github/workflows/deploy.yml`); the deploy stops if `drizzle/` changed, so the migration is applied first and then Run workflow is pressed. Hand deploy: README, "Deploy on Cloudflare Workers" (Node 24.22 or newer).
+- Logs: `npx wrangler tail shot-studio --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "ShotStudio (Cloudflare Worker)".
+- Errors: Better Stack Errors (Sentry SDK, `src/lib/error-tracking.ts`) gets server, Cron Trigger and browser errors, plus every `log.error({ err }, ...)` whose `err` is an `Error`, from the live site only; a build without `NEXT_PUBLIC_ERROR_TRACKING_ENV` sends nothing. An expected failure logged at `warn` stays out of it.
 
-- Any Next.js feature → read the matching guide in `node_modules/next/dist/docs/` first: this version has breaking changes from your training data. Heed deprecation notices.
-- Any code (writing, editing or reviewing a diff) → read `CODING_STANDARDS.md`
-- Credit balances, debit, `grant` or `refund` → read `.claude/docs/credits.md`
-- The generation route or `src/lib/generation/` → read `.claude/docs/generation.md`
-- Stripe or Clerk webhooks, or transactional email → read `.claude/docs/webhooks.md`
-- Schema, migrations, DB scripts or DB-backed tests → read `.claude/docs/database.md`
-- Styling → read `.doc/DESIGN.md`; tokens live in `src/app/globals.css`
-- User-facing errors, toasts or empty states → read `.doc/ux-writing.md`; it came from another project, so apply its copy rules and ignore its paths and i18n
-- Domain terms → read `GLOSSARY.md`
-- Marketing copy, blog posts or SEO pages → read `.agents/product-marketing.md`; code wins on product facts
-- `src/app/sitemap.ts` or `src/app/robots.ts` → read `.claude/docs/seo-files.md`
-- Pruning or restoring a `/screenshots-for` or `/alternatives` URL → read "How pruning works" in `PRUNED.md`
+## Code
 
-## Scope
-
-Out of scope for v1, so push back on requests that drift here: subscriptions, refund UI, persistent generation history, team accounts, public API, i18n, dashboard theme switching (it is dark-only), Google Play or multi-device output. The free size checker at `/tools/app-store-screenshot-sizes` is marketing, not product output.
-
-## Git
-
-- Commits and PR titles: `type(scope): description`, one imperative line, with no body, footer or Co-Authored-By. Types: `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `chore`.
-- Branch off `main` as `feature/`, `fix/`, `chore/`, `refactor/` or `docs/` plus a short description.
-- Land on `main` through a PR opened with `gh pr create`; PRs are squash-merged.
-- Ask before every push and merge. Never push directly to `main`, use `--force` or skip pre-commit hooks.
-- If your change makes a line in these docs false, fix that line in the same PR.
-
-## Agent skills
-
-### Issue tracker
-
-Issues and specs are local markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default labels, recorded as a `Status:` line in each issue. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context. See `docs/agents/domain.md`.
+- Authenticated API routes are wrapped in `withAuthenticatedUser` (`src/lib/route-auth.ts`: Clerk auth, rate limit, JIT user sync), and their paths are listed in `isProtectedRoute` in `src/proxy.ts`.
+- Route errors go out through `jsonError({ status, error })` (`src/lib/http.ts`), and the client shows that text as is.
+- Domain functions return a `{ kind: ... }` outcome union (`GenerationOutcome`, `CheckoutFulfillmentOutcome`) that the route maps to a status and a log line.
+- Route handlers declare `runtime = "nodejs"` and `dynamic = "force-dynamic"`: Next (the Vercel fallback) reads both; vinext on the Worker only checks `runtime` for `"edge"`.
+- Server logs go through `@/lib/logger` (pino), errors under `err`. `console` stays in client error boundaries, `scripts/` and `src/lib/logger/console-line.ts`, which is how lines reach Workers Logs.
+- One-time setup runs in `useMountEffect` (`src/hooks/use-mount-effect.ts`).
+- Not in v1: subscriptions, refund UI, persistent generation history, team accounts, public API, a translated app interface (only the Tagline Language is chosen per Generation), dashboard theme switching, Google Play, or more than one Device or Language in one Generation. `/tools/app-store-screenshot-sizes` is a marketing tool, not product output.

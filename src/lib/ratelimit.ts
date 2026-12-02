@@ -61,8 +61,16 @@ function buildLimiter(opts: {
         keepRequestAliveUntil(pending);
         return result;
       } catch (err) {
-        logger.error({ err, prefix: opts.prefix }, "rate limiter failed; failing open");
-        return { success: true, limit: opts.perWindow, remaining: opts.perWindow, reset: 0 };
+        logger.error(
+          { err, prefix: opts.prefix },
+          "rate limiter failed; failing open",
+        );
+        return {
+          success: true,
+          limit: opts.perWindow,
+          remaining: opts.perWindow,
+          reset: 0,
+        };
       }
     },
   };
@@ -80,7 +88,6 @@ export const checkoutRateLimit = buildLimiter({
   prefix: "ratelimit:checkout",
 });
 
-/** Standard rate-limit response headers, per draft-ietf-httpapi-ratelimit-headers. */
 export function rateLimitHeaders(r: LimitResult): Record<string, string> {
   return {
     "X-RateLimit-Limit": String(r.limit),

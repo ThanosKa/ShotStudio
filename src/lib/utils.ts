@@ -1,8 +1,8 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
 
 export function pluralize({
@@ -14,7 +14,7 @@ export function pluralize({
   singular: string;
   plural?: string;
 }): string {
-  return n === 1 ? singular : plural ?? `${singular}s`;
+  return n === 1 ? singular : (plural ?? `${singular}s`);
 }
 
 const DEFAULT_APP_URL = "https://shotstudio.dev";

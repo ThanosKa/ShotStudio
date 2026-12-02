@@ -15,10 +15,7 @@ import {
 } from "@/lib/marketing/schema";
 import { indexableCompetitors } from "@/lib/marketing/pruned";
 import { competitorAnchor } from "@/data/competitor-editorial";
-import {
-  categoriesByDemand,
-  categoryAnchor,
-} from "@/data/category-editorial";
+import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { getAllPostMetas } from "@/lib/blog";
 import { hubMetadata } from "@/lib/marketing/meta";
 import { APP_URL } from "@/lib/utils";
@@ -114,7 +111,9 @@ export default function AlternativesHubPage() {
               <tr className="border-b">
                 <th className="py-4 pr-6 font-semibold">Tool</th>
                 <th className="py-4 pr-6 font-semibold">Pricing</th>
-                <th className="py-4 font-semibold">The catch for an indie launch</th>
+                <th className="py-4 font-semibold">
+                  The catch for an indie launch
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -122,8 +121,8 @@ export default function AlternativesHubPage() {
                 <td className="py-4 pr-6 font-semibold">ShotStudio</td>
                 <td className="py-4 pr-6">$7 one-time (2 sets)</td>
                 <td className="py-4 text-muted-foreground">
-                  Opinionated: fixed three-shot template, iPhone 6.9-inch
-                  output only.{" "}
+                  Opinionated: fixed three-shot template, iPhone 6.9-inch output
+                  only.{" "}
                   <Link
                     href="/pricing"
                     className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"

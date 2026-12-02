@@ -1,4 +1,4 @@
-import { APP_URL } from "../utils";
+import { APP_URL } from "@/lib/utils";
 import { sendTransactional } from "./send";
 import { welcomeEmail } from "./templates";
 

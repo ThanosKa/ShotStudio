@@ -1,8 +1,15 @@
 import { and, asc, eq, lt } from "drizzle-orm";
-import { debit, InsufficientCreditsError, refund, UserNotFoundError } from "@/lib/credits";
+import {
+  debit,
+  InsufficientCreditsError,
+  refund,
+  UserNotFoundError,
+} from "@/lib/credits";
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
+import type { DeviceId } from "./devices";
+import type { LanguageId } from "./languages";
 import type { StylePresetId } from "./presets";
 import { generateSet } from "./shot-set";
 
@@ -13,7 +20,10 @@ export type RunGenerationInput = {
   audience?: string;
   category: string;
   stylePreset: StylePresetId;
+  language: LanguageId;
+  device: DeviceId;
   screenshots: [File, File, File];
+  appIcon: File;
 };
 
 export type GenerationOutcome =
@@ -25,7 +35,9 @@ export type GenerationOutcome =
 
 const ALLOWED_SCREENSHOT_MIME = ["image/jpeg", "image/png"] as const;
 
-function isAllowedScreenshotMime(type: string): type is (typeof ALLOWED_SCREENSHOT_MIME)[number] {
+function isAllowedScreenshotMime(
+  type: string,
+): type is (typeof ALLOWED_SCREENSHOT_MIME)[number] {
   return ALLOWED_SCREENSHOT_MIME.some((allowed) => allowed === type);
 }
 const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024;
@@ -33,10 +45,12 @@ const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024;
 function validateScreenshots(
   files: readonly File[],
 ): { kind: "invalid_input"; message: string } | null {
-  for (let i = 0; i < files.length; i++) {
-    const f = files[i];
+  for (const f of files) {
     if (!isAllowedScreenshotMime(f.type)) {
-      return { kind: "invalid_input", message: "Screenshots must be JPEG or PNG." };
+      return {
+        kind: "invalid_input",
+        message: "Screenshots must be JPEG or PNG.",
+      };
     }
     if (f.size > MAX_SCREENSHOT_BYTES) {
       return {
@@ -48,11 +62,36 @@ function validateScreenshots(
   return null;
 }
 
+function validateAppIcon(
+  icon: File,
+): { kind: "invalid_input"; message: string } | null {
+  if (!isAllowedScreenshotMime(icon.type)) {
+    return {
+      kind: "invalid_input",
+      message: "Please upload your app icon as a PNG or JPEG.",
+    };
+  }
+  if (icon.size > MAX_SCREENSHOT_BYTES) {
+    return {
+      kind: "invalid_input",
+      message: "App icon too large after compression.",
+    };
+  }
+  return null;
+}
+
 async function debitAndStartGeneration(
-  input: Omit<RunGenerationInput, "pitch" | "audience" | "screenshots">,
+  input: Omit<
+    RunGenerationInput,
+    "pitch" | "audience" | "screenshots" | "appIcon"
+  >,
 ): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
-    await debit({ userId: input.userId, metadata: { reason: "generation" }, within: tx });
+    await debit({
+      userId: input.userId,
+      metadata: { reason: "generation" },
+      within: tx,
+    });
 
     const [row] = await tx
       .insert(generations)
@@ -61,10 +100,13 @@ async function debitAndStartGeneration(
         appName: input.appName,
         stylePreset: input.stylePreset,
         category: input.category,
+        language: input.language,
+        device: input.device,
         status: "pending",
       })
       .returning({ id: generations.id });
 
+    if (!row) throw new Error("Generation insert returned no row");
     return { generationId: row.id };
   });
 }
@@ -73,7 +115,9 @@ async function markGenerationComplete(generationId: string) {
   await db
     .update(generations)
     .set({ status: "complete", completedAt: new Date() })
-    .where(and(eq(generations.id, generationId), eq(generations.status, "pending")));
+    .where(
+      and(eq(generations.id, generationId), eq(generations.status, "pending")),
+    );
 }
 
 async function failAndRefund({
@@ -93,7 +137,12 @@ async function failAndRefund({
         failureReason: failureReason.slice(0, 1000),
         completedAt: new Date(),
       })
-      .where(and(eq(generations.id, generation.id), eq(generations.status, "pending")))
+      .where(
+        and(
+          eq(generations.id, generation.id),
+          eq(generations.status, "pending"),
+        ),
+      )
       .returning({ id: generations.id });
     if (failed.length === 0) return false;
     await refund({
@@ -109,11 +158,6 @@ async function failAndRefund({
 const ABANDONED_AFTER_MS = 10 * 60 * 1000;
 const SWEEP_BATCH = 100;
 
-/**
- * Refunds Generations whose run was stopped before it recorded an outcome
- * (a Worker cancelled on disconnect, or killed for CPU or memory). Runs from the
- * Worker's Cron Trigger. Returns how many it refunded.
- */
 export async function refundAbandonedGenerations(
   cutoff: Date = new Date(Date.now() - ABANDONED_AFTER_MS),
 ): Promise<number> {
@@ -121,7 +165,9 @@ export async function refundAbandonedGenerations(
   const abandoned = await db
     .select({ id: generations.id, userId: generations.userId })
     .from(generations)
-    .where(and(eq(generations.status, "pending"), lt(generations.createdAt, cutoff)))
+    .where(
+      and(eq(generations.status, "pending"), lt(generations.createdAt, cutoff)),
+    )
     .orderBy(asc(generations.createdAt))
     .limit(SWEEP_BATCH);
 
@@ -135,19 +181,19 @@ export async function refundAbandonedGenerations(
       });
       if (done) refunded++;
     } catch (err) {
-      log.error({ err, generationId: generation.id }, "abandoned generation refund failed");
+      log.error(
+        { err, generationId: generation.id },
+        "abandoned generation refund failed",
+      );
     }
   }
   if (refunded > 0) log.warn({ refunded }, "refunded abandoned generations");
   return refunded;
 }
 
-/**
- * On a Worker the whole run is handed to the request's `waitUntil`, so the
- * Refund on failure still happens when the visitor closes the tab mid-run.
- * Anything that outlives even that is caught by `refundAbandonedGenerations`.
- */
-export function runGeneration(input: RunGenerationInput): Promise<GenerationOutcome> {
+export function runGeneration(
+  input: RunGenerationInput,
+): Promise<GenerationOutcome> {
   const run = runGenerationToEnd(input);
   keepRequestAliveUntil(run);
   return run;
@@ -156,13 +202,17 @@ export function runGeneration(input: RunGenerationInput): Promise<GenerationOutc
 async function runGenerationToEnd(
   input: RunGenerationInput,
 ): Promise<GenerationOutcome> {
+  const { language, device } = input;
   const log = logger.child({
     action: "generation.run",
     userId: input.userId,
     stylePreset: input.stylePreset,
+    language,
+    device,
   });
 
-  const invalid = validateScreenshots(input.screenshots);
+  const invalid =
+    validateScreenshots(input.screenshots) ?? validateAppIcon(input.appIcon);
   if (invalid) return invalid;
 
   let generationId: string;
@@ -192,6 +242,7 @@ async function runGenerationToEnd(
     toDataUrl(input.screenshots[2]),
   ]);
   input.screenshots.splice(0);
+  const appIconDataUrl = await toDataUrl(input.appIcon);
 
   const set = await generateSet({
     brief: {
@@ -200,13 +251,16 @@ async function runGenerationToEnd(
       audience: input.audience,
       category: input.category,
       stylePreset: input.stylePreset,
+      language,
+      device,
       referenceScreenshots: screenshotDataUrls,
+      appIcon: appIconDataUrl,
     },
     log: shotLog,
   });
 
   if (set.kind === "failed") {
-    const reason = `Generation failed: ${set.failed}/${set.total} shots failed`;
+    const reason = `Generation failed: ${set.failed}/${set.total} images failed`;
     try {
       await failAndRefund({
         generation: { id: generationId, userId: input.userId },

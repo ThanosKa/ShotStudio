@@ -477,12 +477,18 @@ const CLUSTER_COMPETITORS: Record<CategoryClusterId, string[]> = {
   life: ["shotbot", "appmockup"],
 };
 
-export function getCategoryEditorial(slug: string): CategoryEditorial | undefined {
+export function getCategoryEditorial(
+  slug: string,
+): CategoryEditorial | undefined {
   return CATEGORY_EDITORIAL[slug];
 }
 
-export function categoryAnchor(category: Pick<Category, "slug" | "noun">): string {
-  return CATEGORY_EDITORIAL[category.slug]?.anchor ?? `${category.noun} screenshots`;
+export function categoryAnchor(
+  category: Pick<Category, "slug" | "noun">,
+): string {
+  return (
+    CATEGORY_EDITORIAL[category.slug]?.anchor ?? `${category.noun} screenshots`
+  );
 }
 
 function allCategoriesInCluster(cluster: CategoryClusterId): Category[] {
@@ -525,7 +531,8 @@ export function relatedCategories({
   const push = (c: Category | undefined) => {
     if (!c) return;
     if (isCategoryPruned(c.slug)) return;
-    if (c.slug !== slug && !picked.some((p) => p.slug === c.slug)) picked.push(c);
+    if (c.slug !== slug && !picked.some((p) => p.slug === c.slug))
+      picked.push(c);
   };
 
   if (editorial) {

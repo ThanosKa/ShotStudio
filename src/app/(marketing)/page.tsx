@@ -14,11 +14,11 @@ import {
   softwareApplicationSchema,
   websiteSchema,
 } from "@/lib/marketing/schema";
-import { indexableCategories, indexableCompetitors } from "@/lib/marketing/pruned";
 import {
-  categoriesByDemand,
-  categoryAnchor,
-} from "@/data/category-editorial";
+  indexableCategories,
+  indexableCompetitors,
+} from "@/lib/marketing/pruned";
+import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { competitorAnchor } from "@/data/competitor-editorial";
 import { getAllPostMetas } from "@/lib/blog";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     absolute: "ShotStudio: AI App Store Screenshot Generator",
   },
   description:
-    "Three raw mobile screenshots in, three polished App Store shots out — in under a minute. One-time pay, never stored.",
+    "Your icon and three raw mobile screenshots in, a brand image and three polished App Store shots out — in under a minute. One-time pay, never stored.",
   alternates: { canonical: "/" },
 };
 
@@ -53,7 +53,7 @@ export default function LandingPage() {
         id="how-it-works"
         eyebrow="How it works"
         title="How do you make App Store screenshots without a designer?"
-        description="ShotStudio is a one-time-pay App Store screenshot generator for indie iOS developers. Upload three raw mobile screenshots, add your app name and a one-line pitch, and get three polished 1290×2796 shots back in about a minute. No design tool, no template gallery, nothing to learn. The flow is opinionated on purpose."
+        description="ShotStudio is a one-time-pay App Store screenshot generator for indie iOS developers. Upload your app icon and three raw mobile screenshots, add your app name and a one-line pitch, and get a brand image plus three polished 1290×2796 shots back in about a minute. No design tool, no template gallery, nothing to learn. The flow is opinionated on purpose."
       >
         <FadeIn>
           <HowItWorks />
@@ -96,8 +96,8 @@ export default function LandingPage() {
           >
             App Store screenshots by app category
           </Link>{" "}
-          — all {indexableCategories().length} verticals, from VPN app screenshots to
-          running app screenshots.
+          — all {indexableCategories().length} verticals, from VPN app
+          screenshots to running app screenshots.
         </p>
       </Section>
 
@@ -176,10 +176,7 @@ export default function LandingPage() {
         </Section>
       )}
 
-      <Section
-        eyebrow="FAQ"
-        title="Frequently asked questions"
-      >
+      <Section eyebrow="FAQ" title="Frequently asked questions">
         <FadeIn>
           <FAQ />
         </FadeIn>

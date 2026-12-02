@@ -30,7 +30,9 @@ describe("createUserIfAbsent", () => {
   test("creates nothing and does not throw when the email belongs to another User", async () => {
     await ensureUser({ userId: "u_owner", email: "taken@test" });
 
-    await expect(createUserIfAbsent({ userId: "u_new", email: "taken@test" })).resolves.toBeUndefined();
+    await expect(
+      createUserIfAbsent({ userId: "u_new", email: "taken@test" }),
+    ).resolves.toBeUndefined();
 
     expect(await rowOf("u_new")).toBeUndefined();
     expect(await rowOf("u_owner")).toEqual({ email: "taken@test", credits: 0 });

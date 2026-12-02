@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
-import { captureException } from "@sentry/core";
+import { ReportError } from "@/components/report-error";
 
 export default function GlobalError({
   error,
@@ -10,13 +9,8 @@ export default function GlobalError({
   error: Error & { digest?: string };
   unstable_retry: () => void;
 }) {
-  useEffect(() => {
-    console.error(error);
-    if (!("digest" in error && error.digest)) captureException(error);
-  }, [error]);
-
   return (
-    <html>
+    <html lang="en">
       <body
         style={{
           minHeight: "100vh",
@@ -28,12 +22,15 @@ export default function GlobalError({
           padding: "24px",
         }}
       >
+        <ReportError error={error} />
         <div style={{ maxWidth: 480, textAlign: "center" }}>
           <h1 style={{ fontSize: 24, marginBottom: 12 }}>
             Something went wrong
           </h1>
           <p style={{ fontSize: 14, color: "#666", marginBottom: 24 }}>
-            {error.digest ? `Reference: ${error.digest}` : "An unexpected error occurred."}
+            {error.digest
+              ? `Reference: ${error.digest}`
+              : "An unexpected error occurred."}
           </p>
           <button
             onClick={() => unstable_retry()}

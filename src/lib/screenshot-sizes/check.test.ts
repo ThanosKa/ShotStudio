@@ -36,8 +36,12 @@ describe("APPLE_SIZES dataset", () => {
   });
 
   it("contains the iPhone Duo outer and inner display sizes, both orientations", () => {
-    const outer = APPLE_SIZES.filter((s) => s.display === "Duo (outer display)").map(sizeId);
-    const inner = APPLE_SIZES.filter((s) => s.display === "Duo (inner display)").map(sizeId);
+    const outer = APPLE_SIZES.filter(
+      (s) => s.display === "Duo (outer display)",
+    ).map(sizeId);
+    const inner = APPLE_SIZES.filter(
+      (s) => s.display === "Duo (inner display)",
+    ).map(sizeId);
     expect(outer).toEqual(["1398x2034", "2034x1398"]);
     expect(inner).toEqual(["2007x2853", "2853x2007"]);
   });
@@ -57,7 +61,10 @@ describe("checkApple", () => {
 
   it("reports every display a shared size belongs to", () => {
     const result = checkApple({ width: 2048, height: 2732, ...png });
-    expect(result.matches.map((m) => m.display).sort()).toEqual(['12.9"', '13"']);
+    expect(result.matches.map((m) => m.display).sort()).toEqual([
+      '12.9"',
+      '13"',
+    ]);
   });
 
   it("accepts the iPhone Duo inner display size", () => {
@@ -75,10 +82,20 @@ describe("checkApple", () => {
   });
 
   it("rejects transparency and unsupported formats even at a valid size", () => {
-    const alpha = checkApple({ width: 1290, height: 2796, mimeType: "image/png", hasAlpha: true });
+    const alpha = checkApple({
+      width: 1290,
+      height: 2796,
+      mimeType: "image/png",
+      hasAlpha: true,
+    });
     expect(alpha.accepted).toBe(false);
     expect(alpha.issues.map((i) => i.code)).toEqual(["alpha"]);
-    const webp = checkApple({ width: 1290, height: 2796, mimeType: "image/webp", hasAlpha: false });
+    const webp = checkApple({
+      width: 1290,
+      height: 2796,
+      mimeType: "image/webp",
+      hasAlpha: false,
+    });
     expect(webp.issues.map((i) => i.code)).toEqual(["format"]);
   });
 });
@@ -98,24 +115,49 @@ describe("checkGooglePlay", () => {
   });
 
   it("accepts a 2:1 image exactly and rejects just beyond it", () => {
-    expect(checkGooglePlay({ width: 1000, height: 2000, ...png }).accepted).toBe(true);
-    expect(checkGooglePlay({ width: 1000, height: 2001, ...png }).accepted).toBe(false);
+    expect(
+      checkGooglePlay({ width: 1000, height: 2000, ...png }).accepted,
+    ).toBe(true);
+    expect(
+      checkGooglePlay({ width: 1000, height: 2001, ...png }).accepted,
+    ).toBe(false);
   });
 
   it("enforces the 320 and 3840 pixel limits", () => {
-    expect(checkGooglePlay({ width: 319, height: 500, ...png }).issues.map((i) => i.code)).toContain("min-side");
-    expect(checkGooglePlay({ width: 2000, height: 3841, ...png }).issues.map((i) => i.code)).toContain("max-side");
-    expect(checkGooglePlay({ width: 320, height: 640, ...png }).accepted).toBe(true);
-    expect(checkGooglePlay({ width: 2160, height: 3840, ...png }).accepted).toBe(true);
+    expect(
+      checkGooglePlay({ width: 319, height: 500, ...png }).issues.map(
+        (i) => i.code,
+      ),
+    ).toContain("min-side");
+    expect(
+      checkGooglePlay({ width: 2000, height: 3841, ...png }).issues.map(
+        (i) => i.code,
+      ),
+    ).toContain("max-side");
+    expect(checkGooglePlay({ width: 320, height: 640, ...png }).accepted).toBe(
+      true,
+    );
+    expect(
+      checkGooglePlay({ width: 2160, height: 3840, ...png }).accepted,
+    ).toBe(true);
   });
 
   it("recognises 16:9 landscape promo sizes", () => {
-    expect(checkGooglePlay({ width: 1920, height: 1080, ...png }).promoEligible).toBe(true);
-    expect(checkGooglePlay({ width: 1280, height: 720, ...png }).promoEligible).toBe(false);
+    expect(
+      checkGooglePlay({ width: 1920, height: 1080, ...png }).promoEligible,
+    ).toBe(true);
+    expect(
+      checkGooglePlay({ width: 1280, height: 720, ...png }).promoEligible,
+    ).toBe(false);
   });
 
   it("rejects transparency", () => {
-    const result = checkGooglePlay({ width: 1080, height: 1920, mimeType: "image/png", hasAlpha: true });
+    const result = checkGooglePlay({
+      width: 1080,
+      height: 1920,
+      mimeType: "image/png",
+      hasAlpha: true,
+    });
     expect(result.accepted).toBe(false);
     expect(result.issues[0]?.code).toBe("alpha");
   });
@@ -128,7 +170,12 @@ describe("planResize", () => {
       target: { width: 1000, height: 1000 },
       mode: "contain",
     });
-    expect(plan).toMatchObject({ drawWidth: 1000, drawHeight: 500, drawX: 0, drawY: 250 });
+    expect(plan).toMatchObject({
+      drawWidth: 1000,
+      drawHeight: 500,
+      drawX: 0,
+      drawY: 250,
+    });
     expect(plan.aspectMismatch).toBe(true);
     expect(plan.upscaled).toBe(false);
   });
@@ -139,7 +186,12 @@ describe("planResize", () => {
       target: { width: 1000, height: 1000 },
       mode: "cover",
     });
-    expect(plan).toMatchObject({ drawWidth: 2000, drawHeight: 1000, drawX: -500, drawY: 0 });
+    expect(plan).toMatchObject({
+      drawWidth: 2000,
+      drawHeight: 1000,
+      drawX: -500,
+      drawY: 0,
+    });
   });
 
   it("is an identity when source already matches the target", () => {
@@ -148,7 +200,12 @@ describe("planResize", () => {
       target: { width: 1290, height: 2796 },
       mode: "contain",
     });
-    expect(plan).toMatchObject({ drawX: 0, drawY: 0, drawWidth: 1290, drawHeight: 2796 });
+    expect(plan).toMatchObject({
+      drawX: 0,
+      drawY: 0,
+      drawWidth: 1290,
+      drawHeight: 2796,
+    });
     expect(plan.aspectMismatch).toBe(false);
     expect(plan.upscaled).toBe(false);
   });
@@ -196,7 +253,10 @@ describe("nearestAppleSizes", () => {
   });
 
   it("returns landscape sizes for a landscape image", () => {
-    const sizes = nearestAppleSizes({ image: { width: 2000, height: 1000 }, limit: 5 });
+    const sizes = nearestAppleSizes({
+      image: { width: 2000, height: 1000 },
+      limit: 5,
+    });
     expect(sizes.every((s) => s.orientation === "landscape")).toBe(true);
   });
 });
@@ -218,6 +278,8 @@ describe("resizeTargets", () => {
     expect(targets.some((t) => t.id === "google-1080x1920")).toBe(true);
     expect(targets.some((t) => t.id === "google-1920x1080")).toBe(true);
     const distinctApple = new Set(APPLE_SIZES.map(sizeId)).size;
-    expect(targets.filter((t) => t.store === "app-store")).toHaveLength(distinctApple);
+    expect(targets.filter((t) => t.store === "app-store")).toHaveLength(
+      distinctApple,
+    );
   });
 });

@@ -22,6 +22,8 @@ const FOOTER_CATEGORY_COUNT = 5;
 const FOOTER_COMPETITOR_COUNT = 3;
 
 export function MarketingFooter() {
+  // oxlint-disable-next-line react/purity -- server component, rendered once per request
+  const year = new Date().getFullYear();
   const categoryLinks: FooterLink[] = categoriesByDemand(
     FOOTER_CATEGORY_COUNT,
   ).map((c) => ({
@@ -33,13 +35,12 @@ export function MarketingFooter() {
     href: "/screenshots-for",
   });
 
-  const competitorLinks: FooterLink[] = indexableCompetitors().slice(
-    0,
-    FOOTER_COMPETITOR_COUNT,
-  ).map((c) => ({
-    label: competitorAnchor({ slug: c.slug, name: c.name }),
-    href: `/alternatives/${c.slug}`,
-  }));
+  const competitorLinks: FooterLink[] = indexableCompetitors()
+    .slice(0, FOOTER_COMPETITOR_COUNT)
+    .map((c) => ({
+      label: competitorAnchor({ slug: c.slug, name: c.name }),
+      href: `/alternatives/${c.slug}`,
+    }));
   competitorLinks.push({
     label: "All screenshot tool alternatives",
     href: "/alternatives",
@@ -108,8 +109,8 @@ export function MarketingFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} ShotStudio. App Store screenshots, one
-            set at a time. Made for indie iOS developers.
+            © {year} ShotStudio. App Store screenshots, one set at a time. Made
+            for indie iOS developers.
           </p>
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <li>

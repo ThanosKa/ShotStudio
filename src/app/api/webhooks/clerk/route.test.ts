@@ -16,7 +16,11 @@ type Event = Awaited<ReturnType<typeof verifyWebhook>>;
 
 const addresses = (email?: string) => (email ? [{ email_address: email }] : []);
 
-function created(data: { id: string; email?: string; first_name?: string }): Event {
+function created(data: {
+  id: string;
+  email?: string;
+  first_name?: string;
+}): Event {
   return {
     type: "user.created",
     data: {
@@ -42,25 +46,35 @@ async function deliver(evt: Event) {
   verify.mockResolvedValueOnce(evt);
   const { POST } = await import("./route");
   return POST(
-    new NextRequest("https://example.test/api/webhooks/clerk", { method: "POST", body: "{}" }),
+    new NextRequest("https://example.test/api/webhooks/clerk", {
+      method: "POST",
+      body: "{}",
+    }),
   );
 }
 
 const allUsers = () => db.select().from(users);
-const rowFor = async (id: string) => (await allUsers()).find((u) => u.id === id);
+const rowFor = async (id: string) =>
+  (await allUsers()).find((u) => u.id === id);
 
 describe("POST /api/webhooks/clerk", () => {
   beforeEach(() => {
     verify.mockReset();
     welcome.mockReset();
-    welcome.mockResolvedValue({ data: { id: "email_1" }, error: null } as never);
+    welcome.mockResolvedValue({
+      data: { id: "email_1" },
+      error: null,
+    } as never);
   });
 
   it("answers 400 when verification fails, and writes nothing", async () => {
     verify.mockRejectedValueOnce(new Error("bad signature"));
     const { POST } = await import("./route");
     const res = await POST(
-      new NextRequest("https://example.test/api/webhooks/clerk", { method: "POST", body: "{}" }),
+      new NextRequest("https://example.test/api/webhooks/clerk", {
+        method: "POST",
+        body: "{}",
+      }),
     );
     expect(res.status).toBe(400);
     expect(await allUsers()).toEqual([]);
@@ -69,10 +83,16 @@ describe("POST /api/webhooks/clerk", () => {
 
   describe("user.created", () => {
     it("inserts the row with 0 Credits and sends one welcome email", async () => {
-      const res = await deliver(created({ id: "u_new", email: "new@example.com", first_name: "Ada" }));
+      const res = await deliver(
+        created({ id: "u_new", email: "new@example.com", first_name: "Ada" }),
+      );
       expect(res.status).toBe(200);
       const row = await rowFor("u_new");
-      expect(row).toMatchObject({ email: "new@example.com", credits: 0, stripeCustomerId: null });
+      expect(row).toMatchObject({
+        email: "new@example.com",
+        credits: 0,
+        stripeCustomerId: null,
+      });
       expect(welcome).toHaveBeenCalledTimes(1);
       expect(welcome).toHaveBeenCalledWith({
         to: "new@example.com",
@@ -84,30 +104,46 @@ describe("POST /api/webhooks/clerk", () => {
     it("sends no second welcome email for the same User, and answers 200", async () => {
       await deliver(created({ id: "u_new", email: "new@example.com" }));
       welcome.mockClear();
-      const res = await deliver(created({ id: "u_new", email: "new@example.com" }));
+      const res = await deliver(
+        created({ id: "u_new", email: "new@example.com" }),
+      );
       expect(res.status).toBe(200);
       expect(welcome).not.toHaveBeenCalled();
       expect(await allUsers()).toHaveLength(1);
     });
 
     it("keeps the existing row untouched when the User already exists", async () => {
-      await db.insert(users).values({ id: "u_old", email: "old@example.com", credits: 7 });
-      const res = await deliver(created({ id: "u_old", email: "other@example.com" }));
+      await db
+        .insert(users)
+        .values({ id: "u_old", email: "old@example.com", credits: 7 });
+      const res = await deliver(
+        created({ id: "u_old", email: "other@example.com" }),
+      );
       expect(res.status).toBe(200);
-      expect(await rowFor("u_old")).toMatchObject({ email: "old@example.com", credits: 7 });
+      expect(await rowFor("u_old")).toMatchObject({
+        email: "old@example.com",
+        credits: 7,
+      });
       expect(welcome).not.toHaveBeenCalled();
     });
 
     it("answers 200 with the row inserted when the welcome email comes back with an error", async () => {
-      welcome.mockResolvedValueOnce({ data: null, error: { message: "nope" } } as never);
-      const res = await deliver(created({ id: "u_new", email: "new@example.com" }));
+      welcome.mockResolvedValueOnce({
+        data: null,
+        error: { message: "nope" },
+      } as never);
+      const res = await deliver(
+        created({ id: "u_new", email: "new@example.com" }),
+      );
       expect(res.status).toBe(200);
       expect(await rowFor("u_new")).toBeDefined();
     });
 
     it("answers 500 with the row inserted when the welcome email throws", async () => {
       welcome.mockRejectedValueOnce(new Error("resend down"));
-      const res = await deliver(created({ id: "u_new", email: "new@example.com" }));
+      const res = await deliver(
+        created({ id: "u_new", email: "new@example.com" }),
+      );
       expect(res.status).toBe(500);
       expect(await rowFor("u_new")).toBeDefined();
     });
@@ -122,25 +158,41 @@ describe("POST /api/webhooks/clerk", () => {
 
   describe("user.updated", () => {
     it("inserts the row when there is none", async () => {
-      const res = await deliver(updated({ id: "u_up", email: "up@example.com" }));
+      const res = await deliver(
+        updated({ id: "u_up", email: "up@example.com" }),
+      );
       expect(res.status).toBe(200);
-      expect(await rowFor("u_up")).toMatchObject({ email: "up@example.com", credits: 0 });
+      expect(await rowFor("u_up")).toMatchObject({
+        email: "up@example.com",
+        credits: 0,
+      });
       expect(welcome).not.toHaveBeenCalled();
     });
 
     it("changes the email of an existing row and keeps its Credits", async () => {
-      await db.insert(users).values({ id: "u_up", email: "before@example.com", credits: 4 });
-      const res = await deliver(updated({ id: "u_up", email: "after@example.com" }));
+      await db
+        .insert(users)
+        .values({ id: "u_up", email: "before@example.com", credits: 4 });
+      const res = await deliver(
+        updated({ id: "u_up", email: "after@example.com" }),
+      );
       expect(res.status).toBe(200);
-      expect(await rowFor("u_up")).toMatchObject({ email: "after@example.com", credits: 4 });
+      expect(await rowFor("u_up")).toMatchObject({
+        email: "after@example.com",
+        credits: 4,
+      });
     });
 
     it("writes nothing and answers 200 without an email", async () => {
-      await db.insert(users).values({ id: "u_up", email: "before@example.com", credits: 4 });
+      await db
+        .insert(users)
+        .values({ id: "u_up", email: "before@example.com", credits: 4 });
       const res = await deliver(updated({ id: "u_up" }));
       expect(res.status).toBe(200);
       expect(await allUsers()).toHaveLength(1);
-      expect(await rowFor("u_up")).toMatchObject({ email: "before@example.com" });
+      expect(await rowFor("u_up")).toMatchObject({
+        email: "before@example.com",
+      });
     });
   });
 
@@ -169,7 +221,10 @@ describe("POST /api/webhooks/clerk", () => {
         stripeCustomerId: null,
         credits: 3,
       });
-      const kept = await db.select().from(transactions).where(eq(transactions.userId, "u_gone"));
+      const kept = await db
+        .select()
+        .from(transactions)
+        .where(eq(transactions.userId, "u_gone"));
       expect(kept).toHaveLength(1);
     });
 
@@ -187,7 +242,9 @@ describe("POST /api/webhooks/clerk", () => {
       await seedBuyer();
       const res = await deliver(deleted({ deleted: true }));
       expect(res.status).toBe(200);
-      expect(await rowFor("u_gone")).toMatchObject({ email: "gone@example.com" });
+      expect(await rowFor("u_gone")).toMatchObject({
+        email: "gone@example.com",
+      });
     });
 
     it("changes nothing for a User with no row, and answers 200", async () => {
@@ -195,12 +252,17 @@ describe("POST /api/webhooks/clerk", () => {
       const res = await deliver(deleted({ id: "u_unknown", deleted: true }));
       expect(res.status).toBe(200);
       expect(await allUsers()).toHaveLength(1);
-      expect(await rowFor("u_gone")).toMatchObject({ email: "gone@example.com" });
+      expect(await rowFor("u_gone")).toMatchObject({
+        email: "gone@example.com",
+      });
     });
   });
 
   it("answers 200 for an unhandled event type, and writes nothing", async () => {
-    const res = await deliver({ type: "session.created", data: { id: "sess_1" } } as unknown as Event);
+    const res = await deliver({
+      type: "session.created",
+      data: { id: "sess_1" },
+    } as unknown as Event);
     expect(res.status).toBe(200);
     expect(await allUsers()).toEqual([]);
     expect(welcome).not.toHaveBeenCalled();
@@ -208,17 +270,23 @@ describe("POST /api/webhooks/clerk", () => {
 
   describe("a database error answers 500, so Clerk retries", () => {
     beforeEach(async () => {
-      await db.insert(users).values({ id: "u_first", email: "taken@example.com", credits: 0 });
+      await db
+        .insert(users)
+        .values({ id: "u_first", email: "taken@example.com", credits: 0 });
     });
 
     it("on user.created", async () => {
-      const res = await deliver(created({ id: "u_second", email: "taken@example.com" }));
+      const res = await deliver(
+        created({ id: "u_second", email: "taken@example.com" }),
+      );
       expect(res.status).toBe(500);
       expect(welcome).not.toHaveBeenCalled();
     });
 
     it("on user.updated", async () => {
-      const res = await deliver(updated({ id: "u_second", email: "taken@example.com" }));
+      const res = await deliver(
+        updated({ id: "u_second", email: "taken@example.com" }),
+      );
       expect(res.status).toBe(500);
     });
   });

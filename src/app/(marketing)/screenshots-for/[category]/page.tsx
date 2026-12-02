@@ -150,10 +150,7 @@ export default async function CategoryPage({
         </div>
       </Section>
 
-      <Section
-        eyebrow="What converts"
-        title={`What works for ${data.noun}`}
-      >
+      <Section eyebrow="What converts" title={`What works for ${data.noun}`}>
         <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
           {data.whatConverts.map((point, i) => (
             <div key={i} className="bg-background p-7">
@@ -229,7 +226,7 @@ export default async function CategoryPage({
           {[
             {
               n: "01",
-              title: "Upload three screenshots",
+              title: "Upload your icon and three screenshots",
               body: "Hero feature, differentiator, one more. PNG or JPEG. Never written to disk.",
             },
             {
@@ -239,7 +236,7 @@ export default async function CategoryPage({
             },
             {
               n: "03",
-              title: "Download three polished shots",
+              title: "Download four polished images",
               body: "1290×2796 sRGB PNGs, no watermark, delivered as one ZIP. Want different copy? Change the pitch and run a new set.",
             },
           ].map((step) => (

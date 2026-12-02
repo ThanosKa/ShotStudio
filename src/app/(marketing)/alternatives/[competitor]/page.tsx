@@ -196,7 +196,7 @@ export default async function CompetitorAlternativesPage({
       <Section
         eyebrow="ShotStudio"
         title={`What does ShotStudio do differently from ${data.name}?`}
-        description="ShotStudio is a one-time-pay App Store screenshot generator built for the indie iOS developer doing this once or twice a year. Three raw uploads in, three polished 1290×2796 shots back, in under a minute, from $7. The preset is matched to your category and the headline is written from your pitch — you bring the screenshots and the app name."
+        description="ShotStudio is a one-time-pay App Store screenshot generator built for the indie iOS developer doing this once or twice a year. Your icon and three raw uploads in, a brand image and three polished 1290×2796 shots back, in under a minute, from $7. The preset is matched to your category and the headline is written from your pitch — you bring the screenshots and the app name."
       >
         <ul className="grid gap-4 md:grid-cols-2">
           {[
@@ -252,7 +252,9 @@ export default async function CompetitorAlternativesPage({
                   Output spec
                 </td>
                 <td className="py-4 pr-6">1290×2796, sRGB, no watermark</td>
-                <td className="py-4 text-muted-foreground">Varies by template</td>
+                <td className="py-4 text-muted-foreground">
+                  Varies by template
+                </td>
               </tr>
               <tr>
                 <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
@@ -266,14 +268,18 @@ export default async function CompetitorAlternativesPage({
                   Image persistence
                 </td>
                 <td className="py-4 pr-6">None — never written to disk</td>
-                <td className="py-4 text-muted-foreground">Stored on their servers</td>
+                <td className="py-4 text-muted-foreground">
+                  Stored on their servers
+                </td>
               </tr>
               <tr>
                 <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
                   Refund on failure
                 </td>
                 <td className="py-4 pr-6">Auto-refund of credits</td>
-                <td className="py-4 text-muted-foreground">Manual support ticket</td>
+                <td className="py-4 text-muted-foreground">
+                  Manual support ticket
+                </td>
               </tr>
             </tbody>
           </table>
@@ -337,7 +343,10 @@ export default async function CompetitorAlternativesPage({
         </Section>
       )}
 
-      <Section eyebrow="FAQ" title={`${data.name} alternatives — questions indies ask`}>
+      <Section
+        eyebrow="FAQ"
+        title={`${data.name} alternatives — questions indies ask`}
+      >
         <div className="divide-y border-y">
           {data.faq.map(({ q, a }) => (
             <div key={q} className="py-6">

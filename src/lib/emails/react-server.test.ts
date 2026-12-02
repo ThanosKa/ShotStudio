@@ -38,7 +38,14 @@ process.stdout.write(JSON.stringify({ results, sent }));
 async function sendUnderReactServer() {
   const stdout = await run(
     process.execPath,
-    ["--conditions=react-server", "--import", "tsx", "--input-type=module", "-e", script],
+    [
+      "--conditions=react-server",
+      "--import",
+      "tsx",
+      "--input-type=module",
+      "-e",
+      script,
+    ],
     {
       env: {
         ...process.env,
@@ -57,7 +64,13 @@ async function sendUnderReactServer() {
   return JSON.parse(stdout) as {
     results: { data: { id: string } | null; error: unknown }[];
     sent: {
-      body: { from: string; to: string; subject: string; html: string; text: string };
+      body: {
+        from: string;
+        to: string;
+        subject: string;
+        html: string;
+        text: string;
+      };
       idempotencyKey: string;
     }[];
   };
@@ -74,22 +87,26 @@ describe("transactional email under the react-server condition (the Worker)", ()
     expect(sent).toHaveLength(2);
 
     const [welcome, purchase] = sent;
-    expect(welcome.idempotencyKey).toBe("welcome-email/user_1");
-    expect(welcome.body).toMatchObject({
+    expect(welcome?.idempotencyKey).toBe("welcome-email/user_1");
+    expect(welcome?.body).toMatchObject({
       from: "hello@shotstudio.dev",
       to: "a@example.com",
       subject: "Welcome to ShotStudio",
     });
-    expect(welcome.body.html).toContain("Hi Alex,");
-    expect(welcome.body.text).toContain("Open ShotStudio https://shotstudio.dev/home");
+    expect(welcome?.body.html).toContain("Hi Alex,");
+    expect(welcome?.body.text).toContain(
+      "Open ShotStudio https://shotstudio.dev/home",
+    );
 
-    expect(purchase.idempotencyKey).toBe("credits-purchased/evt_1");
-    expect(purchase.body).toMatchObject({
+    expect(purchase?.idempotencyKey).toBe("credits-purchased/evt_1");
+    expect(purchase?.body).toMatchObject({
       from: "hello@shotstudio.dev",
       to: "b@example.com",
       subject: "Payment confirmed — 1 set added",
     });
-    expect(purchase.body.html).toContain("Payment confirmed — 1 set added (balance: 1).");
-    expect(purchase.body.text).toContain("Credits added\n\n1 set");
+    expect(purchase?.body.html).toContain(
+      "Payment confirmed — 1 set added (balance: 1).",
+    );
+    expect(purchase?.body.text).toContain("Credits added\n\n1 set");
   }, 30_000);
 });

@@ -2,14 +2,20 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   CREDIT_PACKAGE_LIST,
   type CreditPackageId,
   formatPriceUSD,
   packBlurb,
 } from "@/lib/packages";
-import { parseApiError } from "@/lib/http";
+import { startCheckout } from "@/lib/billing/start-checkout";
 import { pluralize } from "@/lib/utils";
 
 export function PricingCards() {
@@ -19,32 +25,9 @@ export function PricingCards() {
   async function buy(packageId: CreditPackageId) {
     setBusy(packageId);
     setError(null);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageId }),
-      });
-      const data: unknown = await res.json().catch(() => null);
-      if (
-        !res.ok ||
-        !data ||
-        typeof data !== "object" ||
-        !("checkoutUrl" in data) ||
-        typeof data.checkoutUrl !== "string"
-      ) {
-        setError(
-          parseApiError({
-            data,
-            fallback: "Couldn't start checkout. Please try again.",
-          }),
-        );
-        setBusy(null);
-        return;
-      }
-      window.location.assign(data.checkoutUrl);
-    } catch {
-      setError("Couldn't start checkout. Please try again.");
+    const failure = await startCheckout(packageId);
+    if (failure) {
+      setError(failure.error);
       setBusy(null);
     }
   }
@@ -69,7 +52,7 @@ export function PricingCards() {
               </div>
               <Button
                 className="w-full"
-                onClick={() => buy(p.id)}
+                onClick={() => void buy(p.id)}
                 disabled={busy !== null}
               >
                 {busy !== null ? "Processing…" : "Buy"}

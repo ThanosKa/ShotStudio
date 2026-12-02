@@ -22,7 +22,8 @@ function setsLabel(n: number): string {
 }
 
 const TABLE = `<table align="center" width="100%" border="0" cellPadding="0" cellSpacing="0" role="presentation"`;
-const TEXT_RESET = "margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0";
+const TEXT_RESET =
+  "margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0";
 const BODY_TEXT = "font-size:16px;line-height:24px;color:rgb(10,10,10)";
 const SMALL_MUTED = "font-size:12px;line-height:20px;color:rgb(90,90,90)";
 const LINK_STYLE = `style="color:rgb(90,90,90);text-decoration-line:underline" target="_blank"`;
@@ -137,7 +138,7 @@ export function welcomeEmail({
 }): RenderedEmail {
   const greeting = greetingFor(firstName);
   const paragraph =
-    "Upload three mobile screenshots, give us your app name and tagline, and you'll have three polished App Store shots in under a minute. No subscriptions, no design tools.";
+    "Upload your app icon and three mobile screenshots, give us your app name and tagline, and you'll have four polished App Store images in under a minute. No subscriptions, no design tools.";
 
   const html = layoutHtml({
     preview: "Welcome to ShotStudio — App Store screenshots in a minute.",
@@ -205,7 +206,10 @@ export function creditsPurchasedEmail({
 
   const summary =
     `${TABLE} style="margin-top:32px;background-color:rgb(247,247,247);border-radius:0.5rem;padding-right:20px;padding-left:20px;padding-bottom:16px;padding-top:16px;border-style:solid;border-width:1px;border-color:rgb(229,229,229)"><tbody><tr><td>` +
-    row({ left: ["Package", packageName], right: ["Amount", amountFormatted] }) +
+    row({
+      left: ["Package", packageName],
+      right: ["Amount", amountFormatted],
+    }) +
     `<hr style="${HR_STYLE};margin-bottom:16px;margin-top:16px"/>` +
     row({ left: ["Credits added", added], right: ["New balance", balance] }) +
     `</td></tr></tbody></table>`;

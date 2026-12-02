@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { captureException } from "@sentry/core";
 import Link from "next/link";
 import { SignOutButton, useAuth } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
+import { ReportError } from "@/components/report-error";
 
 export default function ErrorBoundary({
   error,
@@ -15,13 +14,9 @@ export default function ErrorBoundary({
 }) {
   const { isSignedIn } = useAuth();
 
-  useEffect(() => {
-    console.error(error);
-    if (!("digest" in error && error.digest)) captureException(error);
-  }, [error]);
-
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-6 py-16 text-center">
+      <ReportError error={error} />
       <div className="max-w-md space-y-4">
         <h1 className="text-2xl font-semibold">Something went wrong</h1>
         <p className="text-sm text-muted-foreground">

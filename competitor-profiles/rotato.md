@@ -8,17 +8,17 @@
 
 ## At a Glance
 
-| Metric | Value |
-|--------|-------|
-| Tagline | "3D mockup images and movies in minutes" |
-| Founded | Not disclosed |
-| Headquarters | Not disclosed |
-| Team size | Small (single-product focus, not disclosed) |
-| Funding | Bootstrapped (inferred from one-time pricing model) |
-| Domain rank | N/A |
-| Est. organic traffic | N/A |
-| Referring domains | N/A |
-| Organic keywords | N/A |
+| Metric               | Value                                               |
+| -------------------- | --------------------------------------------------- |
+| Tagline              | "3D mockup images and movies in minutes"            |
+| Founded              | Not disclosed                                       |
+| Headquarters         | Not disclosed                                       |
+| Team size            | Small (single-product focus, not disclosed)         |
+| Funding              | Bootstrapped (inferred from one-time pricing model) |
+| Domain rank          | N/A                                                 |
+| Est. organic traffic | N/A                                                 |
+| Referring domains    | N/A                                                 |
+| Organic keywords     | N/A                                                 |
 
 ---
 
@@ -31,6 +31,7 @@
 **Positioning angle**: "Premium 3D output, dead simple." Compares directly to After Effects and to hiring 3D freelancers.
 
 **Key messaging themes**:
+
 - "9x faster than After Effects"
 - "If you can use Powerpoint, you can use Rotato"
 - Replaces $300+/hr 3D freelancers
@@ -41,6 +42,7 @@
 ## Product & Features
 
 ### Core capabilities
+
 - 3D device mockups (30+ devices)
 - 3D animation + video output (up to 8K)
 - App Store templates
@@ -52,26 +54,29 @@
 - Audio support, video compression
 
 ### Notable differentiators
+
 - True 3D engine — not a 2D mockup with depth cues, real 3D
 - 8K resolution
 - Figma plugin (designer workflow integration)
 - Native desktop app (not browser)
 
 ### Integrations
+
 Figma plugin.
 
 ### Product direction signals
+
 Velocity has trended toward animation, video, presentation use cases — moving up-market vs. pure App Store screenshots.
 
 ---
 
 ## Pricing
 
-| Tier | Price | Key Inclusions |
-|------|-------|---------------|
-| Basic | One-time (price NOT visible in scrape — historically ~$59) | All phone mockups, 6 months of updates, "Great for hobbyists" |
-| Standard | One-time (~$99 historically — verify) | All 30+ devices, 18 premium video templates, 4K export, 12 months updates |
-| Premium | One-time (~$199 historically — verify) | All 30+ devices, 100 premium video templates, 8K export, 12 months updates |
+| Tier     | Price                                                      | Key Inclusions                                                             |
+| -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Basic    | One-time (price NOT visible in scrape — historically ~$59) | All phone mockups, 6 months of updates, "Great for hobbyists"              |
+| Standard | One-time (~$99 historically — verify)                      | All 30+ devices, 18 premium video templates, 4K export, 12 months updates  |
+| Premium  | One-time (~$199 historically — verify)                     | All 30+ devices, 100 premium video templates, 8K export, 12 months updates |
 
 **Billing**: One-time payment ("Pro plans are one single payment")
 **Free trial**: Free unlimited trial, no credit card
@@ -100,6 +105,7 @@ Velocity has trended toward animation, video, presentation use cases — moving 
 ## Strengths & Weaknesses
 
 ### Strengths
+
 - Strongest brand wall in the category (Adobe, Google, Amazon, Uber)
 - 200K+ users is real, quantified social proof
 - True 3D engine — actually different from 2D-template competitors
@@ -108,6 +114,7 @@ Velocity has trended toward animation, video, presentation use cases — moving 
 - Up-market premium positioning
 
 ### Weaknesses
+
 - Desktop app required — friction vs. browser tools
 - Premium pricing (historically $99–$199) far above ShotStudio
 - Steep for a one-time App Store job — overbuilt for indies
@@ -120,12 +127,14 @@ Velocity has trended toward animation, video, presentation use cases — moving 
 ## Competitive Implications for ShotStudio
 
 **Where they're strong vs. us**:
+
 - Premium positioning + brand wall
 - 3D + animation + video capabilities (we don't do)
 - Designer workflow (Figma plugin)
 - Already validated one-time-pay model at scale
 
 **Where we're strong vs. them**:
+
 - **Price floor** — $7 vs their $59+ entry tier
 - **No download required** — browser-based
 - **AI-generated** — they require manual 3D scene composition
@@ -134,11 +143,13 @@ Velocity has trended toward animation, video, presentation use cases — moving 
 - **No design skill needed** — they assume designer-level taste
 
 **Opportunities**:
+
 - "Rotato alternative for indies who just need App Store screenshots" — high-intent comparison
 - Position as the indie tier below their Basic
 - Win on "I don't need 3D animation, I need 3 screenshots tonight"
 
 **Threats**:
+
 - If they release an indie-tier product, our positioning is at risk
 - Their brand credibility is hard to match without time + users
 - Designers and agencies serving indies might recommend Rotato over ShotStudio
@@ -148,6 +159,6 @@ Velocity has trended toward animation, video, presentation use cases — moving 
 ## Raw Data Sources
 
 - Homepage scraped: 2026-05-13 → `raw/rotato/2026-05-13/scrapes/homepage.md`
-- Pricing scraped: 2026-05-13 → `raw/rotato/2026-05-13/scrapes/pricing.md`  (⚠️ $ values missing — re-verify)
+- Pricing scraped: 2026-05-13 → `raw/rotato/2026-05-13/scrapes/pricing.md` (⚠️ $ values missing — re-verify)
 - SEO data: not pulled
 - Review data: not pulled

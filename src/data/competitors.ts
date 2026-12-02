@@ -17,10 +17,13 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "screenshots-pro",
     name: "Screenshots.pro",
-    positioning: "A subscription screenshot generator with a $19–$49/mo paywall and a logo wall (Google, Reddit, Revolut).",
+    positioning:
+      "A subscription screenshot generator with a $19–$49/mo paywall and a logo wall (Google, Reddit, Revolut).",
     pricingModel: "Subscription",
-    pricingNote: "Free tier + $19/mo Standard + $49/mo Extended (35% off annual).",
-    primaryWeakness: "A monthly bill for what most indies do once or twice a year — and the locale, 3D angles, and custom fonts you actually want sit behind the paid tier.",
+    pricingNote:
+      "Free tier + $19/mo Standard + $49/mo Extended (35% off annual).",
+    primaryWeakness:
+      "A monthly bill for what most indies do once or twice a year — and the locale, 3D angles, and custom fonts you actually want sit behind the paid tier.",
     honestStrengths: [
       "API access on the Extended tier — genuinely useful for agencies wiring screenshots into a pipeline.",
       "Localization built in, which most indie tools punt on.",
@@ -33,7 +36,8 @@ export const COMPETITORS: Competitor[] = [
       "No AI-written headline from your pitch.",
       "Theme and palette don't auto-derive from your app — pick from a gallery instead.",
     ],
-    whenTheyAreRight: "If you ship many apps a year, localize across multiple stores, or want API access to generate screenshots from CI, the Extended tier earns its $49/mo.",
+    whenTheyAreRight:
+      "If you ship many apps a year, localize across multiple stores, or want API access to generate screenshots from CI, the Extended tier earns its $49/mo.",
     faq: [
       {
         q: "Is Screenshots.pro worth it for indie iOS developers?",
@@ -56,14 +60,17 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "appmockup",
     name: "AppMockUp",
-    positioning: "Two products: AppMockUp Studio (a free template editor that says 10M+ screenshots have been exported from it) and a separate AI generator at appmockupgenerator.com, sold as monthly plans from $9/mo for 25 screenshots (as of 2026-11-25).",
+    positioning:
+      "Two products: AppMockUp Studio (a free template editor that says 10M+ screenshots have been exported from it) and a separate AI generator at appmockupgenerator.com, sold as monthly plans from $9/mo for 25 screenshots (as of 2026-11-25).",
     pricingModel: "Free Studio + monthly AI plans",
-    pricingNote: "Studio: $0, no account required. AI generator: 3 free screenshots, then $9/mo for 25, $19/mo for 70 or $39/mo for 180; cancel anytime, unused credits roll over for up to 2 months (as of 2026-11-25, appmockupgenerator.com/pricing).",
-    primaryWeakness: "Studio is unbeatable on price but the workflow is manual template editing: you pick the template, place the devices, write the copy. The AI generator does the layout for you, but it is a monthly plan, so a once-a-year launch means subscribing and remembering to cancel.",
+    pricingNote:
+      "Studio: $0, no account required. AI generator: 3 free screenshots, then $9/mo for 25, $19/mo for 70 or $39/mo for 180; cancel anytime, unused credits roll over for up to 2 months (as of 2026-11-25, appmockupgenerator.com/pricing).",
+    primaryWeakness:
+      "Studio is unbeatable on price but the workflow is manual template editing: you pick the template, place the devices, write the copy. The AI generator does the layout for you, but it is a monthly plan, so a once-a-year launch means subscribing and remembering to cancel.",
     honestStrengths: [
       "Studio is free with no account required to start.",
       "Studio's homepage says 10M+ screenshots have been exported from it since launch.",
-      "The AI generator outputs many sizes in one place: 1290×2796 and 1206×2622 iPhone, 13\" iPad, both iPhone Duo displays and Google Play (9:16), with iPad and Duo on the $19/mo plan and up.",
+      'The AI generator outputs many sizes in one place: 1290×2796 and 1206×2622 iPhone, 13" iPad, both iPhone Duo displays and Google Play (9:16), with iPad and Duo on the $19/mo plan and up.',
       "Studio has a pattern generator and panoramic backgrounds that adjust when you add or remove a screenshot.",
     ],
     featureGaps: [
@@ -73,7 +80,8 @@ export const COMPETITORS: Competitor[] = [
       "Used AI credits are not refunded (their pricing FAQ); ShotStudio returns the credit automatically when a generation fails.",
       "Two separate products (Studio and the AI generator) under one brand.",
     ],
-    whenTheyAreRight: "If your budget is exactly $0 and you don't mind spending an evening in a template editor, AppMockUp Studio is the most respected free option. If you ship often and want AI screenshots for iPhone, iPad, iPhone Duo and Google Play from one tool, the AppMockUp AI generator's monthly plans cover more devices than ShotStudio.",
+    whenTheyAreRight:
+      "If your budget is exactly $0 and you don't mind spending an evening in a template editor, AppMockUp Studio is the most respected free option. If you ship often and want AI screenshots for iPhone, iPad, iPhone Duo and Google Play from one tool, the AppMockUp AI generator's monthly plans cover more devices than ShotStudio.",
     faq: [
       {
         q: "Is AppMockUp worth it for indie iOS developers?",
@@ -89,17 +97,20 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Can AppMockUp output 1290×2796 screenshots for App Store Connect?",
-        a: "The AI generator lists 1290×2796 and 1206×2622 for iPhone, 2048×2732 for 13\" iPad, 2007×2853 and 1398×2034 for iPhone Duo, and 9:16 for Google Play (appmockupgenerator.com, as of 2026-11-25). iPad and iPhone Duo need the $19/mo plan or higher.",
+        a: 'The AI generator lists 1290×2796 and 1206×2622 for iPhone, 2048×2732 for 13" iPad, 2007×2853 and 1398×2034 for iPhone Duo, and 9:16 for Google Play (appmockupgenerator.com, as of 2026-11-25). iPad and iPhone Duo need the $19/mo plan or higher.',
       },
     ],
   },
   {
     slug: "previewed",
     name: "Previewed",
-    positioning: "A browser-based 3D mockup tool that covers App Store shots, social media mockups, and promo videos in one app.",
+    positioning:
+      "A browser-based 3D mockup tool that covers App Store shots, social media mockups, and promo videos in one app.",
     pricingModel: "Free + $9.99 one-time + $19/mo",
-    pricingNote: "Lite free (720p, CC attribution) · Plus $9.99 one-time (10 exports, 3D + video) · Pro $19/mo billed $228/yr (as of 2026-11-25, previewed.app/pricing).",
-    primaryWeakness: "The closest competitor on pricing — but their $9.99 Plus tier caps at 10 exports and still hands you a mockup editor, not a generator. You're choosing templates, posing devices, and writing the copy yourself.",
+    pricingNote:
+      "Lite free (720p, CC attribution) · Plus $9.99 one-time (10 exports, 3D + video) · Pro $19/mo billed $228/yr (as of 2026-11-25, previewed.app/pricing).",
+    primaryWeakness:
+      "The closest competitor on pricing — but their $9.99 Plus tier caps at 10 exports and still hands you a mockup editor, not a generator. You're choosing templates, posing devices, and writing the copy yourself.",
     honestStrengths: [
       "$9.99 one-time Plus is the closest one-time-pay option in the category — already validated the no-subscription model for static screenshots.",
       "3D snapshots and promo-video output cover use cases ShotStudio doesn't touch.",
@@ -113,7 +124,8 @@ export const COMPETITORS: Competitor[] = [
       "Theme and palette don't sample from your uploaded screens.",
       "Cloud-stored templates and exports — privacy posture is the opposite of ours.",
     ],
-    whenTheyAreRight: "If you want 3D animation or a promo video alongside your static screenshots, Previewed covers more surface area than ShotStudio in one tool. Plus also wins if you specifically want a one-time tier and can live within the 10-export limit.",
+    whenTheyAreRight:
+      "If you want 3D animation or a promo video alongside your static screenshots, Previewed covers more surface area than ShotStudio in one tool. Plus also wins if you specifically want a one-time tier and can live within the 10-export limit.",
     faq: [
       {
         q: "Is Previewed worth it for indie iOS developers?",
@@ -125,7 +137,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to Previewed?",
-        a: "For a one-time-pay indie tool with no export cap, ShotStudio is $7 for two sets of three shots, with zero image persistence. For 3D animation specifically, Rotato is the strongest in the category. AppMockUp Studio is the free option if you don't need animation or AI assistance.",
+        a: "For a one-time-pay indie tool with no export cap, ShotStudio is $7 for two sets of four images, with zero image persistence. For 3D animation specifically, Rotato is the strongest in the category. AppMockUp Studio is the free option if you don't need animation or AI assistance.",
       },
       {
         q: "Does Previewed export at App Store Connect's required spec?",
@@ -136,10 +148,13 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "rotato",
     name: "Rotato",
-    positioning: "A premium one-time-pay 3D mockup desktop app for Mac that says it serves 200,000+ brands and freelancers.",
+    positioning:
+      "A premium one-time-pay 3D mockup desktop app for Mac that says it serves 200,000+ brands and freelancers.",
     pricingModel: "One-time pay",
-    pricingNote: "Basic, Standard, Premium one-time tiers (no subscription) with 6–12 months of updates.",
-    primaryWeakness: "The strongest brand in the category, but it's built for designers and agencies making 3D animation reels — not for an indie who needs three static shots before tomorrow's App Store submission.",
+    pricingNote:
+      "Basic, Standard, Premium one-time tiers (no subscription) with 6–12 months of updates.",
+    primaryWeakness:
+      "The strongest brand in the category, but it's built for designers and agencies making 3D animation reels — not for an indie who needs three static shots before tomorrow's App Store submission.",
     honestStrengths: [
       "Real 3D engine with 8K export and a Figma plugin — actually different from 2D-template competitors.",
       "True one-time payment model; its homepage claims 200,000+ brands and freelancers (read 2026-11-30).",
@@ -153,7 +168,8 @@ export const COMPETITORS: Competitor[] = [
       "No AI-generated layout, no AI-written headline.",
       "Entry tier starts well above ShotStudio's $7 floor.",
     ],
-    whenTheyAreRight: "If you want an App Preview video with a rotating 3D device, or you're a designer who wants pixel-precise virtual camera control, Rotato is genuinely best in class.",
+    whenTheyAreRight:
+      "If you want an App Preview video with a rotating 3D device, or you're a designer who wants pixel-precise virtual camera control, Rotato is genuinely best in class.",
     faq: [
       {
         q: "Is Rotato worth it for indie iOS developers?",
@@ -176,10 +192,13 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "shotbot",
     name: "Shotbot",
-    positioning: "A native iOS, macOS, and visionOS app that frames screenshots with Share Sheet, Shortcuts, and iCloud sync.",
+    positioning:
+      "A native iOS, macOS, and visionOS app that frames screenshots with Share Sheet, Shortcuts, and iCloud sync.",
     pricingModel: "Free tier + subscription",
-    pricingNote: "Free with a daily frame limit · paid plans are Apple in-app subscriptions; the US App Store lists an annual subscription at $4.99 (as of 2026-11-16).",
-    primaryWeakness: "Lives inside the Apple ecosystem — beautiful Share Sheet integration, but the free tier hits a daily-frame cap at exactly the moment you're trying to ship, and the paid tier is another subscription.",
+    pricingNote:
+      "Free with a daily frame limit · paid plans are Apple in-app subscriptions; the US App Store lists an annual subscription at $4.99 (as of 2026-11-16).",
+    primaryWeakness:
+      "Lives inside the Apple ecosystem — beautiful Share Sheet integration, but the free tier hits a daily-frame cap at exactly the moment you're trying to ship, and the paid tier is another subscription.",
     honestStrengths: [
       "Native Share Sheet, Shortcuts, and widget integration on iOS, macOS, and visionOS — friction-free if you live in Apple's stack.",
       "Device frames for iPhone, iPad, Mac and Apple Watch, including both iPhone Duo screens, with a combined mode that stitches framed shots side by side.",
@@ -192,7 +211,8 @@ export const COMPETITORS: Competitor[] = [
       "Subscription on a once-a-year job.",
       "iCloud sync — screenshots leave your machine; ShotStudio's never touch our disk.",
     ],
-    whenTheyAreRight: "If you live in iOS and want Share Sheet + Shortcuts framing wired into your daily workflow (not just an App Store launch), Shotbot's native integration is unmatched.",
+    whenTheyAreRight:
+      "If you live in iOS and want Share Sheet + Shortcuts framing wired into your daily workflow (not just an App Store launch), Shotbot's native integration is unmatched.",
     faq: [
       {
         q: "Is Shotbot worth it for indie iOS developers?",
@@ -204,7 +224,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to Shotbot?",
-        a: "For one-time-pay indie use without a native app install, ShotStudio is $7 for two sets of three shots, with zero image persistence. For free manual editing on the web, AppMockUp Studio works. For 3D mockups or App Preview videos, Rotato's desktop app is the strongest pick.",
+        a: "For one-time-pay indie use without a native app install, ShotStudio is $7 for two sets of four images, with zero image persistence. For free manual editing on the web, AppMockUp Studio works. For 3D mockups or App Preview videos, Rotato's desktop app is the strongest pick.",
       },
       {
         q: "Does Shotbot output App Store screenshot sizes?",
@@ -215,10 +235,13 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "applaunchpad",
     name: "AppLaunchpad",
-    positioning: "A browser-based App Store and Google Play screenshot template editor with 1,000+ templates on Pro, a free tier, and a monthly or annual Pro subscription (pricing checked 2026-11-06).",
+    positioning:
+      "A browser-based App Store and Google Play screenshot template editor with 1,000+ templates on Pro, a free tier, and a monthly or annual Pro subscription (pricing checked 2026-11-06).",
     pricingModel: "Free tier + subscription",
-    pricingNote: "Free ($0, 10 templates, limited exports) · Pro $15/mo billed monthly or $10/mo billed annually (as of 2026-11-06, theapplaunchpad.com/pricing).",
-    primaryWeakness: "Unlimited exports and the full template library sit behind a Pro subscription, and you still pick the template, place the device and write every headline yourself.",
+    pricingNote:
+      "Free ($0, 10 templates, limited exports) · Pro $15/mo billed monthly or $10/mo billed annually (as of 2026-11-06, theapplaunchpad.com/pricing).",
+    primaryWeakness:
+      "Unlimited exports and the full template library sit behind a Pro subscription, and you still pick the template, place the device and write every headline yourself.",
     honestStrengths: [
       "Covers both stores in one project: App Store and Google Play sizes, with automatic scaling to every required iPhone, iPad and Android size on Pro.",
       "Localization with an AI translator on Pro, which ShotStudio does not offer at all.",
@@ -231,7 +254,8 @@ export const COMPETITORS: Competitor[] = [
       "The free tier caps exports and limits you to 10 templates.",
       "Projects live in your AppLaunchpad account; ShotStudio never stores your screenshots.",
     ],
-    whenTheyAreRight: "If you ship to Google Play and iPad as well as iPhone, or you need the same carousel in several languages, AppLaunchpad's Pro plan covers ground ShotStudio deliberately doesn't.",
+    whenTheyAreRight:
+      "If you ship to Google Play and iPad as well as iPhone, or you need the same carousel in several languages, AppLaunchpad's Pro plan covers ground ShotStudio deliberately doesn't.",
     faq: [
       {
         q: "Is AppLaunchpad worth it for indie iOS developers?",
@@ -243,7 +267,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to AppLaunchpad?",
-        a: "For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of three 1290×2796 shots, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.",
+        a: "For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.",
       },
       {
         q: "Does AppLaunchpad export the right App Store sizes?",
@@ -254,10 +278,13 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: "appscreens",
     name: "AppScreens",
-    positioning: "An online App Store and Google Play screenshot editor with AI captions, localization into 80+ languages and direct upload to App Store Connect, sold as a monthly or annual subscription (pricing checked 2026-11-09).",
+    positioning:
+      "An online App Store and Google Play screenshot editor with AI captions, localization into 80+ languages and direct upload to App Store Connect, sold as a monthly or annual subscription (pricing checked 2026-11-09).",
     pricingModel: "Free tier + subscription",
-    pricingNote: "Free ($0, 1 saved project, up to 5 screens) · Pro $25/mo billed monthly or $99/yr billed annually · Scale $50/mo or $180/yr (as of 2026-11-09, appscreens.com/pricing).",
-    primaryWeakness: "There is no one-time plan: AppScreens' own FAQ says to subscribe for a month and cancel the renewal if you only need one release, and you still build the layout yourself.",
+    pricingNote:
+      "Free ($0, 1 saved project, up to 5 screens) · Pro $25/mo billed monthly or $99/yr billed annually · Scale $50/mo or $180/yr (as of 2026-11-09, appscreens.com/pricing).",
+    primaryWeakness:
+      "There is no one-time plan: AppScreens' own FAQ says to subscribe for a month and cancel the renewal if you only need one release, and you still build the layout yourself.",
     honestStrengths: [
       "Localization into 80+ languages and one-click upload to App Store Connect and Google Play on Pro, which ShotStudio does not offer at all.",
       "Covers both stores and many devices from one design: iPhone, iPad, Apple Watch, Mac and Android sizes on Pro.",
@@ -269,7 +296,8 @@ export const COMPETITORS: Competitor[] = [
       "The free plan keeps 1 saved project with up to 5 screens and watermarks the Pro features you preview; its pricing page marks the large Dynamic Island iPhone size as subscription-only.",
       "Projects are saved in your AppScreens account; ShotStudio never stores your screenshots.",
     ],
-    whenTheyAreRight: "If you localize your listing, ship to Google Play or iPad as well as iPhone, or update screenshots every month and want them uploaded to App Store Connect for you, AppScreens Pro covers ground ShotStudio deliberately doesn't.",
+    whenTheyAreRight:
+      "If you localize your listing, ship to Google Play or iPad as well as iPhone, or update screenshots every month and want them uploaded to App Store Connect for you, AppScreens Pro covers ground ShotStudio deliberately doesn't.",
     faq: [
       {
         q: "Is AppScreens worth it for indie iOS developers?",
@@ -281,7 +309,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "What's a good alternative to AppScreens?",
-        a: "For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of three 1290×2796 shots, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. AppLaunchpad is a cheaper subscription editor for both stores.",
+        a: "For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. AppLaunchpad is a cheaper subscription editor for both stores.",
       },
       {
         q: "Does AppScreens write the screenshot captions for you?",

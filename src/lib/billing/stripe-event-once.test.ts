@@ -25,8 +25,13 @@ describe("runStripeEventOnce", () => {
     const out = await runStripeEventOnce({ eventId: "evt_1", work, log });
 
     expect(out).toEqual({ kind: "ran", result: { ok: true } });
-    expect(fakeRedis.set).toHaveBeenNthCalledWith(1, KEY, "processing", { nx: true, ex: 120 });
-    expect(fakeRedis.set).toHaveBeenNthCalledWith(2, KEY, "done", { ex: 86_400 });
+    expect(fakeRedis.set).toHaveBeenNthCalledWith(1, KEY, "processing", {
+      nx: true,
+      ex: 120,
+    });
+    expect(fakeRedis.set).toHaveBeenNthCalledWith(2, KEY, "done", {
+      ex: 86_400,
+    });
     expect(fakeRedis.del).not.toHaveBeenCalled();
   });
 
@@ -35,7 +40,9 @@ describe("runStripeEventOnce", () => {
     fakeRedis.set.mockResolvedValue(null);
     for (const stored of ["1", "done"]) {
       fakeRedis.get.mockResolvedValue(stored);
-      expect(await runStripeEventOnce({ eventId: "evt_1", work, log })).toEqual({ kind: "duplicate" });
+      expect(await runStripeEventOnce({ eventId: "evt_1", work, log })).toEqual(
+        { kind: "duplicate" },
+      );
     }
     expect(work).not.toHaveBeenCalled();
   });
@@ -45,12 +52,18 @@ describe("runStripeEventOnce", () => {
     fakeRedis.set.mockResolvedValue(null);
     fakeRedis.get.mockResolvedValue("processing");
 
-    expect(await runStripeEventOnce({ eventId: "evt_1", work, log })).toEqual({ kind: "in_progress" });
+    expect(await runStripeEventOnce({ eventId: "evt_1", work, log })).toEqual({
+      kind: "in_progress",
+    });
     expect(work).not.toHaveBeenCalled();
   });
 
   it("deletes the claim and still answers ran when the result is not ok", async () => {
-    const out = await runStripeEventOnce({ eventId: "evt_1", work: async () => ({ ok: false }), log });
+    const out = await runStripeEventOnce({
+      eventId: "evt_1",
+      work: async () => ({ ok: false }),
+      log,
+    });
 
     expect(out).toEqual({ kind: "ran", result: { ok: false } });
     expect(fakeRedis.del).toHaveBeenCalledWith(KEY);
@@ -61,15 +74,25 @@ describe("runStripeEventOnce", () => {
     const boom = new Error("boom");
 
     await expect(
-      runStripeEventOnce({ eventId: "evt_1", work: async () => Promise.reject(boom), log }),
+      runStripeEventOnce({
+        eventId: "evt_1",
+        work: async () => Promise.reject(boom),
+        log,
+      }),
     ).rejects.toBe(boom);
     expect(fakeRedis.del).toHaveBeenCalledWith(KEY);
   });
 
   it("still answers ran when the done write fails after success", async () => {
-    fakeRedis.set.mockResolvedValueOnce("OK").mockRejectedValueOnce(new Error("redis down"));
+    fakeRedis.set
+      .mockResolvedValueOnce("OK")
+      .mockRejectedValueOnce(new Error("redis down"));
 
-    const out = await runStripeEventOnce({ eventId: "evt_1", work: async () => ({ ok: true }), log });
+    const out = await runStripeEventOnce({
+      eventId: "evt_1",
+      work: async () => ({ ok: true }),
+      log,
+    });
 
     expect(out).toEqual({ kind: "ran", result: { ok: true } });
     expect(log.warn).toHaveBeenCalled();

@@ -1,6 +1,7 @@
+import type { Event } from "@sentry/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
-import { refundAbandonedGenerations } from "@/lib/generation";
+import { refundAbandonedGenerations } from "@/lib/generation/lifecycle";
 import { logger } from "@/lib/logger";
 
 vi.unmock("@/lib/db");
@@ -10,19 +11,25 @@ vi.mock("vinext/server/fetch-handler", () => ({
   default: { fetch: vinextFetch },
 }));
 
-vi.mock("@/lib/generation", () => ({ refundAbandonedGenerations: vi.fn() }));
+vi.mock("@/lib/generation/lifecycle", () => ({
+  refundAbandonedGenerations: vi.fn(),
+}));
 
-const sentEvents = vi.hoisted((): Record<string, any>[] => []);
+const sentEvents = vi.hoisted((): Event[] => []);
 vi.mock("@/lib/error-tracking", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/error-tracking")>();
   return {
     ...actual,
     ERROR_TRACKING: {
-      ...actual.errorTrackingSettings({ environment: "production", release: undefined }),
+      ...actual.errorTrackingSettings({
+        environment: "production",
+        release: undefined,
+      }),
       dsn: "https://public@errors.example.test/1",
       transport: () => ({
-        send: async ([, items]: [unknown, [{ type: string }, Record<string, any>][]]) => {
-          for (const [header, payload] of items) if (header.type === "event") sentEvents.push(payload);
+        send: async ([, items]: [unknown, [{ type: string }, Event][]]) => {
+          for (const [header, payload] of items)
+            if (header.type === "event") sentEvents.push(payload);
           return { statusCode: 200 };
         },
         flush: async () => true,
@@ -35,6 +42,8 @@ import { onRequestError } from "@/instrumentation";
 import worker from "./index";
 
 const ctx = { waitUntil: () => {} };
+const exceptionValue = (event: Event | undefined) =>
+  event?.exception?.values?.[0]?.value;
 const cron = { cron: "*/5 * * * *", scheduledTime: Date.now() };
 
 function collectingCtx() {
@@ -98,7 +107,9 @@ describe("Worker entry", () => {
       throw new Error("boom");
     });
 
-    await expect(request("/api/webhooks/stripe", "POST")).rejects.toThrow("boom");
+    await expect(request("/api/webhooks/stripe", "POST")).rejects.toThrow(
+      "boom",
+    );
     await expect(request("/upload.json", "POST")).rejects.toThrow("boom");
   });
 
@@ -119,7 +130,11 @@ describe("Worker Cron Trigger", () => {
       database = db.$client.options.database;
       return 0;
     });
-    const env = { HYPERDRIVE: { connectionString: "postgres://nobody@127.0.0.1:1/via_hyperdrive" } };
+    const env = {
+      HYPERDRIVE: {
+        connectionString: "postgres://nobody@127.0.0.1:1/via_hyperdrive",
+      },
+    };
 
     await worker.scheduled(cron, env, ctx);
 
@@ -145,56 +160,95 @@ describe("Error tracking", () => {
     ).rejects.toThrow("page exploded");
     await settled();
 
-    expect(sentEvents.map((e) => e.exception.values[0].value)).toEqual(["page exploded"]);
+    expect(sentEvents.map(exceptionValue)).toEqual(["page exploded"]);
   });
 
   it("reports a route error that vinext answers with a 500 itself", async () => {
     vinextFetch.mockImplementation(async (request: Request) => {
       await onRequestError(
         Object.assign(new Error("route exploded"), { digest: "123" }),
-        { path: new URL(request.url).pathname, method: request.method, headers: {} },
-        { routerKind: "App Router", routePath: "/api/checkout", routeType: "route", revalidateReason: undefined, renderSource: "react-server-components" },
+        {
+          path: new URL(request.url).pathname,
+          method: request.method,
+          headers: {},
+        },
+        {
+          routerKind: "App Router",
+          routePath: "/api/checkout",
+          routeType: "route",
+          revalidateReason: undefined,
+          renderSource: "react-server-components",
+        },
       );
       return new Response(null, { status: 500 });
     });
     const { ctx, settled } = collectingCtx();
 
-    const response = await worker.fetch(new Request("https://example.test/api/checkout", { method: "POST" }), {}, ctx);
+    const response = await worker.fetch(
+      new Request("https://example.test/api/checkout", { method: "POST" }),
+      {},
+      ctx,
+    );
     await settled();
 
     expect(response.status).toBe(500);
     expect(sentEvents).toHaveLength(1);
-    expect(sentEvents[0].exception.values[0].value).toBe("route exploded");
-    expect(sentEvents[0].tags).toMatchObject({ routePath: "/api/checkout", routeType: "route", digest: "123" });
+    expect(exceptionValue(sentEvents[0])).toBe("route exploded");
+    expect(sentEvents[0]?.tags).toMatchObject({
+      routePath: "/api/checkout",
+      routeType: "route",
+      digest: "123",
+    });
   });
 
   it("reports an error a route catches and logs", async () => {
     vinextFetch.mockImplementation(async () => {
-      logger.child({ action: "checkout" }).error({ err: new Error("stripe down for a@b.co") }, "checkout failed");
+      logger
+        .child({ action: "checkout" })
+        .error({ err: new Error("stripe down for a@b.co") }, "checkout failed");
       return new Response(null, { status: 500 });
     });
     const { ctx, settled } = collectingCtx();
 
-    await worker.fetch(new Request("https://example.test/api/checkout?session=x", { method: "POST" }), {}, ctx);
+    await worker.fetch(
+      new Request("https://example.test/api/checkout?session=x", {
+        method: "POST",
+      }),
+      {},
+      ctx,
+    );
     await settled();
 
     expect(sentEvents).toHaveLength(1);
-    expect(sentEvents[0].exception.values[0].value).toBe("stripe down for [email]");
-    expect(sentEvents[0].tags).toMatchObject({ log: "checkout failed" });
-    expect(sentEvents[0].request).toEqual({ method: "POST", url: "https://example.test/api/checkout" });
-    expect(sentEvents[0].user).toBeUndefined();
+    expect(exceptionValue(sentEvents[0])).toBe("stripe down for [email]");
+    expect(sentEvents[0]?.tags).toMatchObject({ log: "checkout failed" });
+    expect(sentEvents[0]?.request).toEqual({
+      method: "POST",
+      url: "https://example.test/api/checkout",
+    });
+    expect(sentEvents[0]?.user).toBeUndefined();
   });
 
   it("reports a failing Cron Trigger run", async () => {
-    vi.mocked(refundAbandonedGenerations).mockRejectedValue(new Error("database unreachable"));
+    vi.mocked(refundAbandonedGenerations).mockRejectedValue(
+      new Error("database unreachable"),
+    );
     const { ctx, settled } = collectingCtx();
-    const env = { HYPERDRIVE: { connectionString: "postgres://nobody@127.0.0.1:1/via_hyperdrive" } };
+    const env = {
+      HYPERDRIVE: {
+        connectionString: "postgres://nobody@127.0.0.1:1/via_hyperdrive",
+      },
+    };
 
-    await expect(worker.scheduled(cron, env, ctx)).rejects.toThrow("database unreachable");
+    await expect(worker.scheduled(cron, env, ctx)).rejects.toThrow(
+      "database unreachable",
+    );
     await settled();
 
-    expect(sentEvents.map((e) => e.exception.values[0].value)).toEqual(["database unreachable"]);
-    expect(sentEvents[0].exception.values[0].mechanism.type).toBe("auto.faas.cloudflare.scheduled");
+    expect(sentEvents.map(exceptionValue)).toEqual(["database unreachable"]);
+    expect(sentEvents[0]?.exception?.values?.[0]?.mechanism?.type).toBe(
+      "auto.faas.cloudflare.scheduled",
+    );
   });
 
   it("does not report a missing file it answers with a 404", async () => {
@@ -203,7 +257,11 @@ describe("Error tracking", () => {
     });
     const { ctx, settled } = collectingCtx();
 
-    const response = await worker.fetch(new Request("https://example.test/favicon.ico"), {}, ctx);
+    const response = await worker.fetch(
+      new Request("https://example.test/favicon.ico"),
+      {},
+      ctx,
+    );
     await settled();
 
     expect(response.status).toBe(404);

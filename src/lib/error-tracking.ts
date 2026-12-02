@@ -25,29 +25,35 @@ type ErrorTrackingOptions = Pick<
   | "beforeSend"
 >;
 
-type ErrorTrackingSettings = { enabled: false } | ({ enabled: true } & ErrorTrackingOptions);
+type ErrorTrackingSettings =
+  | { enabled: false }
+  | ({ enabled: true } & ErrorTrackingOptions);
 
-/** Replaces image data URLs, emails, bearer tokens, JWTs and API keys in a string. */
 export function redact(text: string): string {
-  return REDACTIONS.reduce((out, [pattern, replacement]) => out.replace(pattern, replacement), text);
+  return REDACTIONS.reduce(
+    (out, [pattern, replacement]) => out.replace(pattern, replacement),
+    text,
+  );
 }
 
 function stripQuery(url: string): string {
   return redact(url.split(/[?#]/, 1)[0] ?? "");
 }
 
-/** Drops request breadcrumbs for `data:` URLs and strips query strings and secrets from the rest. */
 export function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb | null {
   const url: unknown = breadcrumb.data?.url;
   if (typeof url === "string" && url.startsWith("data:")) return null;
   return {
     ...breadcrumb,
-    ...(breadcrumb.message !== undefined && { message: redact(breadcrumb.message) }),
-    ...(typeof url === "string" && { data: { ...breadcrumb.data, url: stripQuery(url) } }),
+    ...(breadcrumb.message !== undefined && {
+      message: redact(breadcrumb.message),
+    }),
+    ...(typeof url === "string" && {
+      data: { ...breadcrumb.data, url: stripQuery(url) },
+    }),
   };
 }
 
-/** Keeps only the error, its stack and the request path: no user, cookies, headers, bodies or query strings. */
 export function scrubEvent(event: ErrorEvent): ErrorEvent {
   const { request } = event;
   return {
@@ -71,15 +77,13 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
       },
     }),
     ...(event.breadcrumbs && {
-      breadcrumbs: event.breadcrumbs.flatMap((crumb) => scrubBreadcrumb(crumb) ?? []),
+      breadcrumbs: event.breadcrumbs.flatMap(
+        (crumb) => scrubBreadcrumb(crumb) ?? [],
+      ),
     }),
   };
 }
 
-/**
- * Reads the build's error tracking env. Off unless `environment` is "production" or "development".
- * SDK v11 replaced `sendDefaultPii` with `dataCollection`, whose defaults collect personal data.
- */
 export function errorTrackingSettings({
   environment,
   release,

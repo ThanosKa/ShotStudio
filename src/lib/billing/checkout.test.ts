@@ -5,8 +5,18 @@ import { db } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { transactions, users } from "@/lib/db/schema";
 import { sendCreditsPurchasedEmail } from "@/lib/emails/credits-purchased";
-import { stripe } from "@/lib/stripe";
 import { createCheckoutSession, runCheckoutFulfillment } from "./checkout";
+
+const createSession = vi.hoisted(() =>
+  vi.fn<
+    (
+      params: Stripe.Checkout.SessionCreateParams,
+    ) => Promise<{ id: string; url: string }>
+  >(async () => ({
+    id: "cs_new_1",
+    url: "https://checkout.stripe.test/c/cs_new_1",
+  })),
+);
 
 vi.mock("@/lib/stripe", () => ({
   stripe: {
@@ -15,14 +25,7 @@ vi.mock("@/lib/stripe", () => ({
         latest_charge: { receipt_url: "https://stripe.test/receipt/x" },
       })),
     },
-    checkout: {
-      sessions: {
-        create: vi.fn(async () => ({
-          id: "cs_new_1",
-          url: "https://checkout.stripe.test/c/cs_new_1",
-        })),
-      },
-    },
+    checkout: { sessions: { create: createSession } },
   },
 }));
 
@@ -67,22 +70,22 @@ describe("runCheckoutFulfillment", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_buy"));
-    expect(u.credits).toBe(5);
+    expect(u?.credits).toBe(5);
 
     const txs = await db
       .select()
       .from(transactions)
       .where(eq(transactions.userId, "u_buy"));
     expect(txs).toHaveLength(1);
-    expect(txs[0].type).toBe("purchase");
-    expect(txs[0].stripePaymentId).toBe("cs_test_123");
+    expect(txs[0]?.type).toBe("purchase");
+    expect(txs[0]?.stripePaymentId).toBe("cs_test_123");
 
     expect(vi.mocked(sendCreditsPurchasedEmail)).toHaveBeenCalledTimes(1);
-    const arg = vi.mocked(sendCreditsPurchasedEmail).mock.calls[0][0];
-    expect(arg.stripeEventId).toBe("evt_1");
-    expect(arg.to).toBe("buyer@test");
-    expect(arg.creditsAdded).toBe(5);
-    expect(arg.newBalance).toBe(5);
+    const arg = vi.mocked(sendCreditsPurchasedEmail).mock.calls[0]?.[0];
+    expect(arg?.stripeEventId).toBe("evt_1");
+    expect(arg?.to).toBe("buyer@test");
+    expect(arg?.creditsAdded).toBe(5);
+    expect(arg?.newBalance).toBe(5);
   });
 
   test("already_granted: a replayed session grants nothing and sends no second email", async () => {
@@ -90,7 +93,10 @@ describe("runCheckoutFulfillment", () => {
     await runCheckoutFulfillment({ session: sessionFor(), eventId: "evt_1" });
     vi.mocked(sendCreditsPurchasedEmail).mockClear();
 
-    const outcome = await runCheckoutFulfillment({ session: sessionFor(), eventId: "evt_1" });
+    const outcome = await runCheckoutFulfillment({
+      session: sessionFor(),
+      eventId: "evt_1",
+    });
 
     expect(outcome.kind).toBe("already_granted");
     expect(vi.mocked(sendCreditsPurchasedEmail)).not.toHaveBeenCalled();
@@ -98,7 +104,7 @@ describe("runCheckoutFulfillment", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_buy"));
-    expect(u.credits).toBe(5);
+    expect(u?.credits).toBe(5);
   });
 
   test("unknown_pack: no grant, no email", async () => {
@@ -119,7 +125,7 @@ describe("runCheckoutFulfillment", () => {
       .select({ credits: users.credits })
       .from(users)
       .where(eq(users.id, "u_pkg"));
-    expect(u.credits).toBe(0);
+    expect(u?.credits).toBe(0);
 
     const txs = await db
       .select()
@@ -171,7 +177,7 @@ describe("runCheckoutFulfillment", () => {
 
 describe("createCheckoutSession", () => {
   test("ok: builds Stripe session with userId metadata, returns checkout url", async () => {
-    vi.mocked(stripe.checkout.sessions.create).mockClear();
+    createSession.mockClear();
 
     const outcome = await createCheckoutSession({
       userId: "u_pay",
@@ -183,20 +189,23 @@ describe("createCheckoutSession", () => {
     if (outcome.kind !== "ok") return;
     expect(outcome.checkoutUrl).toBe("https://checkout.stripe.test/c/cs_new_1");
 
-    expect(vi.mocked(stripe.checkout.sessions.create)).toHaveBeenCalledTimes(1);
-    const arg = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!;
-    expect(arg.mode).toBe("payment");
-    expect(arg.client_reference_id).toBe("u_pay");
-    expect(arg.customer_email).toBe("u_pay@test");
-    expect(arg.metadata).toMatchObject({ userId: "u_pay", packageId: "growth" });
-    expect(arg.line_items?.[0]).toMatchObject({
+    expect(createSession).toHaveBeenCalledTimes(1);
+    const arg = createSession.mock.calls[0]?.[0];
+    expect(arg?.mode).toBe("payment");
+    expect(arg?.client_reference_id).toBe("u_pay");
+    expect(arg?.customer_email).toBe("u_pay@test");
+    expect(arg?.metadata).toMatchObject({
+      userId: "u_pay",
+      packageId: "growth",
+    });
+    expect(arg?.line_items?.[0]).toMatchObject({
       price: "price_test_growth",
       quantity: 1,
     });
   });
 
   test("unknown_pack: no Stripe call", async () => {
-    vi.mocked(stripe.checkout.sessions.create).mockClear();
+    createSession.mockClear();
 
     const outcome = await createCheckoutSession({
       userId: "u_pay",
@@ -205,14 +214,17 @@ describe("createCheckoutSession", () => {
     });
 
     expect(outcome).toEqual({ kind: "unknown_pack", packageId: "enterprise" });
-    expect(vi.mocked(stripe.checkout.sessions.create)).not.toHaveBeenCalled();
+    expect(createSession).not.toHaveBeenCalled();
   });
 });
 
 describe("runCheckoutFulfillment and the User Email", () => {
   function paidWith(email: string) {
     return sessionFor({
-      customer_details: { email, name: "John Doe" } as Stripe.Checkout.Session["customer_details"],
+      customer_details: {
+        email,
+        name: "John Doe",
+      } as Stripe.Checkout.Session["customer_details"],
     });
   }
 
@@ -233,13 +245,17 @@ describe("runCheckoutFulfillment and the User Email", () => {
       eventId: "evt_other_email",
     });
 
-    expect(outcome).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(outcome).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "a@test", credits: 5 });
 
     expect(vi.mocked(sendCreditsPurchasedEmail)).toHaveBeenCalledTimes(1);
-    const arg = vi.mocked(sendCreditsPurchasedEmail).mock.calls[0][0];
-    expect(arg.to).toBe("b@test");
-    expect(arg.stripeEventId).toBe("evt_other_email");
+    const arg = vi.mocked(sendCreditsPurchasedEmail).mock.calls[0]?.[0];
+    expect(arg?.to).toBe("b@test");
+    expect(arg?.stripeEventId).toBe("evt_other_email");
   });
 
   test("an existing User who pays with another User's email gets the Credits and neither email changes", async () => {
@@ -251,7 +267,11 @@ describe("runCheckoutFulfillment and the User Email", () => {
       eventId: "evt_clash_existing",
     });
 
-    expect(outcome).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(outcome).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "a@test", credits: 5 });
     expect(await userRow("u_other")).toEqual({ email: "b@test", credits: 0 });
   });
@@ -262,7 +282,11 @@ describe("runCheckoutFulfillment and the User Email", () => {
       eventId: "evt_new_row",
     });
 
-    expect(outcome).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(outcome).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "new@test", credits: 5 });
   });
 
@@ -288,9 +312,16 @@ describe("runCheckoutFulfillment and the User Email", () => {
     await runCheckoutFulfillment({ session, eventId: "evt_retry" });
 
     await ensureUser({ userId: "u_buy", email: "a@test" });
-    const retry = await runCheckoutFulfillment({ session, eventId: "evt_retry" });
+    const retry = await runCheckoutFulfillment({
+      session,
+      eventId: "evt_retry",
+    });
 
-    expect(retry).toMatchObject({ kind: "ok", creditsGranted: 5, newBalance: 5 });
+    expect(retry).toMatchObject({
+      kind: "ok",
+      creditsGranted: 5,
+      newBalance: 5,
+    });
     expect(await userRow("u_buy")).toEqual({ email: "a@test", credits: 5 });
     expect(await userRow("u_other")).toEqual({ email: "b@test", credits: 0 });
   });

@@ -1,5 +1,6 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { z } from "zod";
 
 const apiKey = process.env.OPENROUTER_API_KEY;
 if (!apiKey) {
@@ -8,10 +9,12 @@ if (!apiKey) {
 }
 
 const args = new Map<string, string>();
-for (let i = 2; i < process.argv.length; i++) {
-  const a = process.argv[i];
-  if (a.startsWith("--") && process.argv[i + 1] && !process.argv[i + 1].startsWith("--")) {
-    args.set(a.slice(2), process.argv[i + 1]);
+const argv = process.argv.slice(2);
+for (let i = 0; i < argv.length; i++) {
+  const a = argv[i];
+  const next = argv[i + 1];
+  if (a?.startsWith("--") && next && !next.startsWith("--")) {
+    args.set(a.slice(2), next);
     i++;
   }
 }
@@ -22,7 +25,9 @@ const model = args.get("model") || "openai/gpt-image-2.5-sunburst";
 const aspectRatio = args.get("aspect-ratio");
 
 if (!prompt || !output) {
-  console.error("Usage: tsx generate-shot.ts --prompt \"...\" --output path.png [--model id] [--aspect-ratio 9:16]");
+  console.error(
+    'Usage: tsx generate-shot.ts --prompt "..." --output path.png [--model id] [--aspect-ratio 9:16]',
+  );
   process.exit(1);
 }
 
@@ -34,6 +39,10 @@ console.error(`→ POST openrouter.ai/api/v1/images`);
 console.error(`  model: ${model}`);
 console.error(`  aspect: ${aspectRatio ?? "default"}`);
 console.error(`  prompt length: ${prompt.length} chars`);
+
+const imagesResponseSchema = z.object({
+  data: z.tuple([z.object({ b64_json: z.string() })], z.unknown()),
+});
 
 async function main() {
   const res = await fetch("https://openrouter.ai/api/v1/images", {
@@ -52,14 +61,8 @@ async function main() {
   }
 
   const json: unknown = await res.json();
-  const first =
-    typeof json === "object" && json !== null && "data" in json && Array.isArray(json.data)
-      ? json.data[0]
-      : undefined;
-  const base64 =
-    typeof first === "object" && first !== null && "b64_json" in first && typeof first.b64_json === "string"
-      ? first.b64_json
-      : undefined;
+  const parsed = imagesResponseSchema.safeParse(json);
+  const base64 = parsed.success ? parsed.data.data[0].b64_json : undefined;
   if (!base64) {
     console.error("No image returned.");
     console.error(JSON.stringify(json, null, 2).slice(0, 2000));
@@ -72,7 +75,9 @@ async function main() {
   writeFileSync(outputAbs, buffer);
 
   console.error(`✓ Saved ${buffer.length} bytes to ${outputAbs}`);
-  console.log(JSON.stringify({ model, output: outputAbs, bytes: buffer.length }, null, 2));
+  console.log(
+    JSON.stringify({ model, output: outputAbs, bytes: buffer.length }, null, 2),
+  );
 }
 
 main().catch((err) => {

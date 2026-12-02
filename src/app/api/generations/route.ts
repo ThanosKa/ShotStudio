@@ -1,6 +1,8 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
-import { runGeneration } from "@/lib/generation";
+import { DEFAULT_DEVICE, DEVICE_IDS } from "@/lib/generation/devices";
+import { runGeneration } from "@/lib/generation/lifecycle";
+import { DEFAULT_LANGUAGE, LANGUAGE_IDS } from "@/lib/generation/languages";
 import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 import { jsonError } from "@/lib/http";
 import { generationRateLimit } from "@/lib/ratelimit";
@@ -17,6 +19,10 @@ const Body = z.object({
   audience: audienceSchema,
   category: z.string().min(1),
   stylePreset: z.enum(STYLE_PRESET_IDS),
+  language: z
+    .enum(LANGUAGE_IDS, "Choose a supported language.")
+    .default(DEFAULT_LANGUAGE),
+  device: z.enum(DEVICE_IDS, "Choose iPhone or iPad.").default(DEFAULT_DEVICE),
 });
 
 export async function POST(req: NextRequest) {
@@ -28,7 +34,10 @@ export async function POST(req: NextRequest) {
       try {
         formData = await req.formData();
       } catch {
-        return jsonError({ status: 400, error: "Expected multipart/form-data" });
+        return jsonError({
+          status: 400,
+          error: "Expected multipart/form-data",
+        });
       }
 
       const audienceRaw = formData.get("audience");
@@ -38,6 +47,8 @@ export async function POST(req: NextRequest) {
         audience: typeof audienceRaw === "string" ? audienceRaw : undefined,
         category: formData.get("category"),
         stylePreset: formData.get("stylePreset"),
+        language: formData.get("language") ?? undefined,
+        device: formData.get("device") ?? undefined,
       });
       if (!parsed.success) {
         return jsonError({
@@ -47,13 +58,24 @@ export async function POST(req: NextRequest) {
       }
       const input = parsed.data;
 
-      const screenshotFiles: File[] = [];
-      for (let i = 0; i < 3; i++) {
-        const f = formData.get(`screenshot_${i}`);
-        if (!(f instanceof File)) {
-          return jsonError({ status: 400, error: `Missing screenshot_${i}` });
-        }
-        screenshotFiles.push(f);
+      const [shot0, shot1, shot2] = [0, 1, 2].map((i) =>
+        formData.get(`screenshot_${i}`),
+      );
+      if (!(shot0 instanceof File)) {
+        return jsonError({ status: 400, error: "Missing screenshot_0" });
+      }
+      if (!(shot1 instanceof File)) {
+        return jsonError({ status: 400, error: "Missing screenshot_1" });
+      }
+      if (!(shot2 instanceof File)) {
+        return jsonError({ status: 400, error: "Missing screenshot_2" });
+      }
+      const appIcon = formData.get("app_icon");
+      if (!(appIcon instanceof File)) {
+        return jsonError({
+          status: 400,
+          error: "Please upload your app icon.",
+        });
       }
 
       const startedAt = Date.now();
@@ -64,7 +86,10 @@ export async function POST(req: NextRequest) {
         audience: input.audience,
         category: input.category,
         stylePreset: input.stylePreset,
-        screenshots: [screenshotFiles[0], screenshotFiles[1], screenshotFiles[2]],
+        language: input.language,
+        device: input.device,
+        screenshots: [shot0, shot1, shot2],
+        appIcon,
       });
       const durationMs = Date.now() - startedAt;
 
@@ -83,19 +108,25 @@ export async function POST(req: NextRequest) {
         case "insufficient_credits":
           return jsonError({
             status: 402,
-            error: "You don't have enough credits. Please buy a pack to continue.",
+            error:
+              "You don't have enough credits. Please buy a pack to continue.",
           });
         case "user_not_ready":
           log.warn("user not ready at debit");
           return jsonError({
             status: 409,
-            error: "We're setting up your account. Please try again in a few seconds.",
+            error:
+              "We're setting up your account. Please try again in a few seconds.",
           });
         case "failed_and_refunded":
-          log.error({ reason: outcome.reason, durationMs }, "generation failed");
+          log.error(
+            { reason: outcome.reason, durationMs },
+            "generation failed",
+          );
           return jsonError({
             status: 502,
-            error: "Couldn't generate your screenshots. Your credit was refunded — please try again.",
+            error:
+              "Couldn't generate your screenshots. Your credit was refunded — please try again.",
           });
       }
     },

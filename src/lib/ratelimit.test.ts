@@ -8,7 +8,13 @@ vi.mock("@upstash/ratelimit", () => {
       return {};
     }
     async limit() {
-      return { success: true, limit: 20, remaining: 19, reset: 0, pending: analyticsWrite };
+      return {
+        success: true,
+        limit: 20,
+        remaining: 19,
+        reset: 0,
+        pending: analyticsWrite,
+      };
     }
   }
   return { Ratelimit };
@@ -22,6 +28,8 @@ describe("rate limiter on a Worker", () => {
     const result = await generationRateLimit.limit("u_1");
 
     expect(result.success).toBe(true);
-    expect(vi.mocked(keepRequestAliveUntil)).toHaveBeenCalledWith(analyticsWrite);
+    expect(vi.mocked(keepRequestAliveUntil)).toHaveBeenCalledWith(
+      analyticsWrite,
+    );
   });
 });

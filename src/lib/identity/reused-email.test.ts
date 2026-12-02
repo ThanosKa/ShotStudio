@@ -25,12 +25,18 @@ vi.mock("@clerk/nextjs/server", () => ({
 vi.mock("@clerk/nextjs/webhooks", () => ({ verifyWebhook: vi.fn() }));
 vi.mock("@/lib/emails/welcome", () => ({ sendWelcomeEmail: vi.fn() }));
 
-const lines = vi.hoisted(() => [] as { level: string; ctx: unknown; msg: unknown }[]);
+const lines = vi.hoisted(
+  () => [] as { level: string; ctx: unknown; msg: unknown }[],
+);
 vi.mock("@/lib/logger", () => {
   const make = (bindings: object): Record<string, unknown> => {
     const record = (level: string) => (ctx: unknown, msg?: unknown) => {
       const [own, text] = typeof ctx === "string" ? [{}, ctx] : [ctx, msg];
-      lines.push({ level, ctx: { ...bindings, ...(own as object) }, msg: text });
+      lines.push({
+        level,
+        ctx: { ...bindings, ...(own as object) },
+        msg: text,
+      });
     };
     return {
       info: record("info"),
@@ -47,24 +53,45 @@ const verify = vi.mocked(verifyWebhook);
 const welcome = vi.mocked(sendWelcomeEmail);
 
 const REUSED = "reused@example.com";
-const allowed = { limit: async () => ({ success: true, limit: 10, remaining: 9, reset: Date.now() + 60_000 }) };
+const allowed = {
+  limit: async () => ({
+    success: true,
+    limit: 10,
+    remaining: 9,
+    reset: Date.now() + 60_000,
+  }),
+};
 
 const notFound = () =>
   new ClerkAPIResponseError("Not Found", {
-    data: [{ code: "resource_not_found", message: "not found", long_message: "not found" }],
+    data: [
+      {
+        code: "resource_not_found",
+        message: "not found",
+        long_message: "not found",
+      },
+    ],
     status: 404,
   });
 
 function clerkAccount(id: string, ...emails: string[]) {
   return {
     id,
-    emailAddresses: emails.map((emailAddress, i) => ({ id: `idn_${i}`, emailAddress })),
+    emailAddresses: emails.map((emailAddress, i) => ({
+      id: `idn_${i}`,
+      emailAddress,
+    })),
     primaryEmailAddressId: emails.length > 0 ? "idn_0" : null,
   };
 }
 
 async function seedOldUser() {
-  await db.insert(users).values({ id: "u_old", email: REUSED, credits: 4, stripeCustomerId: "cus_old" });
+  await db.insert(users).values({
+    id: "u_old",
+    email: REUSED,
+    credits: 4,
+    stripeCustomerId: "cus_old",
+  });
   await db.insert(transactions).values([
     { userId: "u_old", type: "purchase", amount: 5, stripePaymentId: "cs_old" },
     { userId: "u_old", type: "usage", amount: -1 },
@@ -78,18 +105,25 @@ async function seedOldUser() {
   });
 }
 
-const rowOf = async (id: string) => (await db.select().from(users).where(eq(users.id, id)))[0];
-const transactionsOf = (id: string) => db.select().from(transactions).where(eq(transactions.userId, id));
-const generationsOf = (id: string) => db.select().from(generations).where(eq(generations.userId, id));
+const rowOf = async (id: string) =>
+  (await db.select().from(users).where(eq(users.id, id)))[0];
+const transactionsOf = (id: string) =>
+  db.select().from(transactions).where(eq(transactions.userId, id));
+const generationsOf = (id: string) =>
+  db.select().from(generations).where(eq(generations.userId, id));
 
 async function expectLedgerBalanced(id: string) {
   const row = await rowOf(id);
   const sum = (await transactionsOf(id)).reduce((n, t) => n + t.amount, 0);
-  expect(sum).toBe(row.credits);
+  expect(sum).toBe(row?.credits);
 }
 
 async function expectOldUserUntouched() {
-  expect(await rowOf("u_old")).toMatchObject({ email: REUSED, credits: 4, stripeCustomerId: "cus_old" });
+  expect(await rowOf("u_old")).toMatchObject({
+    email: REUSED,
+    credits: 4,
+    stripeCustomerId: "cus_old",
+  });
   expect(await transactionsOf("u_old")).toHaveLength(2);
   expect(await generationsOf("u_old")).toHaveLength(1);
 }
@@ -106,19 +140,28 @@ async function expectOldUserAnonymized() {
 }
 
 async function expectNewUserFresh() {
-  expect(await rowOf("u_new")).toMatchObject({ email: REUSED, credits: 0, stripeCustomerId: null });
+  expect(await rowOf("u_new")).toMatchObject({
+    email: REUSED,
+    credits: 0,
+    stripeCustomerId: null,
+  });
   expect(await transactionsOf("u_new")).toEqual([]);
   expect(await generationsOf("u_new")).toEqual([]);
   await expectLedgerBalanced("u_new");
 }
 
-const releaseLines = () => lines.filter((l) => l.msg === "email released from another user");
+const releaseLines = () =>
+  lines.filter((l) => l.msg === "email released from another user");
 
 async function signedInRequest() {
   clerk.auth.mockResolvedValue({ userId: "u_new" });
   clerk.currentUser.mockResolvedValue(clerkAccount("u_new", REUSED));
   try {
-    return await withAuthenticatedUser({ action: "t", rateLimit: allowed, handler: async () => new Response("ok") });
+    return await withAuthenticatedUser({
+      action: "t",
+      rateLimit: allowed,
+      handler: async () => new Response("ok"),
+    });
   } catch {
     return new Response("Internal Server Error", { status: 500 });
   }
@@ -135,7 +178,12 @@ async function deliver(type: "user.created" | "user.updated") {
     },
   } as never);
   const { POST } = await import("@/app/api/webhooks/clerk/route");
-  return POST(new NextRequest("https://example.test/api/webhooks/clerk", { method: "POST", body: "{}" }));
+  return POST(
+    new NextRequest("https://example.test/api/webhooks/clerk", {
+      method: "POST",
+      body: "{}",
+    }),
+  );
 }
 
 beforeEach(async () => {
@@ -170,7 +218,11 @@ describe("a reused email held by a User whose Clerk account is deleted", () => {
     await expectNewUserFresh();
     await expectOldUserAnonymized();
     expect(welcome).toHaveBeenCalledTimes(1);
-    expect(welcome).toHaveBeenCalledWith({ to: REUSED, userId: "u_new", firstName: "Ada" });
+    expect(welcome).toHaveBeenCalledWith({
+      to: REUSED,
+      userId: "u_new",
+      firstName: "Ada",
+    });
   });
 
   it("is released on a Clerk user.updated event", async () => {
@@ -187,7 +239,11 @@ describe("a reused email held by a User whose Clerk account is deleted", () => {
     expect(releaseLines()).toHaveLength(1);
     expect(releaseLines()[0]).toMatchObject({
       level: "info",
-      ctx: { userId: "u_new", releasedFromUserId: "u_old", reason: "clerk_user_not_found" },
+      ctx: {
+        userId: "u_new",
+        releasedFromUserId: "u_old",
+        reason: "clerk_user_not_found",
+      },
     });
     expect(JSON.stringify(lines)).not.toContain("@example.com");
   });
@@ -210,7 +266,7 @@ describe("a reused email held by a live Clerk account that no longer lists it", 
     });
     expect(await transactionsOf("u_old")).toHaveLength(2);
     expect(releaseLines()).toHaveLength(1);
-    expect(releaseLines()[0].ctx).toMatchObject({
+    expect(releaseLines()[0]?.ctx).toMatchObject({
       userId: "u_new",
       releasedFromUserId: "u_old",
       reason: "email_no_longer_on_clerk_user",
@@ -221,7 +277,9 @@ describe("a reused email held by a live Clerk account that no longer lists it", 
 
 describe("nothing is released", () => {
   it("when the older row's Clerk account still owns the address", async () => {
-    clerk.getUser.mockResolvedValue(clerkAccount("u_old", "other@example.com", REUSED));
+    clerk.getUser.mockResolvedValue(
+      clerkAccount("u_old", "other@example.com", REUSED),
+    );
 
     expect((await signedInRequest()).status).toBe(500);
     expect((await deliver("user.created")).status).toBe(500);

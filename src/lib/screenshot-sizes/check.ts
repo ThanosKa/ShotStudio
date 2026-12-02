@@ -124,12 +124,26 @@ export function checkGooglePlay(image: ImageFacts): GooglePlayResult {
   };
 }
 
-function isPromoEligible({ width, height }: { width: number; height: number }): boolean {
+function isPromoEligible({
+  width,
+  height,
+}: {
+  width: number;
+  height: number;
+}): boolean {
   const { portrait, landscape } = GOOGLE_PLAY_RULES.promo;
   if (height > width) {
-    return width * 16 === height * 9 && width >= portrait.width && height >= portrait.height;
+    return (
+      width * 16 === height * 9 &&
+      width >= portrait.width &&
+      height >= portrait.height
+    );
   }
-  return width * 9 === height * 16 && width >= landscape.width && height >= landscape.height;
+  return (
+    width * 9 === height * 16 &&
+    width >= landscape.width &&
+    height >= landscape.height
+  );
 }
 
 export function checkImage(image: ImageFacts): CheckResult {
@@ -150,12 +164,6 @@ export type ResizePlan = {
   upscaled: boolean;
 };
 
-/**
- * Where to draw a source image on a target-size canvas. Never distorts: the
- * source keeps its aspect ratio and is either padded (contain) or cropped
- * (cover). Draw rectangles are rounded to whole pixels and clamped so the
- * result always fills exactly the target size.
- */
 export function planResize({
   source,
   target,
@@ -175,7 +183,8 @@ export function planResize({
   }
   const scaleX = target.width / source.width;
   const scaleY = target.height / source.height;
-  const scale = mode === "contain" ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
+  const scale =
+    mode === "contain" ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
   const drawWidth = Math.round(source.width * scale);
   const drawHeight = Math.round(source.height * scale);
   const sourceRatio = source.width / source.height;
@@ -202,14 +211,22 @@ export function nearestAppleSizes({
 }): AppleSize[] {
   const ratio = image.width / image.height;
   const wantsPortrait = image.height >= image.width;
-  return APPLE_SIZES.filter((s) => (s.orientation === "portrait") === wantsPortrait)
+  return APPLE_SIZES.filter(
+    (s) => (s.orientation === "portrait") === wantsPortrait,
+  )
     .map((s) => ({ s, diff: Math.abs(s.width / s.height / ratio - 1) }))
     .sort((a, b) => a.diff - b.diff || b.s.width - a.s.width)
     .slice(0, limit)
     .map((x) => x.s);
 }
 
-export function sizeId({ width, height }: { width: number; height: number }): string {
+export function sizeId({
+  width,
+  height,
+}: {
+  width: number;
+  height: number;
+}): string {
   return `${width}x${height}`;
 }
 
@@ -233,13 +250,15 @@ export function resizeTargets(): ResizeTarget[] {
       byId.set(id, { size, labels: [label] });
     }
   }
-  const apple: ResizeTarget[] = [...byId.entries()].map(([id, { size, labels }]) => ({
-    id: `apple-${id}`,
-    label: `${size.width}×${size.height} ${size.orientation} · App Store · ${labels.join(", ")}`,
-    width: size.width,
-    height: size.height,
-    store: "app-store",
-  }));
+  const apple: ResizeTarget[] = [...byId.entries()].map(
+    ([id, { size, labels }]) => ({
+      id: `apple-${id}`,
+      label: `${size.width}×${size.height} ${size.orientation} · App Store · ${labels.join(", ")}`,
+      width: size.width,
+      height: size.height,
+      store: "app-store",
+    }),
+  );
   const { portrait, landscape } = GOOGLE_PLAY_RULES.promo;
   const google: ResizeTarget[] = [
     {

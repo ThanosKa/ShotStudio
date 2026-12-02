@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "ShotStudio",
     title: "ShotStudio — App Store screenshots in under a minute",
     description:
-      "Three raw screenshots in, three polished App Store shots out. One-time pay, never stored.",
+      "Your icon and three raw screenshots in, a brand image and three polished App Store shots out. One-time pay, never stored.",
     url: APP_URL,
     locale: "en_US",
     images: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ShotStudio — App Store screenshots in under a minute",
     description:
-      "Three raw screenshots in, three polished App Store shots out. One-time pay, never stored.",
+      "Your icon and three raw screenshots in, a brand image and three polished App Store shots out. One-time pay, never stored.",
     images: ["/og-default.png"],
   },
   robots: {

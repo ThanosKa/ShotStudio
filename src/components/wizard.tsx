@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -17,15 +17,36 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  DEFAULT_DEVICE,
+  DEVICE_IDS,
+  DEVICES,
+  type DeviceId,
+} from "@/lib/generation/devices";
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_IDS,
+  LANGUAGES,
+  type LanguageId,
+} from "@/lib/generation/languages";
+import {
   CATEGORY_DEFAULT_PRESET,
   STYLE_PRESETS,
   formatCategory,
   type StylePresetId,
 } from "@/lib/generation/presets";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
+import { useMountEffect } from "@/hooks/use-mount-effect";
 import { ResultPanel } from "@/components/result-panel";
 import { WizardStepper, WIZARD_STEPS } from "@/components/wizard-stepper";
 import { parseApiError } from "@/lib/http";
+import { checkAppIcon } from "@/lib/image/app-icon";
 import { compressImage } from "@/lib/image/compress";
 import { cn } from "@/lib/utils";
 import {
@@ -38,11 +59,18 @@ const generationResponseSchema = z.object({
   imageUrls: z.array(z.string()).optional(),
 });
 
+const GENERATION_FAILED =
+  "Couldn't generate your screenshots. Please try again.";
+
 const CATEGORIES = Object.keys(CATEGORY_DEFAULT_PRESET);
 
 const LAST_STEP = WIZARD_STEPS.length - 1;
 
-const SHOT_LABELS = ["Hero feature", "Differentiator", "Another feature"] as const;
+const SHOT_LABELS = [
+  "Hero feature",
+  "Differentiator",
+  "Another feature",
+] as const;
 
 type Status = "idle" | "submitting" | "done" | "error";
 type Step = number;
@@ -59,6 +87,58 @@ const EMPTY_SHOT: ShotState = {
   compressing: false,
 };
 
+async function requestGeneration({
+  appName,
+  pitch,
+  audience,
+  category,
+  stylePreset,
+  language,
+  device,
+  shots,
+  icon,
+}: {
+  appName: string;
+  pitch: string;
+  audience: string;
+  category: string;
+  stylePreset: string;
+  language: LanguageId;
+  device: DeviceId;
+  shots: ShotState[];
+  icon: ShotState;
+}): Promise<{ imageUrls: string[] } | { error: string }> {
+  try {
+    const fd = new FormData();
+    fd.append("appName", appName.trim());
+    fd.append("pitch", pitch.trim());
+    if (audience.trim()) fd.append("audience", audience.trim());
+    fd.append("category", category);
+    fd.append("stylePreset", stylePreset);
+    fd.append("language", language);
+    fd.append("device", device);
+    shots.forEach((s, i) => {
+      if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
+    });
+    if (icon.file) fd.append("app_icon", icon.file, icon.file.name);
+    const res = await fetch("/api/generations", {
+      method: "POST",
+      body: fd,
+    });
+    const data: unknown = await res.json().catch(() => null);
+    if (!res.ok || !data || typeof data !== "object") {
+      return { error: parseApiError({ data, fallback: GENERATION_FAILED }) };
+    }
+    const ok = generationResponseSchema.safeParse(data);
+    if (!ok.success || !ok.data.imageUrls?.length) {
+      return { error: GENERATION_FAILED };
+    }
+    return { imageUrls: ok.data.imageUrls };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : GENERATION_FAILED };
+  }
+}
+
 export function Wizard() {
   const router = useRouter();
   const [step, setStep] = useState<Step>(0);
@@ -66,35 +146,29 @@ export function Wizard() {
   const [pitch, setPitch] = useState("");
   const [audience, setAudience] = useState("");
   const [category, setCategory] = useState<string>("");
+  const [language, setLanguage] = useState<LanguageId>(DEFAULT_LANGUAGE);
+  const [device, setDevice] = useState<DeviceId>(DEFAULT_DEVICE);
   const [shots, setShots] = useState<ShotState[]>([
     EMPTY_SHOT,
     EMPTY_SHOT,
     EMPTY_SHOT,
   ]);
+  const [icon, setIcon] = useState<ShotState>(EMPTY_SHOT);
   const [preset, setPreset] = useState<StylePresetId | "">("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [images, setImages] = useState<string[] | null>(null);
 
-  const effectivePreset =
-    preset || (category ? CATEGORY_DEFAULT_PRESET[category] : "");
+  const effectivePreset = preset || (CATEGORY_DEFAULT_PRESET[category] ?? "");
   const pitchChars = pitch.trim().length;
   const audienceChars = audience.trim().length;
 
-  const shotsRef = useRef(shots);
+  const previewUrls = useRef(new Set<string>());
 
-  useEffect(() => {
-    shotsRef.current = shots;
-  }, [shots]);
-
-  useEffect(() => {
-    return () => {
-      for (const s of shotsRef.current) {
-        if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
-      }
-    };
-  }, []);
+  useMountEffect(() => () => {
+    for (const url of previewUrls.current) URL.revokeObjectURL(url);
+  });
 
   function updateShot({
     idx,
@@ -117,6 +191,7 @@ export function Wizard() {
     try {
       const compressed = await compressImage(raw);
       const url = URL.createObjectURL(compressed);
+      previewUrls.current.add(url);
       updateShot({
         idx,
         updater: () => ({
@@ -145,6 +220,32 @@ export function Wizard() {
     void compressIntoSlot({ idx, raw: file });
   }
 
+  async function setIconFile(raw: File | null) {
+    setIcon((s) => {
+      if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
+      return raw
+        ? { file: null, previewUrl: null, compressing: true }
+        : EMPTY_SHOT;
+    });
+    if (!raw) return;
+    try {
+      const problem = await checkAppIcon(raw);
+      if (problem) {
+        setIcon(EMPTY_SHOT);
+        setError(problem);
+        return;
+      }
+      const compressed = await compressImage(raw);
+      const url = URL.createObjectURL(compressed);
+      previewUrls.current.add(url);
+      setIcon({ file: compressed, previewUrl: url, compressing: false });
+      setError(null);
+    } catch {
+      setIcon(EMPTY_SHOT);
+      setError("Couldn't process that image. Please try a PNG or JPEG file.");
+    }
+  }
+
   function fillEmptySlots(files: File[]) {
     const emptyIndices: number[] = [];
     shots.forEach((s, i) => {
@@ -152,7 +253,8 @@ export function Wizard() {
     });
     const used = files.slice(0, emptyIndices.length);
     used.forEach((f, j) => {
-      void compressIntoSlot({ idx: emptyIndices[j], raw: f });
+      const idx = emptyIndices[j];
+      if (idx !== undefined) void compressIntoSlot({ idx, raw: f });
     });
     if (used.length === 0) {
       setNotice(
@@ -180,10 +282,13 @@ export function Wizard() {
       return null;
     }
     if (s === 1) {
-      for (let i = 0; i < 3; i++) {
-        if (shots[i].compressing) return `Screenshot ${i + 1} is processing. Please wait.`;
-        if (!shots[i].file) return `Please upload screenshot ${i + 1}.`;
+      for (const [i, shot] of shots.entries()) {
+        if (shot.compressing)
+          return `Screenshot ${i + 1} is processing. Please wait.`;
+        if (!shot.file) return `Please upload screenshot ${i + 1}.`;
       }
+      if (icon.compressing) return "Your app icon is processing. Please wait.";
+      if (!icon.file) return "Please upload your app icon.";
       return null;
     }
     if (s === 2) {
@@ -221,44 +326,25 @@ export function Wizard() {
       }
     }
     setStatus("submitting");
-    try {
-      const fd = new FormData();
-      fd.append("appName", appName.trim());
-      fd.append("pitch", pitch.trim());
-      if (audience.trim()) fd.append("audience", audience.trim());
-      fd.append("category", category);
-      fd.append("stylePreset", effectivePreset);
-      shots.forEach((s, i) => {
-        if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
-      });
-      const res = await fetch("/api/generations", {
-        method: "POST",
-        body: fd,
-      });
-      const data: unknown = await res.json().catch(() => null);
-      if (!res.ok || !data || typeof data !== "object") {
-        throw new Error(
-          parseApiError({
-            data,
-            fallback: "Couldn't generate your screenshots. Please try again.",
-          }),
-        );
-      }
-      const ok = generationResponseSchema.safeParse(data);
-      if (!ok.success || !ok.data.imageUrls?.length) {
-        throw new Error("Couldn't generate your screenshots. Please try again.");
-      }
-      setImages(ok.data.imageUrls);
-      setStatus("done");
-      router.refresh();
-    } catch (err) {
+    const result = await requestGeneration({
+      appName,
+      pitch,
+      audience,
+      category,
+      stylePreset: effectivePreset,
+      language,
+      device,
+      shots,
+      icon,
+    });
+    if ("error" in result) {
       setStatus("error");
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Couldn't generate your screenshots. Please try again.",
-      );
+      setError(result.error);
+      return;
     }
+    setImages(result.imageUrls);
+    setStatus("done");
+    router.refresh();
   }
 
   function reset() {
@@ -270,11 +356,19 @@ export function Wizard() {
   }
 
   if (status === "done" && images) {
-    return <ResultPanel images={images} appName={appName} onReset={reset} />;
+    return (
+      <ResultPanel
+        images={images}
+        appName={appName}
+        language={language}
+        device={device}
+        onReset={reset}
+      />
+    );
   }
 
   if (status === "submitting") {
-    return <GeneratingPanel />;
+    return <GeneratingPanel device={device} />;
   }
 
   return (
@@ -306,12 +400,19 @@ export function Wizard() {
                   setCategory(v);
                   setPreset("");
                 }}
+                language={language}
+                setLanguage={setLanguage}
+                device={device}
+                setDevice={setDevice}
               />
             )}
             {step === 1 && (
               <StepScreenshots
+                device={device}
                 shots={shots}
+                icon={icon}
                 setShotFile={setShotFile}
+                setIconFile={(f) => void setIconFile(f)}
                 fillEmptySlots={fillEmptySlots}
               />
             )}
@@ -331,9 +432,12 @@ export function Wizard() {
           )}
 
           {!error && notice && (
-            <p className="text-sm text-muted-foreground" role="status">
+            <output
+              aria-live="polite"
+              className="block text-sm text-muted-foreground"
+            >
               {notice}
-            </p>
+            </output>
           )}
 
           <div className="flex items-center justify-between border-t border-border/60 pt-6">
@@ -347,7 +451,7 @@ export function Wizard() {
             {step < LAST_STEP ? (
               <Button onClick={next}>Continue</Button>
             ) : (
-              <Button onClick={onSubmit} size="lg">
+              <Button onClick={() => void onSubmit()} size="lg">
                 Generate
               </Button>
             )}
@@ -369,6 +473,10 @@ function StepApp({
   audienceChars,
   category,
   setCategory,
+  language,
+  setLanguage,
+  device,
+  setDevice,
 }: {
   appName: string;
   setAppName: (v: string) => void;
@@ -380,6 +488,10 @@ function StepApp({
   audienceChars: number;
   category: string;
   setCategory: (v: string) => void;
+  language: LanguageId;
+  setLanguage: (v: LanguageId) => void;
+  device: DeviceId;
+  setDevice: (v: DeviceId) => void;
 }) {
   const pitchInvalid =
     pitchChars > 0 &&
@@ -408,9 +520,11 @@ function StepApp({
           >
             <ComboboxInput id="category" placeholder="Select a category" />
             <ComboboxContent className="dark">
-              <ComboboxEmpty>No matching categories. Try a different search.</ComboboxEmpty>
+              <ComboboxEmpty>
+                No matching categories. Try a different search.
+              </ComboboxEmpty>
               <ComboboxList>
-                {(item) => (
+                {(item: string) => (
                   <ComboboxItem key={item} value={item}>
                     {formatCategory(item)}
                   </ComboboxItem>
@@ -418,6 +532,54 @@ function StepApp({
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="language">Language</Label>
+          <Select
+            value={language}
+            onValueChange={(v) => {
+              const picked = LANGUAGE_IDS.find((id) => id === v);
+              if (picked) setLanguage(picked);
+            }}
+          >
+            <SelectTrigger id="language" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="dark">
+              {LANGUAGE_IDS.map((id) => (
+                <SelectItem key={id} value={id}>
+                  {LANGUAGES[id].label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            The language of your taglines.
+          </p>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="device">Device</Label>
+          <Select
+            value={device}
+            onValueChange={(v) => {
+              const picked = DEVICE_IDS.find((id) => id === v);
+              if (picked) setDevice(picked);
+            }}
+          >
+            <SelectTrigger id="device" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="dark">
+              {DEVICE_IDS.map((id) => (
+                <SelectItem key={id} value={id}>
+                  {DEVICES[id].label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            Shots come out at {DEVICES[device].width}×{DEVICES[device].height}.
+          </p>
         </div>
       </div>
 
@@ -429,7 +591,9 @@ function StepApp({
               "font-mono text-[10px] uppercase tracking-widest",
               pitchChars === 0 && "text-muted-foreground",
               pitchInvalid && "text-red-400",
-              !pitchInvalid && pitchChars >= PITCH_MIN_CHARS && "text-emerald-400",
+              !pitchInvalid &&
+                pitchChars >= PITCH_MIN_CHARS &&
+                "text-emerald-400",
             )}
           >
             {pitchChars}/{PITCH_MAX_CHARS}
@@ -444,7 +608,8 @@ function StepApp({
           maxLength={PITCH_MAX_CHARS + 50}
         />
         <p className="text-xs text-muted-foreground">
-          What problem does it solve? One sentence is plenty — we&apos;ll write the headline for you.
+          What problem does it solve? One sentence is plenty — we&apos;ll write
+          the headline for you.
         </p>
       </div>
 
@@ -478,27 +643,35 @@ function StepApp({
 }
 
 function StepScreenshots({
+  device,
   shots,
+  icon,
   setShotFile,
+  setIconFile,
   fillEmptySlots,
 }: {
+  device: DeviceId;
   shots: ShotState[];
+  icon: ShotState;
   setShotFile: (args: { idx: number; file: File | null }) => void;
+  setIconFile: (file: File | null) => void;
   fillEmptySlots: (files: File[]) => void;
 }) {
-  const filled = shots.filter((s) => s.file).length;
-  const allFilled = filled === 3;
+  const filledShots = shots.filter((s) => s.file).length;
+  const allFilled = filledShots === 3;
+  const filled = filledShots + (icon.file ? 1 : 0);
   return (
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4">
         <div>
           <div className="text-3xl font-semibold tracking-tight">
             {filled}
-            <span className="text-muted-foreground"> / 3</span>
+            <span className="text-muted-foreground"> / 4</span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            PNG or JPEG. Each role tells the AI which feature
-            to highlight.
+            Upload your square app icon and 3 {DEVICES[device].label}{" "}
+            screenshots, PNG or JPEG. The icon opens your set; each screenshot
+            role tells the AI which feature to highlight.
           </p>
         </div>
         <Button asChild variant="outline" disabled={allFilled}>
@@ -518,13 +691,25 @@ function StepScreenshots({
           </label>
         </Button>
       </div>
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ScreenshotTile
+          inputId="app-icon"
+          position={1}
+          label="App icon"
+          removeLabel="Remove app icon"
+          aspectRatio="1 / 1"
+          shot={icon}
+          onFile={setIconFile}
+        />
         {SHOT_LABELS.map((label, idx) => (
           <ScreenshotTile
             key={label}
-            idx={idx}
+            inputId={`shot-${idx}`}
+            position={idx + 2}
             label={label}
-            shot={shots[idx]}
+            removeLabel={`Remove screenshot ${idx + 1}`}
+            aspectRatio={`${DEVICES[device].width} / ${DEVICES[device].height}`}
+            shot={shots[idx] ?? EMPTY_SHOT}
             onFile={(f) => setShotFile({ idx, file: f })}
           />
         ))}
@@ -534,32 +719,38 @@ function StepScreenshots({
 }
 
 function ScreenshotTile({
-  idx,
+  inputId,
+  position,
   label,
+  removeLabel,
+  aspectRatio,
   shot,
   onFile,
 }: {
-  idx: number;
+  inputId: string;
+  position: number;
   label: string;
+  removeLabel: string;
+  aspectRatio: string;
   shot: ShotState;
   onFile: (f: File | null) => void;
 }) {
-  const inputId = `shot-${idx}`;
   return (
     <div className="group/tile space-y-3">
       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        {String(idx + 1).padStart(2, "0")} · {label}
+        {String(position).padStart(2, "0")} · {label}
       </div>
       <div className="relative">
         <label
           htmlFor={inputId}
+          style={{ aspectRatio }}
           className={cn(
-            "relative flex aspect-[1290/2796] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-foreground/[0.02] transition hover:border-foreground/40 hover:bg-foreground/[0.04]",
+            "relative flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-foreground/[0.02] transition hover:border-foreground/40 hover:bg-foreground/[0.04]",
             shot.previewUrl && "border-solid",
           )}
         >
           {shot.previewUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
+            // oxlint-disable-next-line nextjs/no-img-element
             <img
               src={shot.previewUrl}
               alt=""
@@ -587,7 +778,7 @@ function ScreenshotTile({
         {shot.previewUrl && (
           <button
             type="button"
-            aria-label={`Remove screenshot ${idx + 1}`}
+            aria-label={removeLabel}
             onClick={() => onFile(null)}
             className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-background/80 text-foreground opacity-0 backdrop-blur transition hover:bg-background group-hover/tile:opacity-100 focus-visible:opacity-100"
           >
@@ -633,9 +824,7 @@ function StepStyle({
               )}
             >
               <div className="font-medium">{p.label}</div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {p.voice}
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.voice}</p>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 {p.typography}
               </p>
@@ -648,17 +837,13 @@ function StepStyle({
 }
 
 const SHOT_OUTPUT_LABELS = [
+  "Brand hero",
   "Hero feature",
   "Differentiator",
   "Another feature",
 ] as const;
 
-function GeneratingPanel() {
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => setWidth(85), 50);
-    return () => clearTimeout(t);
-  }, []);
+function GeneratingPanel({ device }: { device: DeviceId }) {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mx-auto max-w-md rounded-xl border border-border bg-card px-5 py-4">
@@ -667,30 +852,42 @@ function GeneratingPanel() {
           <span className="font-medium">Generating your set</span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          Running 3 parallel jobs · 30–120 seconds.
+          Running 4 parallel jobs · 30–120 seconds.
         </p>
         <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-foreground/10">
-          <span
-            className="block h-full rounded-full bg-foreground"
-            style={{
-              width: `${width}%`,
-              transition: "width 90s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
-          />
+          <span className="block h-full animate-generating-progress rounded-full bg-foreground" />
         </div>
       </div>
-      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {SHOT_OUTPUT_LABELS.map((label, i) => (
-          <GeneratingTile key={i} index={i} label={label} />
+          <GeneratingTile
+            key={i}
+            index={i}
+            label={label}
+            aspectRatio={`${DEVICES[device].width} / ${DEVICES[device].height}`}
+          />
         ))}
       </div>
     </div>
   );
 }
 
-function GeneratingTile({ index, label }: { index: number; label: string }) {
+function GeneratingTile({
+  index,
+  label,
+  aspectRatio,
+}: {
+  index: number;
+  label: string;
+  aspectRatio: string;
+}) {
   return (
-    <div className="relative aspect-[1290/2796] overflow-hidden rounded-2xl border border-border bg-[#1a1a1a]">
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-2xl border border-border bg-[#1a1a1a]",
+      )}
+      style={{ aspectRatio }}
+    >
       <DottedGlowBackground
         className="pointer-events-none"
         gap={14}
@@ -717,4 +914,3 @@ function GeneratingTile({ index, label }: { index: number; label: string }) {
     </div>
   );
 }
-

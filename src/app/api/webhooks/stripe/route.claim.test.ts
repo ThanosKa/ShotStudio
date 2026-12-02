@@ -17,7 +17,11 @@ vi.mock("@/lib/stripe", () => ({
 
 const fakeRedis = vi.hoisted(() => {
   const store = new Map<string, { value: unknown; ex: number }>();
-  const sets: { key: string; value: unknown; opts: { nx?: boolean; ex: number } }[] = [];
+  const sets: {
+    key: string;
+    value: unknown;
+    opts: { nx?: boolean; ex: number };
+  }[] = [];
   return {
     store,
     sets,
@@ -26,7 +30,11 @@ const fakeRedis = vi.hoisted(() => {
       sets.length = 0;
     },
     client: {
-      async set(key: string, value: unknown, opts: { nx?: boolean; ex: number }) {
+      async set(
+        key: string,
+        value: unknown,
+        opts: { nx?: boolean; ex: number },
+      ) {
         sets.push({ key, value, opts });
         if (opts.nx && store.has(key)) return null;
         store.set(key, { value, ex: opts.ex });

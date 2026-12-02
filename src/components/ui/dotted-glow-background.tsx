@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useMountEffect } from "@/hooks/use-mount-effect";
 
 type DottedGlowBackgroundProps = {
   className?: string;
@@ -21,7 +22,46 @@ type DottedGlowBackgroundProps = {
   speedScale?: number;
 };
 
+function resolveCssVariable({
+  el,
+  variableName,
+}: {
+  el: Element;
+  variableName?: string;
+}): string | null {
+  if (!variableName) return null;
+  const normalized = variableName.startsWith("--")
+    ? variableName
+    : `--${variableName}`;
+  const fromEl = getComputedStyle(el).getPropertyValue(normalized).trim();
+  if (fromEl) return fromEl;
+  const root = document.documentElement;
+  const fromRoot = getComputedStyle(root).getPropertyValue(normalized).trim();
+  return fromRoot || null;
+}
+
+function detectDarkMode(): boolean {
+  const root = document.documentElement;
+  if (root.classList.contains("dark")) return true;
+  if (root.classList.contains("light")) return false;
+  return (
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
+}
+
 export const DottedGlowBackground = ({
+  className,
+  ...settings
+}: DottedGlowBackgroundProps) => (
+  <DottedGlowCanvas
+    key={JSON.stringify(settings)}
+    className={className}
+    {...settings}
+  />
+);
+
+const DottedGlowCanvas = ({
   className,
   gap = 12,
   radius = 2,
@@ -41,41 +81,17 @@ export const DottedGlowBackground = ({
 }: DottedGlowBackgroundProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [resolvedColor, setResolvedColor] = useState<string>(color);
-  const [resolvedGlowColor, setResolvedGlowColor] = useState<string>(glowColor);
 
-  const resolveCssVariable = ({
-    el,
-    variableName,
-  }: {
-    el: Element;
-    variableName?: string;
-  }): string | null => {
-    if (!variableName) return null;
-    const normalized = variableName.startsWith("--")
-      ? variableName
-      : `--${variableName}`;
-    const fromEl = getComputedStyle(el)
-      .getPropertyValue(normalized)
-      .trim();
-    if (fromEl) return fromEl;
-    const root = document.documentElement;
-    const fromRoot = getComputedStyle(root).getPropertyValue(normalized).trim();
-    return fromRoot || null;
-  };
+  useMountEffect(() => {
+    const el = canvasRef.current;
+    const container = containerRef.current;
+    if (!el || !container) return;
 
-  const detectDarkMode = (): boolean => {
-    const root = document.documentElement;
-    if (root.classList.contains("dark")) return true;
-    if (root.classList.contains("light")) return false;
-    return (
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-    );
-  };
+    const ctx = el.getContext("2d");
+    if (!ctx) return;
 
-  useEffect(() => {
-    const container = containerRef.current ?? document.documentElement;
+    let resolvedColor = color;
+    let resolvedGlowColor = glowColor;
 
     const compute = () => {
       const isDark = detectDarkMode();
@@ -84,19 +100,31 @@ export const DottedGlowBackground = ({
       let nextGlow: string = glowColor;
 
       if (isDark) {
-        const varDot = resolveCssVariable({ el: container, variableName: colorDarkVar });
-        const varGlow = resolveCssVariable({ el: container, variableName: glowColorDarkVar });
+        const varDot = resolveCssVariable({
+          el: container,
+          variableName: colorDarkVar,
+        });
+        const varGlow = resolveCssVariable({
+          el: container,
+          variableName: glowColorDarkVar,
+        });
         nextColor = varDot || darkColor || nextColor;
         nextGlow = varGlow || darkGlowColor || nextGlow;
       } else {
-        const varDot = resolveCssVariable({ el: container, variableName: colorLightVar });
-        const varGlow = resolveCssVariable({ el: container, variableName: glowColorLightVar });
+        const varDot = resolveCssVariable({
+          el: container,
+          variableName: colorLightVar,
+        });
+        const varGlow = resolveCssVariable({
+          el: container,
+          variableName: glowColorLightVar,
+        });
         nextColor = varDot || nextColor;
         nextGlow = varGlow || nextGlow;
       }
 
-      setResolvedColor(nextColor);
-      setResolvedGlowColor(nextGlow);
+      resolvedColor = nextColor;
+      resolvedGlowColor = nextGlow;
     };
 
     compute();
@@ -112,29 +140,6 @@ export const DottedGlowBackground = ({
       attributes: true,
       attributeFilter: ["class", "style"],
     });
-
-    return () => {
-      mql?.removeEventListener?.("change", handleMql);
-      mo.disconnect();
-    };
-  }, [
-    color,
-    darkColor,
-    glowColor,
-    darkGlowColor,
-    colorLightVar,
-    colorDarkVar,
-    glowColorLightVar,
-    glowColorDarkVar,
-  ]);
-
-  useEffect(() => {
-    const el = canvasRef.current;
-    const container = containerRef.current;
-    if (!el || !container) return;
-
-    const ctx = el.getContext("2d");
-    if (!ctx) return;
 
     let raf = 0;
     let stopped = false;
@@ -211,8 +216,7 @@ export const DottedGlowBackground = ({
       ctx.fillStyle = resolvedColor;
 
       const time = (now / 1000) * Math.max(speedScale, 0);
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
+      for (const d of dots) {
         const mod = (time * d.speed + d.phase) % 2;
         const lin = mod < 1 ? mod : 2 - mod;
         const a = 0.25 + 0.55 * lin;
@@ -258,18 +262,10 @@ export const DottedGlowBackground = ({
       window.removeEventListener("resize", handleResize);
       observer.disconnect();
       ro.disconnect();
+      mql?.removeEventListener?.("change", handleMql);
+      mo.disconnect();
     };
-  }, [
-    gap,
-    radius,
-    resolvedColor,
-    resolvedGlowColor,
-    opacity,
-    backgroundOpacity,
-    speedMin,
-    speedMax,
-    speedScale,
-  ]);
+  });
 
   return (
     <div

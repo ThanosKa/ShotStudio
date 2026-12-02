@@ -9,9 +9,12 @@ const ERROR_LEVEL = 50;
 
 function captureLoggedError(args: unknown[]) {
   const [context, message] = args;
-  if (typeof context !== "object" || context === null || !("err" in context)) return;
+  if (typeof context !== "object" || context === null || !("err" in context))
+    return;
   if (!(context.err instanceof Error)) return;
-  captureException(context.err, { tags: { log: typeof message === "string" ? message : undefined } });
+  captureException(context.err, {
+    tags: { log: typeof message === "string" ? message : undefined },
+  });
 }
 
 export function getLoggerConfig() {
@@ -68,16 +71,17 @@ export function getLoggerConfig() {
       ],
       censor: "[REDACTED]",
     },
-    transport: isDevelopment && !isWorkers
-      ? {
-          target: "pino-pretty",
-          options: {
-            colorize: true,
-            ignore: "pid,hostname",
-            translateTime: "SYS:standard",
-          },
-        }
-      : undefined,
+    transport:
+      isDevelopment && !isWorkers
+        ? {
+            target: "pino-pretty",
+            options: {
+              colorize: true,
+              ignore: "pid,hostname",
+              translateTime: "SYS:standard",
+            },
+          }
+        : undefined,
   } satisfies pino.LoggerOptions;
 }
 

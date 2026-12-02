@@ -15,7 +15,9 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("upload size copy", () => {
-  const files = ROOTS.flatMap((root) => sourceFiles(path.join(process.cwd(), root)));
+  const files = ROOTS.flatMap((root) =>
+    sourceFiles(path.join(process.cwd(), root)),
+  );
 
   it("finds the user-facing sources", () => {
     expect(files.length).toBeGreaterThan(0);

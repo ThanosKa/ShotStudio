@@ -58,7 +58,9 @@ export function getCreditPackage(id: string): CreditPackage | null {
   return null;
 }
 
-export function packBlurb(pack: Pick<CreditPackage, "credits" | "purpose">): string {
+export function packBlurb(
+  pack: Pick<CreditPackage, "credits" | "purpose">,
+): string {
   const sets = `${pack.credits} ${pack.credits === 1 ? "set" : "sets"}`;
   return pack.purpose ? `${sets} — ${pack.purpose}` : sets;
 }

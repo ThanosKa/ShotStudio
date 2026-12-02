@@ -8,17 +8,17 @@
 
 ## At a Glance
 
-| Metric | Value |
-|--------|-------|
-| Tagline | "ShotBot - The only Appstore screenshot designer developers need." |
-| Founded | Not disclosed |
-| Headquarters | Not disclosed |
-| Team size | Solo / small (indie-published native app) |
-| Funding | Indie / bootstrapped (in-app purchase model) |
-| Domain rank | N/A |
-| Est. organic traffic | N/A |
-| Referring domains | N/A |
-| Organic keywords | N/A |
+| Metric               | Value                                                              |
+| -------------------- | ------------------------------------------------------------------ |
+| Tagline              | "ShotBot - The only Appstore screenshot designer developers need." |
+| Founded              | Not disclosed                                                      |
+| Headquarters         | Not disclosed                                                      |
+| Team size            | Solo / small (indie-published native app)                          |
+| Funding              | Indie / bootstrapped (in-app purchase model)                       |
+| Domain rank          | N/A                                                                |
+| Est. organic traffic | N/A                                                                |
+| Referring domains    | N/A                                                                |
+| Organic keywords     | N/A                                                                |
 
 ---
 
@@ -31,6 +31,7 @@
 **Positioning angle**: "Native, not web." Builds on Apple platform integrations (Share Sheet extension, Shortcuts, widgets, iCloud sync).
 
 **Key messaging themes**:
+
 - Native Apple ecosystem (iOS, macOS, visionOS)
 - Caption guidance from top App Store apps
 - Workflow automation (Shortcuts, Share Sheet)
@@ -41,6 +42,7 @@
 ## Product & Features
 
 ### Core capabilities
+
 - Device mockups: iPhone, iPad, Mac, Apple Watch
 - Drag-and-drop framing into templates
 - Caption support with guidance derived from top-app analysis
@@ -52,26 +54,29 @@
 - iCloud sync (preferences across devices)
 
 ### Notable differentiators
+
 - Native Apple-only (no web equivalent)
 - Share Sheet integration — frame screenshots from anywhere in iOS
 - Caption guidance based on analysis of top App Store apps
 - visionOS support (early — narrow but unique)
 
 ### Integrations
+
 iCloud, Shortcuts, Share Sheet (system-level Apple integrations).
 
 ### Product direction signals
+
 Recent visionOS support → riding platform expansion. Native-first approach unlikely to ever go web.
 
 ---
 
 ## Pricing
 
-| Tier | Price | Key Inclusions |
-|------|-------|---------------|
-| Free | $0 | Limited frames per day |
-| Unlimited | Subscription (price not extracted) | Unlimited framing |
-| Referral Credits | N/A | Earn credits by inviting friends |
+| Tier             | Price                              | Key Inclusions                   |
+| ---------------- | ---------------------------------- | -------------------------------- |
+| Free             | $0                                 | Limited frames per day           |
+| Unlimited        | Subscription (price not extracted) | Unlimited framing                |
+| Referral Credits | N/A                                | Earn credits by inviting friends |
 
 **Billing**: Subscription via Apple in-app purchase
 **Free trial**: Free tier serves as trial
@@ -99,12 +104,14 @@ Recent visionOS support → riding platform expansion. Native-first approach unl
 ## Strengths & Weaknesses
 
 ### Strengths
+
 - Native Apple integration (Share Sheet, Shortcuts) — friction-free for iOS-only devs
 - Caption guidance is a real differentiator (data-driven copywriting hints)
 - visionOS support early
 - iCloud sync = sticky once adopted
 
 ### Weaknesses
+
 - iOS/macOS only — Android devs excluded
 - Web is blocked / weak — losing SEO discovery
 - Manual framing — no AI generation
@@ -116,11 +123,13 @@ Recent visionOS support → riding platform expansion. Native-first approach unl
 ## Competitive Implications for ShotStudio
 
 **Where they're strong vs. us**:
+
 - Native Apple workflow integrations (Share Sheet, Shortcuts) we'll never match
 - Caption guidance based on top-app analysis — closer to our AI-headline thesis
 - Tight Apple-platform polish
 
 **Where we're strong vs. them**:
+
 - **Web access** — works for any indie regardless of OS
 - **AI-generated layouts + headlines** — they only frame + caption
 - **One-time pay** — they subscribe
@@ -129,11 +138,13 @@ Recent visionOS support → riding platform expansion. Native-first approach unl
 - **Privacy-first** — they iCloud-sync, we persist nothing
 
 **Opportunities**:
+
 - Target indies who've hit the Shotbot daily limit at submission crunch time
 - Position the AI generation as "Shotbot caption guidance, but for the whole screenshot"
 - Win on Android-supporting devs they can't serve (note: ShotStudio v1 is also iOS-only output — verify before pushing this angle)
 
 **Threats**:
+
 - Native Apple integrations are sticky — once an iOS dev wires Shotbot into Shortcuts, switching cost is real
 - Caption guidance feature could expand into AI-written copy (direct overlap with our wedge)
 

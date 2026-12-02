@@ -85,7 +85,8 @@ export async function runCheckoutFulfillment(
   input: CheckoutFulfillmentInput,
 ): Promise<CheckoutFulfillmentOutcome> {
   const { session, eventId } = input;
-  const userId = session.metadata?.userId ?? session.client_reference_id ?? null;
+  const userId =
+    session.metadata?.userId ?? session.client_reference_id ?? null;
   const packageId = session.metadata?.packageId ?? null;
   const log = logger.child({
     action: "checkout_fulfillment",
@@ -110,7 +111,9 @@ export async function runCheckoutFulfillment(
     .limit(1);
   if (!existing) {
     if (checkoutEmail) {
-      log.warn("user row absent and checkout email belongs to another user — Clerk webhook race");
+      log.warn(
+        "user row absent and checkout email belongs to another user — Clerk webhook race",
+      );
     } else {
       log.warn("user row absent and no checkout email — Clerk webhook race");
     }
@@ -123,7 +126,10 @@ export async function runCheckoutFulfillment(
     stripePaymentId: session.id,
   });
   if (!granted) {
-    log.info({ balance: newBalance }, "credits already granted for this session");
+    log.info(
+      { balance: newBalance },
+      "credits already granted for this session",
+    );
     return { kind: "already_granted", userId, balance: newBalance };
   }
   log.info({ creditsAdded: pack.credits, newBalance }, "credits granted");

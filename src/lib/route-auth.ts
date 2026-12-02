@@ -13,12 +13,6 @@ export type AuthenticatedContext = {
   log: Logger;
 };
 
-/**
- * Shared prelude for authenticated user-facing routes: Clerk auth → rate-limit
- * → JIT user sync. Hands the handler a User row that's guaranteed to exist
- * (when an email is available), so downstream credit operations can't race
- * against a missing `users` row.
- */
 export async function withAuthenticatedUser({
   action,
   rateLimit,
@@ -45,7 +39,9 @@ export async function withAuthenticatedUser({
       init: {
         headers: {
           ...rateLimitHeaders(rl),
-          "Retry-After": String(Math.max(0, Math.ceil((rl.reset - Date.now()) / 1000))),
+          "Retry-After": String(
+            Math.max(0, Math.ceil((rl.reset - Date.now()) / 1000)),
+          ),
         },
       },
     });

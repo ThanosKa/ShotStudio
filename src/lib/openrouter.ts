@@ -18,7 +18,10 @@ type ImagesResponse = {
   data?: Array<{ b64_json?: string; media_type?: string }>;
 };
 
-const LONG_EDGE_PX: Record<NonNullable<ImageGenerationInput["imageSize"]>, number> = {
+const LONG_EDGE_PX: Record<
+  NonNullable<ImageGenerationInput["imageSize"]>,
+  number
+> = {
   "0.5K": 1024,
   "1K": 1536,
   "2K": 2048,
@@ -35,7 +38,8 @@ function toPixelSize({
   const match = /^(\d+):(\d+)$/.exec(aspectRatio);
   const w = match ? Number(match[1]) : 0;
   const h = match ? Number(match[2]) : 0;
-  if (!(w > 0 && h > 0)) throw new Error(`Invalid aspect ratio: ${aspectRatio}`);
+  if (!(w > 0 && h > 0))
+    throw new Error(`Invalid aspect ratio: ${aspectRatio}`);
 
   const long = LONG_EDGE_PX[imageSize];
   const scale = long / Math.max(w, h);
@@ -48,11 +52,9 @@ function isImagesResponse(value: unknown): value is ImagesResponse {
   return !("data" in value) || Array.isArray(value.data);
 }
 
-/**
- * Returns raw base64 (no `data:image/...` prefix) so callers can hand it to
- * `Buffer.from(b64, "base64")` directly.
- */
-export async function generateImage(input: ImageGenerationInput): Promise<string> {
+export async function generateImage(
+  input: ImageGenerationInput,
+): Promise<string> {
   const size = toPixelSize({
     aspectRatio: input.aspectRatio ?? "9:16",
     imageSize: input.imageSize ?? "2K",
@@ -103,6 +105,7 @@ export async function generateImage(input: ImageGenerationInput): Promise<string
 
   const data: unknown = await res.json();
   const b64 = isImagesResponse(data) ? data.data?.[0]?.b64_json : undefined;
-  if (typeof b64 !== "string" || b64.length === 0) throw new Error("OpenRouter returned no image");
+  if (typeof b64 !== "string" || b64.length === 0)
+    throw new Error("OpenRouter returned no image");
   return b64;
 }

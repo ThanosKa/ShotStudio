@@ -4,7 +4,10 @@ import { grant } from "@/lib/credits";
 import { db } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { generations, transactions, users } from "@/lib/db/schema";
-import { refundAbandonedGenerations, runGeneration } from "@/lib/generation/lifecycle";
+import {
+  refundAbandonedGenerations,
+  runGeneration,
+} from "@/lib/generation/lifecycle";
 import { generateImage } from "@/lib/openrouter";
 
 const ONE_PX_PNG_B64 =
@@ -21,21 +24,31 @@ function inputFor(userId: string) {
     pitch: "Track calories from a meal photo, no manual logging.",
     category: "productivity",
     stylePreset: "friendly" as const,
+    language: "en" as const,
+    device: "iphone" as const,
     screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
+    appIcon: new File([Buffer.from(ONE_PX_PNG_B64, "base64")], "icon.png", {
+      type: "image/png",
+    }),
   };
 }
 
 async function balanceOf(userId: string) {
-  const [u] = await db.select({ credits: users.credits }).from(users).where(eq(users.id, userId));
-  return u.credits;
+  const [u] = await db
+    .select({ credits: users.credits })
+    .from(users)
+    .where(eq(users.id, userId));
+  return u?.credits;
 }
 
 async function transactionsSum(userId: string) {
   const [row] = await db
-    .select({ total: sql<number>`coalesce(sum(${transactions.amount}), 0)::int` })
+    .select({
+      total: sql<number>`coalesce(sum(${transactions.amount}), 0)::int`,
+    })
     .from(transactions)
     .where(eq(transactions.userId, userId));
-  return row.total;
+  return row?.total;
 }
 
 async function leaveAbandonedGeneration(userId: string) {
@@ -59,7 +72,9 @@ describe("Credit Ledger", () => {
     const userId = "u_ledger";
     await ensureUser({ userId, email: `${userId}@test` });
 
-    expect(await grant({ userId, credits: 5, stripePaymentId: "cs_ledger" })).toEqual({ granted: true, balance: 5 });
+    expect(
+      await grant({ userId, credits: 5, stripePaymentId: "cs_ledger" }),
+    ).toEqual({ granted: true, balance: 5 });
     expect(await transactionsSum(userId)).toBe(await balanceOf(userId));
 
     vi.mocked(generateImage).mockResolvedValue(ONE_PX_PNG_B64);
@@ -68,7 +83,9 @@ describe("Credit Ledger", () => {
     expect(await transactionsSum(userId)).toBe(4);
 
     vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
-    expect((await runGeneration(inputFor(userId))).kind).toBe("failed_and_refunded");
+    expect((await runGeneration(inputFor(userId))).kind).toBe(
+      "failed_and_refunded",
+    );
     expect(await balanceOf(userId)).toBe(4);
     expect(await transactionsSum(userId)).toBe(4);
 

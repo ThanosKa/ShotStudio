@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { users } from "@/lib/db/schema";
 import { generateImage } from "@/lib/openrouter";
-import { upscaleToAppStore } from "@/lib/generation/upscale";
+import { upscaleShot } from "@/lib/generation/upscale";
 import { eq } from "drizzle-orm";
 import { runGeneration } from "./lifecycle";
 
@@ -20,7 +20,12 @@ function dataUrlOf(file: File, bytes: number): string {
 
 function solidPng(rgb: [number, number, number]): Promise<Buffer> {
   return sharp({
-    create: { width: 1, height: 1, channels: 3, background: { r: rgb[0], g: rgb[1], b: rgb[2] } },
+    create: {
+      width: 1,
+      height: 1,
+      channels: 3,
+      background: { r: rgb[0], g: rgb[1], b: rgb[2] },
+    },
   })
     .png()
     .toBuffer();
@@ -36,17 +41,27 @@ describe("runGeneration reference screenshots", () => {
       upload(2, "second.png"),
       upload(3, "third.png"),
     ];
-    const sent = [dataUrlOf(screenshots[0], 1), dataUrlOf(screenshots[1], 2), dataUrlOf(screenshots[2], 3)];
+    const sent = [
+      dataUrlOf(screenshots[0], 1),
+      dataUrlOf(screenshots[1], 2),
+      dataUrlOf(screenshots[2], 3),
+    ];
 
+    const brandHero = await solidPng([255, 255, 0]);
     const generated = await Promise.all([
       solidPng([255, 0, 0]),
       solidPng([0, 255, 0]),
       solidPng([0, 0, 255]),
     ]);
     vi.mocked(generateImage).mockImplementation(async ({ prompt }) => {
-      const i = ROLES.findIndex((role) => prompt.includes(`Shot role: ${role}`));
+      if (prompt.includes("brand hero")) return brandHero.toString("base64");
+      const i = ROLES.findIndex((role) =>
+        prompt.includes(`Shot role: ${role}`),
+      );
       if (i === -1) throw new Error("prompt names no known Shot Role");
-      return generated[i].toString("base64");
+      const image = generated[i];
+      if (!image) throw new Error(`no generated image for Shot Role ${i}`);
+      return image.toString("base64");
     });
 
     const outcome = await runGeneration({
@@ -55,24 +70,35 @@ describe("runGeneration reference screenshots", () => {
       pitch: "Track calories from a meal photo, no manual logging.",
       category: "productivity",
       stylePreset: "friendly",
+      language: "en",
+      device: "iphone",
       screenshots,
+      appIcon: new File([new Uint8Array(brandHero)], "icon.png", {
+        type: "image/png",
+      }),
     });
 
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
 
     const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
-    expect(calls).toHaveLength(3);
+    expect(calls).toHaveLength(4);
     ROLES.forEach((role, i) => {
-      const forRole = calls.filter((c) => c.prompt.includes(`Shot role: ${role}`));
+      const forRole = calls.filter((c) =>
+        c.prompt.includes(`Shot role: ${role}`),
+      );
       expect(forRole).toHaveLength(1);
-      expect(forRole[0].referenceImages).toEqual([sent[i]]);
+      expect(forRole[0]?.referenceImages).toEqual([sent[i]]);
     });
 
-    expect(outcome.imageUrls).toHaveLength(3);
+    expect(outcome.imageUrls).toHaveLength(4);
     const expected = await Promise.all(
-      generated.map(async (png) => {
-        const out = await upscaleToAppStore(png.toString("base64"));
+      [brandHero, ...generated].map(async (png) => {
+        const out = await upscaleShot({
+          b64: png.toString("base64"),
+          width: 1290,
+          height: 2796,
+        });
         return `data:image/png;base64,${out.toString("base64")}`;
       }),
     );

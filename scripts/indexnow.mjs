@@ -12,7 +12,9 @@ if (!sitemapRes.ok) {
   process.exit(1);
 }
 const xml = await sitemapRes.text();
-const urlList = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+const urlList = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(
+  (m) => m[1],
+);
 
 if (urlList.length === 0) {
   console.error("No <loc> entries found in the sitemap.");
@@ -32,7 +34,9 @@ const res = await fetch(ENDPOINT, {
   body: JSON.stringify(payload),
 });
 
-console.log(`IndexNow: ${res.status} ${res.statusText} for ${urlList.length} URLs`);
+console.log(
+  `IndexNow: ${res.status} ${res.statusText} for ${urlList.length} URLs`,
+);
 if (res.status !== 200 && res.status !== 202) {
   console.error(await res.text());
   process.exit(1);

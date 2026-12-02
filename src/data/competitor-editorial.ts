@@ -12,7 +12,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
   appmockup: {
     anchor: "AppMockUp alternatives",
     quickAnswer:
-      "AppMockUp is two products under one brand: AppMockUp Studio, a free browser template editor where you do the layout yourself, and appmockupgenerator.com, an AI generator sold as monthly plans from $9/mo for 25 screenshots (as of 2026-11-25). ShotStudio is the one-time option: $7 for two sets of three 1290×2796 shots, no subscription to cancel.",
+      "AppMockUp is two products under one brand: AppMockUp Studio, a free browser template editor where you do the layout yourself, and appmockupgenerator.com, an AI generator sold as monthly plans from $9/mo for 25 screenshots (as of 2026-11-25). ShotStudio is the one-time option: $7 for two sets of four 1290×2796 images, no subscription to cancel.",
     switchSteps: [
       "Keep the three source screens you were about to drop into a template — same PNGs, no re-export needed.",
       "Paste your app name and the one-line pitch you already wrote for the App Store description; ShotStudio writes the headline from it.",
@@ -32,7 +32,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
     switchSteps: [
       "Skip the template gallery — ShotStudio picks the personality preset from your app category instead.",
       "Upload the same three screens; theme and palette are sampled from them, so you don't rebuild your brand in an editor.",
-      "Download every set you generate with no lifetime export ceiling: one credit is one set of three shots.",
+      "Download every set you generate with no lifetime export ceiling: one credit is one set of four images.",
     ],
     categorySlugs: [
       "finance-apps",
@@ -62,7 +62,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
     quickAnswer:
       "Shotbot is a native iOS, macOS and visionOS app that frames screenshots in iPhone, iPad, Mac and Apple Watch mockups through its share extension, widgets and Shortcuts, and syncs its preferences over iCloud. The free tier caps daily frames and the unlimited tier is an Apple in-app subscription.",
     switchSteps: [
-      "No daily frame cap to hit on submission night — one credit is one full set of three shots.",
+      "No daily frame cap to hit on submission night — one credit is one full set of four images.",
       "Nothing syncs to iCloud: uploads pass through memory to the model and are never written to disk.",
       "A headline is written for you from your pitch; Shotbot frames the screenshot and leaves the copy to you.",
     ],
@@ -114,12 +114,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
       "Type your app name and the one-line pitch from your App Store description. The headline is written from it and rendered into each shot.",
       "Download three 1290×2796 PNGs in one ZIP for $7 one-time, with no renewal to cancel. Keep AppScreens if you need localized or Google Play sets.",
     ],
-    categorySlugs: [
-      "fitness-apps",
-      "finance-apps",
-      "vpn-apps",
-      "running-apps",
-    ],
+    categorySlugs: ["fitness-apps", "finance-apps", "vpn-apps", "running-apps"],
   },
 };
 

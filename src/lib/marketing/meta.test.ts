@@ -74,13 +74,17 @@ describe("hubMetadata", () => {
     expect(meta.openGraph?.images).toEqual([
       expect.objectContaining({ url: "https://shotstudio.dev/og-default.png" }),
     ]);
-    expect(meta.twitter?.images).toEqual(["https://shotstudio.dev/og-default.png"]);
+    expect(meta.twitter?.images).toEqual([
+      "https://shotstudio.dev/og-default.png",
+    ]);
   });
 
   it("keeps the canonical root-relative and the OpenGraph url absolute", () => {
     const meta = hubMetadata({ title: "T", description: "D", path: "/blog" });
     expect(meta.alternates?.canonical).toBe("/blog");
-    expect(meta.openGraph).toMatchObject({ url: "https://shotstudio.dev/blog" });
+    expect(meta.openGraph).toMatchObject({
+      url: "https://shotstudio.dev/blog",
+    });
   });
 });
 
@@ -95,7 +99,10 @@ describe("socialMetadata", () => {
       url: "https://shotstudio.dev/pricing",
       siteName: "ShotStudio",
     });
-    expect(meta.twitter).toMatchObject({ title: "Pricing", description: "Desc" });
+    expect(meta.twitter).toMatchObject({
+      title: "Pricing",
+      description: "Desc",
+    });
   });
 });
 

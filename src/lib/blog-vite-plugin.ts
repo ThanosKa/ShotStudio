@@ -68,7 +68,10 @@ export function blogContent({ dir = BLOG_DIR }: { dir?: string } = {}): Plugin {
     load(id) {
       if (id === sourceFile) return postsModule(readBuiltPosts());
       if (id === COMPILED_MDX_ID) {
-        return compiledMdxModule({ posts: readBuiltPosts(), sourceModule: sourceFile });
+        return compiledMdxModule({
+          posts: readBuiltPosts(),
+          sourceModule: sourceFile,
+        });
       }
     },
   };

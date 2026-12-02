@@ -86,6 +86,8 @@
   --text-display--letter-spacing: -2.16px;
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-generating-progress: generating-progress 90s
+    cubic-bezier(0.4, 0, 0.2, 1) 50ms both;
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -100,6 +102,14 @@
     }
     to {
       transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes generating-progress {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 85%;
     }
   }
 }

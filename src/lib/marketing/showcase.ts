@@ -1,4 +1,4 @@
-import type { StylePresetId } from "../generation/presets";
+import type { StylePresetId } from "@/lib/generation/presets";
 
 export type ShowcaseSet = {
   id: string;
@@ -17,7 +17,11 @@ export const SHOWCASE_SETS: ShowcaseSet[] = [
     category: "wellness",
     preset: "friendly",
     tagline: "A calmer morning, every morning",
-    shots: ["5 minutes, every morning", "Sleep deeper tonight", "Track how you feel"],
+    shots: [
+      "5 minutes, every morning",
+      "Sleep deeper tonight",
+      "Track how you feel",
+    ],
     image: "/showcase/lumen.png",
   },
   {
@@ -39,7 +43,11 @@ export const SHOWCASE_SETS: ShowcaseSet[] = [
     category: "plant ID",
     preset: "professional",
     tagline: "Snap a plant. Know it instantly.",
-    shots: ["Snap. Identify. Learn.", "Care, simplified", "Your garden, in your pocket"],
+    shots: [
+      "Snap. Identify. Learn.",
+      "Care, simplified",
+      "Your garden, in your pocket",
+    ],
     image: "/showcase/bloom.png",
   },
   {
@@ -48,7 +56,11 @@ export const SHOWCASE_SETS: ShowcaseSet[] = [
     category: "reading",
     preset: "minimal",
     tagline: "Every page, tracked",
-    shots: ["Currently reading", "Your shelf, in 2026", "Your year, by the page"],
+    shots: [
+      "Currently reading",
+      "Your shelf, in 2026",
+      "Your year, by the page",
+    ],
     image: "/showcase/margins.png",
   },
   {
@@ -57,7 +69,11 @@ export const SHOWCASE_SETS: ShowcaseSet[] = [
     category: "marketplace",
     preset: "bold",
     tagline: "Your stuff, sold",
-    shots: ["Sell what you don't wear", "List in 30 seconds", "Cash out, weekly"],
+    shots: [
+      "Sell what you don't wear",
+      "List in 30 seconds",
+      "Cash out, weekly",
+    ],
     image: "/showcase/made.png",
   },
 ];

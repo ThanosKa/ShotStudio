@@ -14,8 +14,16 @@ describe("grant", () => {
   test("is idempotent on duplicate stripePaymentId", async () => {
     await ensureUser({ userId: "u1", email: "u1@test" });
 
-    const a = await grant({ userId: "u1", credits: 10, stripePaymentId: "evt_X" });
-    const b = await grant({ userId: "u1", credits: 10, stripePaymentId: "evt_X" });
+    const a = await grant({
+      userId: "u1",
+      credits: 10,
+      stripePaymentId: "evt_X",
+    });
+    const b = await grant({
+      userId: "u1",
+      credits: 10,
+      stripePaymentId: "evt_X",
+    });
 
     expect(a).toEqual({ granted: true, balance: 10 });
     expect(b).toEqual({ granted: false, balance: 10 });
@@ -36,21 +44,15 @@ describe("ensureUser", () => {
       ensureUser({ userId: "u_race", email: "u_race@test" }),
     ]);
 
-    const rows = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, "u_race"));
+    const rows = await db.select().from(users).where(eq(users.id, "u_race"));
     expect(rows).toHaveLength(1);
-    expect(rows[0].credits).toBe(0);
+    expect(rows[0]?.credits).toBe(0);
   });
 });
 
 describe("debit", () => {
   const usageRows = (userId: string) =>
-    db
-      .select()
-      .from(transactions)
-      .where(eq(transactions.userId, userId));
+    db.select().from(transactions).where(eq(transactions.userId, userId));
 
   test("lowers the balance by 1 and writes one usage -1 Transaction", async () => {
     await ensureUser({ userId: "d1", email: "d1@test" });
@@ -63,8 +65,8 @@ describe("debit", () => {
     expect(balance).toBe(2);
     const usage = (await usageRows("d1")).filter((t) => t.type === "usage");
     expect(usage).toHaveLength(1);
-    expect(usage[0].amount).toBe(-1);
-    expect(usage[0].metadata).toEqual({ reason: "generation" });
+    expect(usage[0]?.amount).toBe(-1);
+    expect(usage[0]?.metadata).toEqual({ reason: "generation" });
   });
 
   test("at balance 0 throws InsufficientCreditsError and writes nothing", async () => {
@@ -76,12 +78,14 @@ describe("debit", () => {
 
     expect(await usageRows("d2")).toHaveLength(0);
     const [u] = await db.select().from(users).where(eq(users.id, "d2"));
-    expect(u.credits).toBe(0);
+    expect(u?.credits).toBe(0);
   });
 
   test("throws UserNotFoundError for an unknown User", async () => {
     await expect(
-      db.transaction((tx) => debit({ userId: "nobody", metadata: {}, within: tx })),
+      db.transaction((tx) =>
+        debit({ userId: "nobody", metadata: {}, within: tx }),
+      ),
     ).rejects.toBeInstanceOf(UserNotFoundError);
   });
 
@@ -97,7 +101,9 @@ describe("debit", () => {
     ).rejects.toThrow("boom");
 
     const [u] = await db.select().from(users).where(eq(users.id, "d3"));
-    expect(u.credits).toBe(1);
-    expect((await usageRows("d3")).filter((t) => t.type === "usage")).toHaveLength(0);
+    expect(u?.credits).toBe(1);
+    expect(
+      (await usageRows("d3")).filter((t) => t.type === "usage"),
+    ).toHaveLength(0);
   });
 });

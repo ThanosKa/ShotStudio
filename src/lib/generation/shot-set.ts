@@ -1,9 +1,18 @@
 import "server-only";
 import type { Logger } from "pino";
 import { generateImage } from "@/lib/openrouter";
+import { DEVICES, type DeviceId } from "./devices";
+import type { LanguageId } from "./languages";
+import { setPaletteFromIcon } from "./palette";
 import { STYLE_PRESETS, type StylePresetId } from "./presets";
-import { buildPrompt, type ShotRole } from "./prompts";
-import { upscaleToAppStore } from "@/lib/generation/upscale";
+import {
+  buildBrandHeroPrompt,
+  buildPrompt,
+  type BrandHeroInput,
+  type SetPalette,
+  type ShotRole,
+} from "./prompts";
+import { upscaleShot } from "@/lib/generation/upscale";
 
 export type Brief = {
   appName: string;
@@ -11,75 +20,78 @@ export type Brief = {
   audience?: string;
   category: string;
   stylePreset: StylePresetId;
+  language: LanguageId;
+  device: DeviceId;
   referenceScreenshots: readonly [string, string, string];
+  appIcon: string;
 };
 
 export type SetOutcome =
   | { kind: "ok"; shots: string[] }
   | { kind: "failed"; failed: number; total: number };
 
-const ROLES: ShotRole[] = [
-  "hero_feature",
-  "differentiator",
-  "another_feature",
-];
+type SetImage = "brand_hero" | ShotRole;
 
-const ACTIVE_ROLES: ShotRole[] =
-  process.env.NODE_ENV === "development" ? ["hero_feature"] : ROLES;
+const ROLES: ShotRole[] = ["hero_feature", "differentiator", "another_feature"];
 
-const REF_INDEX: Record<ShotRole, number> = {
+function activeRoles(): ShotRole[] {
+  const devHeroOnly =
+    process.env.NODE_ENV === "development" &&
+    process.env.DEV_FULL_SET !== "true";
+  return devHeroOnly ? ["hero_feature"] : ROLES;
+}
+
+const REF_INDEX: Record<ShotRole, 0 | 1 | 2> = {
   hero_feature: 0,
   differentiator: 1,
   another_feature: 2,
 };
 
-async function runShot({
-  role,
-  ctx,
+async function runImage({
+  image,
+  prompt,
+  referenceImage,
+  device,
   log,
 }: {
-  role: ShotRole;
-  ctx: {
-    appName: string;
-    pitch: string;
-    audience?: string;
-    category: string;
-    stylePreset: StylePresetId;
-    screenshotDataUrls: readonly [string, string, string];
-  };
+  image: SetImage;
+  prompt: string;
+  referenceImage: string;
+  device: DeviceId;
   log: Logger;
 }): Promise<string> {
-  const preset = STYLE_PRESETS[ctx.stylePreset];
-  const prompt = buildPrompt({
-    appName: ctx.appName,
-    pitch: ctx.pitch,
-    audience: ctx.audience,
-    category: ctx.category,
-    role,
-    preset,
-  });
-  const idx = REF_INDEX[role];
-  const referenceImages = [ctx.screenshotDataUrls[idx]];
-
+  const size = DEVICES[device];
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const b64 = await generateImage({ prompt, referenceImages, imageSize: "1K" });
-      const png = await upscaleToAppStore(b64);
+      const b64 = await generateImage({
+        prompt,
+        referenceImages: [referenceImage],
+        aspectRatio: size.aspectRatio,
+        imageSize: "1K",
+      });
+      const png = await upscaleShot({
+        b64,
+        width: size.width,
+        height: size.height,
+      });
       return `data:image/png;base64,${png.toString("base64")}`;
     } catch (err) {
       lastError = err;
-      log.warn({ err, role, attempt }, "shot attempt failed");
+      log.warn({ err, image, attempt }, "image attempt failed");
       if (attempt === 0) {
         await new Promise((r) => setTimeout(r, 500 + Math.random() * 500));
       }
     }
   }
-  log.error({ err: lastError, role }, "shot exhausted retries");
+  log.error({ err: lastError, image }, "image exhausted retries");
   throw lastError;
 }
 
-/** No database, never throws. Up to 2 attempts per Shot. One failed Shot fails the Set. */
+function dataUrlBytes(dataUrl: string): Buffer {
+  return Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
+}
+
 export async function generateSet({
   brief,
   log,
@@ -87,26 +99,49 @@ export async function generateSet({
   brief: Brief;
   log: Logger;
 }): Promise<SetOutcome> {
-  const results = await Promise.allSettled(
-    ACTIVE_ROLES.map((role) =>
-      runShot({
-        role,
-        ctx: {
-          appName: brief.appName,
-          pitch: brief.pitch,
-          audience: brief.audience,
-          category: brief.category,
-          stylePreset: brief.stylePreset,
-          screenshotDataUrls: brief.referenceScreenshots,
-        },
+  const roles = activeRoles();
+  const total = roles.length + 1;
+
+  const palette = await setPaletteFromIcon(dataUrlBytes(brief.appIcon)).catch(
+    (err: unknown): SetPalette | undefined => {
+      log.warn({ err }, "set palette could not be read; Set runs without it");
+      return undefined;
+    },
+  );
+
+  const shared: BrandHeroInput = {
+    appName: brief.appName,
+    pitch: brief.pitch,
+    audience: brief.audience,
+    category: brief.category,
+    preset: STYLE_PRESETS[brief.stylePreset],
+    language: brief.language,
+    device: brief.device,
+    palette,
+  };
+
+  const results = await Promise.allSettled([
+    runImage({
+      image: "brand_hero",
+      prompt: buildBrandHeroPrompt(shared),
+      referenceImage: brief.appIcon,
+      device: brief.device,
+      log,
+    }),
+    ...roles.map((role) =>
+      runImage({
+        image: role,
+        prompt: buildPrompt({ ...shared, role }),
+        referenceImage: brief.referenceScreenshots[REF_INDEX[role]],
+        device: brief.device,
         log,
       }),
     ),
-  );
+  ]);
 
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length > 0) {
-    return { kind: "failed", failed: failed.length, total: ACTIVE_ROLES.length };
+    return { kind: "failed", failed: failed.length, total };
   }
   return {
     kind: "ok",

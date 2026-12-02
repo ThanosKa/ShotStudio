@@ -1,7 +1,11 @@
 import { createClerkClient } from "@clerk/nextjs/server";
 import type Stripe from "stripe";
 import { grant } from "@/lib/credits";
-import { createUserIfAbsent, ensureUser, pickUserEmail } from "@/lib/identity/user-sync";
+import {
+  createUserIfAbsent,
+  ensureUser,
+  pickUserEmail,
+} from "@/lib/identity/user-sync";
 import { CREDIT_PACKAGE_LIST, getCreditPackage } from "@/lib/packages";
 import { stripe } from "@/lib/stripe";
 
@@ -43,7 +47,8 @@ async function resolvePackageId(
     limit: 10,
   });
   for (const item of lineItems.data) {
-    const priceId = typeof item.price === "string" ? item.price : item.price?.id;
+    const priceId =
+      typeof item.price === "string" ? item.price : item.price?.id;
     if (!priceId) continue;
     const pack = CREDIT_PACKAGE_LIST.find((p) => p.stripePriceId === priceId);
     if (pack) return pack.id;
@@ -70,7 +75,10 @@ async function phase1BackfillClerkUsers(): Promise<{
 
     for (const user of page.data) {
       const email = pickUserEmail({
-        addresses: user.emailAddresses.map((a) => ({ id: a.id, email: a.emailAddress })),
+        addresses: user.emailAddresses.map((a) => ({
+          id: a.id,
+          email: a.emailAddress,
+        })),
         primaryId: user.primaryEmailAddressId,
       });
       if (!email) {
@@ -160,7 +168,10 @@ async function main() {
       ? "MODE: APPLY — this writes to the database in DATABASE_URL"
       : "MODE: DRY RUN — nothing is written. Re-run with --apply to commit.",
   );
-  if (SINCE) log(`Window: purchases created on/after ${new Date(SINCE * 1000).toISOString()}`);
+  if (SINCE)
+    log(
+      `Window: purchases created on/after ${new Date(SINCE * 1000).toISOString()}`,
+    );
   log("");
 
   log("Phase 1 — Clerk users → users table");
@@ -181,8 +192,13 @@ async function main() {
       continue;
     }
     try {
-      if (plan.email) await createUserIfAbsent({ userId: plan.userId, email: plan.email });
-      const { balance } = await grant({ userId: plan.userId, credits: plan.credits, stripePaymentId: plan.sessionId });
+      if (plan.email)
+        await createUserIfAbsent({ userId: plan.userId, email: plan.email });
+      const { balance } = await grant({
+        userId: plan.userId,
+        credits: plan.credits,
+        stripePaymentId: plan.sessionId,
+      });
       granted++;
       log(`${label}  → balance ${balance}`);
     } catch (err) {

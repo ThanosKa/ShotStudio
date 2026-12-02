@@ -7,20 +7,13 @@ import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/marketing/json-ld";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { MdxContent } from "@/components/marketing/mdx-content";
-import {
-  categoriesByDemand,
-  categoryAnchor,
-} from "@/data/category-editorial";
+import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import {
   breadcrumbSchema,
   organizationSchema,
   websiteSchema,
 } from "@/lib/marketing/schema";
-import {
-  formatPublishedAt,
-  getAllPosts,
-  getPostBySlug,
-} from "@/lib/blog";
+import { formatPublishedAt, getAllPosts, getPostBySlug } from "@/lib/blog";
 import { APP_URL } from "@/lib/utils";
 
 export async function generateStaticParams() {
@@ -121,13 +114,13 @@ export default async function BlogPostPage({
                     "@type": "HowTo",
                     name: "Export App Store screenshots at the correct 2026 spec",
                     description:
-                      "Submit App Store screenshots that pass review on the first upload — correct resolution, color space, format, and aspect ratio for the iPhone 6.9\" display.",
+                      'Submit App Store screenshots that pass review on the first upload — correct resolution, color space, format, and aspect ratio for the iPhone 6.9" display.',
                     totalTime: "PT5M",
                     step: [
                       {
                         "@type": "HowToStep",
                         name: "Resize to 1290×2796 portrait",
-                        text: "Export each screenshot at exactly 1290×2796 pixels in portrait orientation. This is one of the three sizes Apple accepts for the 6.9\" iPhone display; with a 6.9\" set, Apple does not require a separate 6.5\" set.",
+                        text: 'Export each screenshot at exactly 1290×2796 pixels in portrait orientation. This is one of the three sizes Apple accepts for the 6.9" iPhone display; with a 6.9" set, Apple does not require a separate 6.5" set.',
                       },
                       {
                         "@type": "HowToStep",
@@ -167,7 +160,6 @@ export default async function BlogPostPage({
 
       <article className="py-14 md:py-16">
         <div className="mx-auto max-w-2xl px-6">
-
           <h1 className="text-balance text-heading-lg font-semibold md:text-[44px] md:leading-[1.1] md:tracking-[-1px]">
             {post.title}
           </h1>
@@ -204,8 +196,8 @@ export default async function BlogPostPage({
             </h2>
             <p className="mt-3 max-w-prose text-body-lg text-muted-foreground">
               ShotStudio is the indie iOS developer&rsquo;s screenshot tool — $7
-              one-time, preset matched to your category, ready for App Store Connect in under
-              a minute.
+              one-time, preset matched to your category, ready for App Store
+              Connect in under a minute.
             </p>
             <Show
               when="signed-in"
@@ -262,7 +254,7 @@ export default async function BlogPostPage({
                   >
                     {categoryAnchor(c)}
                   </Link>{" "}
-                  — {c.whatConverts[0].toLowerCase()}
+                  — {c.whatConverts[0]?.toLowerCase()}
                 </li>
               ))}
               <li>

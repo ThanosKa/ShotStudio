@@ -10,9 +10,9 @@ import { STYLE_PRESET_IDS } from "@/lib/generation/presets";
 async function rows<T = Record<string, unknown>>(
   query: ReturnType<typeof sql>,
 ): Promise<T[]> {
-  const res = (await db.execute(query)) as unknown;
+  const res: unknown = await db.execute(query);
   if (Array.isArray(res)) return res as T[];
-  return ((res as { rows: T[] }).rows ?? []) as T[];
+  return (res as { rows: T[] }).rows ?? [];
 }
 
 describe("fresh-database bootstrap", () => {
@@ -72,8 +72,8 @@ describe("fresh-database bootstrap", () => {
         and indexname = 'transactions_stripe_payment_id_uniq'
     `);
     expect(idx).toBeDefined();
-    expect(idx.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
-    expect(idx.indexdef).toMatch(/WHERE .*stripe_payment_id IS NOT NULL/i);
+    expect(idx?.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
+    expect(idx?.indexdef).toMatch(/WHERE .*stripe_payment_id IS NOT NULL/i);
   });
 
   test("users.stripe_customer_id unique index is PARTIAL (0003)", async () => {
@@ -83,8 +83,8 @@ describe("fresh-database bootstrap", () => {
         and indexname = 'users_stripe_customer_id_uniq'
     `);
     expect(idx).toBeDefined();
-    expect(idx.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
-    expect(idx.indexdef).toMatch(/WHERE .*stripe_customer_id IS NOT NULL/i);
+    expect(idx?.indexdef).toMatch(/CREATE UNIQUE INDEX/i);
+    expect(idx?.indexdef).toMatch(/WHERE .*stripe_customer_id IS NOT NULL/i);
   });
 
   test("multiple users may have a null stripe_customer_id", async () => {
@@ -149,7 +149,7 @@ describe("fresh-database bootstrap", () => {
       .insert(transactions)
       .values({ userId: "p4", type: "usage", amount: -1 })
       .returning({ id: transactions.id });
-    expect(row.id).toMatch(
+    expect(row?.id).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
     );
   });
@@ -159,10 +159,18 @@ describe("credit accounting on a fresh database", () => {
   test("grant → debit → refund leaves a balanced ledger", async () => {
     await ensureUser({ userId: "acct", email: "acct@test" });
 
-    const afterGrant = await grant({ userId: "acct", credits: 5, stripePaymentId: "cs_test_reconcile_1" });
+    const afterGrant = await grant({
+      userId: "acct",
+      credits: 5,
+      stripePaymentId: "cs_test_reconcile_1",
+    });
     expect(afterGrant).toEqual({ granted: true, balance: 5 });
 
-    const afterRefund = await refund({ userId: "acct", credits: 1, metadata: { reason: "generation_failed" } });
+    const afterRefund = await refund({
+      userId: "acct",
+      credits: 1,
+      metadata: { reason: "generation_failed" },
+    });
     expect(afterRefund).toBe(6);
 
     const ledger = await db
@@ -176,15 +184,27 @@ describe("credit accounting on a fresh database", () => {
       .from(users)
       .where(eq(users.id, "acct"));
 
-    expect(sum).toBe(u.credits);
+    expect(sum).toBe(u?.credits);
   });
 
   test("grant is idempotent per Stripe checkout session id (replay-safe)", async () => {
     await ensureUser({ userId: "acct2", email: "acct2@test" });
 
-    const a = await grant({ userId: "acct2", credits: 2, stripePaymentId: "cs_dup" });
-    const b = await grant({ userId: "acct2", credits: 2, stripePaymentId: "cs_dup" });
-    const c = await grant({ userId: "acct2", credits: 12, stripePaymentId: "cs_other" });
+    const a = await grant({
+      userId: "acct2",
+      credits: 2,
+      stripePaymentId: "cs_dup",
+    });
+    const b = await grant({
+      userId: "acct2",
+      credits: 2,
+      stripePaymentId: "cs_dup",
+    });
+    const c = await grant({
+      userId: "acct2",
+      credits: 12,
+      stripePaymentId: "cs_other",
+    });
 
     expect(a).toEqual({ granted: true, balance: 2 });
     expect(b).toEqual({ granted: false, balance: 2 });
@@ -198,13 +218,17 @@ describe("credit accounting on a fresh database", () => {
   });
 
   test("grant on a missing user row fails without granting credits", async () => {
-    await expect(grant({ userId: "nobody", credits: 5, stripePaymentId: "cs_ghost" })).rejects.toThrow();
+    await expect(
+      grant({ userId: "nobody", credits: 5, stripePaymentId: "cs_ghost" }),
+    ).rejects.toThrow();
 
     const ledger = await db.select().from(transactions);
     expect(ledger).toHaveLength(0);
   });
 
   test("refund on a missing user row throws UserNotFoundError", async () => {
-    await expect(refund({ userId: "nobody", credits: 1 })).rejects.toThrow(/User not found/);
+    await expect(refund({ userId: "nobody", credits: 1 })).rejects.toThrow(
+      /User not found/,
+    );
   });
 });
