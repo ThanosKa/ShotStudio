@@ -220,7 +220,7 @@ export default async function CategoryPage({
       <Section
         eyebrow="Workflow"
         title="Three uploads in. Three polished shots back."
-        description="Drop three raw simulator screenshots, name your app, write a one-line pitch. ShotStudio writes the headline, picks the preset, and returns three 1290×2796 shots ready for App Store Connect — in under a minute."
+        description="Drop your app icon and three raw simulator screenshots, name your app, write a one-line pitch. ShotStudio writes the headlines, picks the preset, and returns a brand image plus three polished shots ready for App Store Connect — in under a minute."
       >
         <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
           {[
