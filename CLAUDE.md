@@ -30,7 +30,7 @@ AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → 
 
 ## Deploy
 
-- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it once CI passes (`.github/workflows/deploy.yml`); the deploy stops if `drizzle/` changed, so the migration is applied first and then Run workflow is pressed. Hand deploy: README, "Deploy on Cloudflare Workers" (Node 24.22 or newer).
+- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it once CI passes (`.github/workflows/deploy.yml`); the deploy stops if `drizzle/` changed, so the migration is applied first and then Run workflow is pressed. Hand deploy: README, "Deploy on Cloudflare Workers" (Node 26 (`.nvmrc`)).
 - Logs: `npx wrangler tail shot-studio --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "ShotStudio (Cloudflare Worker)".
 - Errors: Better Stack Errors (Sentry SDK, `src/lib/error-tracking.ts`) gets server, Cron Trigger and browser errors, plus every `log.error({ err }, ...)` whose `err` is an `Error`, from the live site only; a build without `NEXT_PUBLIC_ERROR_TRACKING_ENV` sends nothing. An expected failure logged at `warn` stays out of it.
 
