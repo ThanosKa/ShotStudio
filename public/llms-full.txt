@@ -135,7 +135,7 @@ There is a free Basic plan ($0): all devices, all pre-made templates, all editor
 For one-time-pay indie use, ShotStudio ($7 for two sets, preset matched to your category, zero image persistence) and Previewed's $9.99 one-time Plus tier are the closest matches. AppMockUp Studio is free if you don't mind manual template editing. Rotato is the strongest pick if you also need 3D animation or App Preview videos.
 
 **Does Screenshots.pro export at the App Store 1290×2796 spec?**
-Yes — Screenshots.pro covers 23 devices including iPhone 6.9" portrait (1290×2796), iPad M4, and Pixel 8 Pro, with auto-export to App Store Connect's required device specs. The output spec is correct; the question is whether subscription pricing fits your launch cadence.
+Screenshots.pro's homepage lists 23 devices, including iPhone 16 Pro Max, iPad M4 and Pixel 8 (read 2026-11-30). It says it automatically resizes screenshots for the sizes the App Store requires, but does not state a 1290×2796 export size, so check the output size before you submit. It has a free Basic plan; paid plans start at $19 a month (annual billing is also offered).
 
 ### AppMockUp (https://shotstudio.dev/alternatives/appmockup)
 
@@ -168,7 +168,7 @@ Yes — Previewed supports iPhone 6.9" portrait output at 1080p+ on Plus and Pro
 ### Rotato (https://shotstudio.dev/alternatives/rotato)
 
 **Is Rotato worth it for indie iOS developers?**
-Rotato is best-in-class for 3D mockups and App Preview videos — 200,000+ users including Adobe, Google, Amazon. For an indie who needs three static App Store shots before tomorrow's submission, it's overkill. Right fit if your job is animation, not just screenshots.
+Rotato is best-in-class for 3D mockups and App Preview videos; its homepage claims 200,000+ brands and freelancers. For an indie who needs three static App Store shots before tomorrow's submission, it's overkill. Right fit if your job is animation, not just screenshots.
 
 **Is Rotato free?**
 No. Rotato is one-time pay, not a subscription. Its pricing page lists Basic at $79 (6 months of free updates), Standard at $89 and Premium at $199 (12 months each), as of 2026-11-27.
@@ -177,7 +177,7 @@ No. Rotato is one-time pay, not a subscription. Its pricing page lists Basic at 
 For static App Store screenshots specifically, ShotStudio ($7 one-time) is faster, cheaper, and runs in your browser without an install. For browser-based mockup composition, Previewed's $9.99 Plus tier covers similar ground without a desktop app. AppMockUp Studio is the free option for manual editing.
 
 **Does Rotato output App Store screenshots at the right spec?**
-Yes — Rotato includes App Store templates and exports at up to 8K resolution across 50+ formats including PNG, MP4, and ProRes4444. The iPhone 6.9" 1290×2796 portrait spec is built into the template library, and the Figma plugin lets you push exports straight into a design pipeline.
+Rotato lists App Store templates, 8K export (Premium plan only), ProRes4444 export and a Figma plugin, and says it supports 50+ image and video formats (rotato.app and rotato.app/pricing, read 2026-11-30). It does not publish a 1290×2796 spec on those pages, so check the export size before you submit.
 
 ### Shotbot (https://shotstudio.dev/alternatives/shotbot)
 
@@ -202,7 +202,7 @@ If you ship on both the App Store and Google Play, need iPad sizes, or localize 
 As of 2026-11-06, AppLaunchpad's pricing page lists a Free plan at $0 (10 templates, limited exports) and Pro at $15/mo billed monthly or $10/mo billed annually, which is $120 a year. Pro adds unlimited exports, 1,000+ templates, the AI translator and up to 100 projects. You can cancel any time; there is no one-time option.
 
 **What's a good alternative to AppLaunchpad?**
-For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of three 1290×2796 shots, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.
+For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.
 
 **Does AppLaunchpad export the right App Store sizes?**
 Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796, one of Apple's accepted 6.9" iPhone sizes, and nothing else: no iPad, no Android.
@@ -216,7 +216,7 @@ If you localize, ship on both stores, or update your listing often, AppScreens P
 As of 2026-11-09, AppScreens' pricing page lists a Free plan at $0 (1 saved project, up to 5 screens), Pro at $25/mo billed monthly or $99 a year billed annually, and Scale at $50/mo or $180 a year. There is no one-time plan: its FAQ suggests subscribing for a month and cancelling the renewal.
 
 **What's a good alternative to AppScreens?**
-For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of three 1290×2796 shots, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. AppLaunchpad is a cheaper subscription editor for both stores.
+For iPhone-only App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. AppLaunchpad is a cheaper subscription editor for both stores.
 
 **Does AppScreens write the screenshot captions for you?**
 Partly. AppScreens offers AI caption suggestions on the free plan and a fuller AI caption toolkit on Pro, but you place them into a layout you build. ShotStudio writes the headline from your pitch and renders it into each finished shot, so there is no layout step and no caption to edit afterwards.
