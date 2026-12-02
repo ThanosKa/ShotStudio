@@ -121,8 +121,8 @@ export default function AlternativesHubPage() {
                 <td className="py-4 pr-6 font-semibold">ShotStudio</td>
                 <td className="py-4 pr-6">$7 one-time (2 sets)</td>
                 <td className="py-4 text-muted-foreground">
-                  Opinionated: fixed three-shot template, iPhone 6.9-inch output
-                  only.{" "}
+                  Opinionated: fixed four-image template (brand image plus three
+                  shots), iPhone and iPad output.{" "}
                   <Link
                     href="/pricing"
                     className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
