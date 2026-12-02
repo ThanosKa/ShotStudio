@@ -16,7 +16,6 @@ export type ShotInput = {
   palette?: SetPalette;
 };
 
-/** One set of colors shared by every image of a Set, so the images read as one series. */
 export type SetPalette = {
   background: string;
   ink: string;
