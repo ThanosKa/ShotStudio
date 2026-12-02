@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s — ShotStudio",
   },
   description:
-    "Drop in three raw mobile screenshots. Get a polished three-shot App Store set back in under a minute. One-time pay.",
+    "Drop in your app icon and three raw screenshots. Get a polished four-image App Store set back in under a minute. One-time pay.",
   applicationName: "ShotStudio",
   keywords: [
     "App Store screenshots",

@@ -1,8 +1,8 @@
 const STEPS = [
   {
     n: "01",
-    title: "Upload three screenshots",
-    body: "Drop your hero feature, your differentiator, and one more. PNG or JPEG. They never touch our disk.",
+    title: "Upload your icon and three screenshots",
+    body: "Drop your app icon, then your hero feature, your differentiator, and one more. PNG or JPEG. They never touch our disk.",
   },
   {
     n: "02",
@@ -11,8 +11,8 @@ const STEPS = [
   },
   {
     n: "03",
-    title: "Download three polished shots",
-    body: "Three device-framed shots at 1290×2796 — one per source screen you uploaded, exactly what App Store Connect expects.",
+    title: "Download four polished images",
+    body: "A brand image from your icon, then three device-framed shots, one per screen you uploaded, all on one shared background at the size App Store Connect expects.",
   },
 ];
 

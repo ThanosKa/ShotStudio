@@ -262,9 +262,9 @@ export default function ScreenshotSizesToolPage() {
           </table>
         </div>
         <p className="mt-8 text-body-lg text-muted-foreground">
-          Resizing fixes the size, not the story. ShotStudio turns three raw app
-          screenshots into a polished three-shot set at the App Store size for a
-          one-time $7: see the{" "}
+          Resizing fixes the size, not the story. ShotStudio turns your app icon
+          and three raw screenshots into a polished four-image set at the App
+          Store size for a one-time $7: see the{" "}
           <Link href="/pricing" className={linkClass}>
             ShotStudio pricing page
           </Link>
