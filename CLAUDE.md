@@ -26,11 +26,12 @@ AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → 
 - The developer keeps `pnpm dev` running.
 - `pnpm test:user` creates the Clerk login `test@test.com` (password in `scripts/create-test-user.ts`) in whatever Clerk instance `.env.local` points at.
 - Tests: `pnpm test` runs once on in-memory PGlite (`pnpm test:watch` watches).
+- Done means `pnpm check` passes (lint, format check, type-check, tests); the pre-push hook in `.githooks/` runs it before every push. A PR into `dev` runs lint, format check and type-check in CI; a PR into `main` also runs tests, both builds and `check:worker-bundle`.
 - `db:migrate`, `db:push`, `db:reset` (drops every table), `db:reconcile` and `test:user` act on whatever `.env.local` points at.
 
 ## Deploy
 
-- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it once CI passes (`.github/workflows/deploy.yml`); the deploy stops if `drizzle/` changed, so the migration is applied first and then Run workflow is pressed. Hand deploy: README, "Deploy on Cloudflare Workers" (Node 26 (`.nvmrc`)).
+- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it straight from the push, without CI (`.github/workflows/deploy.yml`); the deploy stops if `drizzle/` changed, so the migration is applied first and then Run workflow is pressed. Hand deploy: README, "Deploy on Cloudflare Workers" (Node 26 (`.nvmrc`)).
 - Logs: `npx wrangler tail shot-studio --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "ShotStudio (Cloudflare Worker)".
 - Errors: Better Stack Errors (Sentry SDK, `src/lib/error-tracking.ts`) gets server, Cron Trigger and browser errors, plus every `log.error({ err }, ...)` whose `err` is an `Error`, from the live site only; a build without `NEXT_PUBLIC_ERROR_TRACKING_ENV` sends nothing. An expected failure logged at `warn` stays out of it.
 
