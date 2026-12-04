@@ -96,7 +96,7 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
     switchSteps: [
       "Export the three iPhone screens you were going to drop into a template; ShotStudio takes the same PNG or JPEG files.",
       "Type your app name and the one-line pitch from your App Store description. The headline is written from it, so there is no caption to draft.",
-      "Download three 1290×2796 PNGs in one ZIP for $7 one-time. Keep AppLaunchpad for the Google Play or iPad set if you need one.",
+      "Download three 1290×2796 PNGs in one ZIP for $7 one-time. Keep AppLaunchpad for the Google Play set if you need one.",
     ],
     categorySlugs: [
       "fitness-apps",
