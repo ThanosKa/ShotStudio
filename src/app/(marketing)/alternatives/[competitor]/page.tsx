@@ -196,7 +196,7 @@ export default async function CompetitorAlternativesPage({
       <Section
         eyebrow="ShotStudio"
         title={`What does ShotStudio do differently from ${data.name}?`}
-        description="ShotStudio is a one-time-pay App Store screenshot generator built for the indie iOS developer doing this once or twice a year. Your icon and three raw uploads in, a brand image and three polished 1290×2796 shots back, in under a minute, from $7. The preset is matched to your category and the headline is written from your pitch — you bring the screenshots and the app name."
+        description="ShotStudio is a one-time-pay App Store screenshot generator built for the indie iOS developer doing this once or twice a year. Your icon and three raw uploads in, a brand image and three polished shots back, for iPhone or iPad, in under a minute, from $7. The preset is matched to your category and the headline is written from your pitch — you bring the screenshots and the app name."
       >
         <ul className="grid gap-4 md:grid-cols-2">
           {[
