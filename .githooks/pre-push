@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the same checks as `pnpm check` before every push. `prepare` points git here.
+set -e
+pnpm check
