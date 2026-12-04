@@ -29,6 +29,12 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Checks
+
+- `pnpm check` runs lint, format check, type-check and tests. A pre-push hook (`.githooks/pre-push`, turned on by `pnpm install`) runs it before every push.
+- CI (`.github/workflows/ci.yml`) runs on pull requests only. A PR into `dev` runs lint, format check and type-check. A PR into `main` runs everything: `pnpm check`'s steps, the Next build, the Worker build and the bundle check. Merging into `dev` runs nothing. `[skip ci]` in the head commit skips a run.
+- Lint rules in `tooling/oxlint/` are copied from the Parcel repo.
+
 ## Deploy on Cloudflare Workers
 
 The app runs on Cloudflare Workers through [vinext](https://github.com/cloudflare/vinext). `NEXT_PUBLIC_*` values come from `.env.production.local` at build time, and every other value is a Worker secret declared in `cloudflare.config.ts`.
@@ -39,7 +45,7 @@ pnpm check:worker-bundle
 pnpm exec cf deploy --prebuilt
 ```
 
-All three need Node 26 (`.nvmrc`). `check:worker-bundle` fails if sharp got into the Worker or the Clerk publishable key was not baked in, both of which build without an error. **Merging to `main` updates the Worker**: `.github/workflows/deploy.yml` runs these commands once CI passes on `main`. If `drizzle/` changed it stops: apply the migration, then press Run workflow in the Actions tab. Run the commands yourself only to deploy by hand. CI runs lint, format check, type-check, tests, the Next build, the Worker build and the bundle check; the separate `deploy.yml` deploys once CI passes.
+All three need Node 26 (`.nvmrc`). `check:worker-bundle` fails if sharp got into the Worker or the Clerk publishable key was not baked in, both of which build without an error. **Merging to `main` updates the Worker**: `.github/workflows/deploy.yml` runs these commands on every push to `main`, without running CI again. If `drizzle/` changed it stops: apply the migration, then press Run workflow in the Actions tab. Run the commands yourself only to deploy by hand.
 
 The deploy also sets the Worker's Cron Trigger (every 5 minutes), which refunds Generations left `pending` by a run that was cut off (see `.claude/docs/generation.md`).
 
