@@ -60,8 +60,8 @@ Rules that apply to every pack:
 
 **Does not (v1 scope, deliberately):**
 
-- No Google Play / Android output. iPhone portrait only (1290×2796, Apple's 6.9" class).
-- No iPad, Apple Watch, or Mac output.
+- No Google Play / Android output. Portrait only, one device per set: iPhone (1290×2796, Apple's 6.9" class) or iPad (2064×2752, the 13" class).
+- No Apple Watch or Mac output.
 - No App Preview video or 3D animation.
 - No subscriptions, no team accounts, no shared credits.
 - No public API.
