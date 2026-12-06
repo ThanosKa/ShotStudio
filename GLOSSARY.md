@@ -20,6 +20,7 @@ ShotStudio is a single-tenant, one-time-pay tool that turns an app icon and thre
 - **Reference Screenshot** — A user-uploaded raw mobile screenshot fed to the model as image-to-image input for one Shot. _Avoid_ "input image", "source image", "uploaded screenshot".
 - **Style Preset** — One of the named personalities in `src/lib/generation/presets.ts` (`friendly`, `professional`, `minimal`, `bold`) bundling typography and headline voice. The palette is the Set Palette, from the App Icon, not the preset. _Avoid_ "theme", "style", "look".
 - **Category** — The app's App Store category; maps to a default Style Preset that the user can override. _Avoid_ "vertical", "genre".
+- **Wizard Draft** — A Brief the user is still filling in on the wizard: any field may be empty and any image still processing. Sending it turns it into a Brief. _Avoid_ "form state", "wizard state".
 - **Pending Generation** — A Generation row whose `status = 'pending'` — Credit already debited, work in flight. _Avoid_ "in-progress generation", "running job".
 - **Abandoned Generation** — A Pending Generation with no outcome more than 10 minutes after it started; the sweep fails and refunds it. _Avoid_ "stuck", "orphaned", "stale generation".
 
@@ -41,6 +42,10 @@ ShotStudio is a single-tenant, one-time-pay tool that turns an app icon and thre
 - **User Email** — The email stored on the User row: Clerk's primary email address, or the first address when no primary is set. Stripe's payment email is written only when no User row exists yet. _Avoid_ "billing email", "contact email".
 - **JIT User Sync** — The `ensureUser` upsert called on every authenticated entry point so a User row exists before any Billing or Generation work; closes the Clerk-vs-Stripe webhook race. _Avoid_ "user provisioning", "user bootstrap".
 - **User Anonymization** — On Clerk `user.deleted`, or when a new User's email is held by a row whose Clerk account no longer exists, replacing email with `deleted+<id>@anonymized.local` and nulling `stripeCustomerId` instead of deleting the row, to preserve the financial audit trail. _Avoid_ "user deletion", "user purge".
+
+### Marketing
+
+- **Product Facts** — What the public site states about the product that the code also defines: images per Set, the size of each Device, the Languages, and each Credit Pack's price and Credits. Taken from the code, never typed by hand. _Avoid_ "specs", "stats".
 
 ## Relationships
 
