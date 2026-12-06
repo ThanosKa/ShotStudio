@@ -36,7 +36,19 @@ import {
   type LanguageId,
 } from "@/lib/generation/languages";
 import {
+  AUDIENCE_MAX_CHARS,
+  BRIEF_MESSAGES,
+  PITCH_MAX_CHARS,
+  PITCH_MIN_CHARS,
+  briefFieldsSchema,
+  briefSchema,
+  encodeBrief,
+  firstProblem,
+  type Brief,
+} from "@/lib/generation/brief";
+import {
   CATEGORY_DEFAULT_PRESET,
+  CATEGORY_IDS,
   STYLE_PRESETS,
   formatCategory,
   type StylePresetId,
@@ -49,11 +61,6 @@ import { parseApiError } from "@/lib/http";
 import { checkAppIcon } from "@/lib/image/app-icon";
 import { compressImage } from "@/lib/image/compress";
 import { cn } from "@/lib/utils";
-import {
-  AUDIENCE_MAX_CHARS,
-  PITCH_MAX_CHARS,
-  PITCH_MIN_CHARS,
-} from "@/lib/validation/pitch";
 
 const generationResponseSchema = z.object({
   imageUrls: z.array(z.string()).optional(),
@@ -62,7 +69,12 @@ const generationResponseSchema = z.object({
 const GENERATION_FAILED =
   "Couldn't generate your screenshots. Please try again.";
 
-const CATEGORIES = Object.keys(CATEGORY_DEFAULT_PRESET);
+const APP_STEP_FIELDS = briefFieldsSchema.pick({
+  appName: true,
+  pitch: true,
+  audience: true,
+  category: true,
+});
 
 const LAST_STEP = WIZARD_STEPS.length - 1;
 
@@ -87,40 +99,11 @@ const EMPTY_SHOT: ShotState = {
   compressing: false,
 };
 
-async function requestGeneration({
-  appName,
-  pitch,
-  audience,
-  category,
-  stylePreset,
-  language,
-  device,
-  shots,
-  icon,
-}: {
-  appName: string;
-  pitch: string;
-  audience: string;
-  category: string;
-  stylePreset: string;
-  language: LanguageId;
-  device: DeviceId;
-  shots: ShotState[];
-  icon: ShotState;
-}): Promise<{ imageUrls: string[] } | { error: string }> {
+async function requestGeneration(
+  brief: Brief,
+): Promise<{ imageUrls: string[] } | { error: string }> {
   try {
-    const fd = new FormData();
-    fd.append("appName", appName.trim());
-    fd.append("pitch", pitch.trim());
-    if (audience.trim()) fd.append("audience", audience.trim());
-    fd.append("category", category);
-    fd.append("stylePreset", stylePreset);
-    fd.append("language", language);
-    fd.append("device", device);
-    shots.forEach((s, i) => {
-      if (s.file) fd.append(`screenshot_${i}`, s.file, s.file.name);
-    });
-    if (icon.file) fd.append("app_icon", icon.file, icon.file.name);
+    const fd = encodeBrief(brief);
     const res = await fetch("/api/generations", {
       method: "POST",
       body: fd,
@@ -160,7 +143,9 @@ export function Wizard() {
   const [notice, setNotice] = useState<string | null>(null);
   const [images, setImages] = useState<string[] | null>(null);
 
-  const effectivePreset = preset || (CATEGORY_DEFAULT_PRESET[category] ?? "");
+  const categoryId = CATEGORY_IDS.find((id) => id === category);
+  const effectivePreset =
+    preset || (categoryId ? CATEGORY_DEFAULT_PRESET[categoryId] : "");
   const pitchChars = pitch.trim().length;
   const audienceChars = audience.trim().length;
 
@@ -271,28 +256,26 @@ export function Wizard() {
 
   function validateStep(s: Step): string | null {
     if (s === 0) {
-      if (!appName.trim()) return "Please enter an app name.";
-      if (pitchChars < PITCH_MIN_CHARS)
-        return `Pitch must be at least ${PITCH_MIN_CHARS} characters.`;
-      if (pitchChars > PITCH_MAX_CHARS)
-        return `Pitch must be ${PITCH_MAX_CHARS} characters or fewer.`;
-      if (audienceChars > AUDIENCE_MAX_CHARS)
-        return `Audience must be ${AUDIENCE_MAX_CHARS} characters or fewer.`;
-      if (!category) return "Please select a category.";
-      return null;
+      const parsed = APP_STEP_FIELDS.safeParse({
+        appName,
+        pitch,
+        audience,
+        category,
+      });
+      return parsed.success ? null : firstProblem(parsed.error);
     }
     if (s === 1) {
       for (const [i, shot] of shots.entries()) {
         if (shot.compressing)
           return `Screenshot ${i + 1} is processing. Please wait.`;
-        if (!shot.file) return `Please upload screenshot ${i + 1}.`;
+        if (!shot.file) return BRIEF_MESSAGES.screenshot(i);
       }
       if (icon.compressing) return "Your app icon is processing. Please wait.";
-      if (!icon.file) return "Please upload your app icon.";
+      if (!icon.file) return BRIEF_MESSAGES.appIcon;
       return null;
     }
     if (s === 2) {
-      if (!effectivePreset) return "Please select a style preset.";
+      if (!effectivePreset) return BRIEF_MESSAGES.stylePreset;
       return null;
     }
     return null;
@@ -325,8 +308,7 @@ export function Wizard() {
         return;
       }
     }
-    setStatus("submitting");
-    const result = await requestGeneration({
+    const brief = briefSchema.safeParse({
       appName,
       pitch,
       audience,
@@ -334,9 +316,15 @@ export function Wizard() {
       stylePreset: effectivePreset,
       language,
       device,
-      shots,
-      icon,
+      referenceScreenshots: shots.map((s) => s.file),
+      appIcon: icon.file,
     });
+    if (!brief.success) {
+      setError(firstProblem(brief.error));
+      return;
+    }
+    setStatus("submitting");
+    const result = await requestGeneration(brief.data);
     if ("error" in result) {
       setStatus("error");
       setError(result.error);
@@ -513,7 +501,7 @@ function StepApp({
         <div className="grid gap-2">
           <Label htmlFor="category">Category</Label>
           <Combobox
-            items={CATEGORIES}
+            items={CATEGORY_IDS}
             value={category}
             onValueChange={(v) => setCategory(v ?? "")}
             itemToStringLabel={formatCategory}

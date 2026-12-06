@@ -1,4 +1,4 @@
-const APP_ICON_TYPES = ["image/png", "image/jpeg"];
+import { BRIEF_MESSAGES, isBriefImageType } from "@/lib/generation/brief";
 
 export function appIconProblem({
   type,
@@ -9,9 +9,7 @@ export function appIconProblem({
   width: number;
   height: number;
 }): string | null {
-  if (!APP_ICON_TYPES.includes(type)) {
-    return "Please upload your app icon as a PNG or JPEG.";
-  }
+  if (!isBriefImageType(type)) return BRIEF_MESSAGES.appIconType;
   if (width !== height) {
     return "Please upload a square app icon, such as your 1024×1024 PNG.";
   }

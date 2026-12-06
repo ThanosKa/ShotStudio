@@ -8,87 +8,25 @@ import {
 import { db, keepRequestAliveUntil } from "@/lib/db";
 import { generations } from "@/lib/db/schema";
 import { logger } from "@/lib/logger";
-import type { DeviceId } from "./devices";
-import type { LanguageId } from "./languages";
-import type { StylePresetId } from "./presets";
+import type { Brief } from "./brief";
 import { generateSet } from "./shot-set";
-
-export type RunGenerationInput = {
-  userId: string;
-  appName: string;
-  pitch: string;
-  audience?: string;
-  category: string;
-  stylePreset: StylePresetId;
-  language: LanguageId;
-  device: DeviceId;
-  screenshots: [File, File, File];
-  appIcon: File;
-};
 
 export type GenerationOutcome =
   | { kind: "ok"; generationId: string; imageUrls: string[] }
-  | { kind: "invalid_input"; message: string }
   | { kind: "insufficient_credits" }
   | { kind: "user_not_ready" }
   | { kind: "failed_and_refunded"; reason: string };
 
-const ALLOWED_SCREENSHOT_MIME = ["image/jpeg", "image/png"] as const;
-
-function isAllowedScreenshotMime(
-  type: string,
-): type is (typeof ALLOWED_SCREENSHOT_MIME)[number] {
-  return ALLOWED_SCREENSHOT_MIME.some((allowed) => allowed === type);
-}
-const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024;
-
-function validateScreenshots(
-  files: readonly File[],
-): { kind: "invalid_input"; message: string } | null {
-  for (const f of files) {
-    if (!isAllowedScreenshotMime(f.type)) {
-      return {
-        kind: "invalid_input",
-        message: "Screenshots must be JPEG or PNG.",
-      };
-    }
-    if (f.size > MAX_SCREENSHOT_BYTES) {
-      return {
-        kind: "invalid_input",
-        message: "Screenshot too large after compression.",
-      };
-    }
-  }
-  return null;
-}
-
-function validateAppIcon(
-  icon: File,
-): { kind: "invalid_input"; message: string } | null {
-  if (!isAllowedScreenshotMime(icon.type)) {
-    return {
-      kind: "invalid_input",
-      message: "Please upload your app icon as a PNG or JPEG.",
-    };
-  }
-  if (icon.size > MAX_SCREENSHOT_BYTES) {
-    return {
-      kind: "invalid_input",
-      message: "App icon too large after compression.",
-    };
-  }
-  return null;
-}
-
-async function debitAndStartGeneration(
-  input: Omit<
-    RunGenerationInput,
-    "pitch" | "audience" | "screenshots" | "appIcon"
-  >,
-): Promise<{ generationId: string }> {
+async function debitAndStartGeneration({
+  userId,
+  brief,
+}: {
+  userId: string;
+  brief: Brief;
+}): Promise<{ generationId: string }> {
   return db.transaction(async (tx) => {
     await debit({
-      userId: input.userId,
+      userId,
       metadata: { reason: "generation" },
       within: tx,
     });
@@ -96,12 +34,12 @@ async function debitAndStartGeneration(
     const [row] = await tx
       .insert(generations)
       .values({
-        userId: input.userId,
-        appName: input.appName,
-        stylePreset: input.stylePreset,
-        category: input.category,
-        language: input.language,
-        device: input.device,
+        userId,
+        appName: brief.appName,
+        stylePreset: brief.stylePreset,
+        category: brief.category,
+        language: brief.language,
+        device: brief.device,
         status: "pending",
       })
       .returning({ id: generations.id });
@@ -191,33 +129,33 @@ export async function refundAbandonedGenerations(
   return refunded;
 }
 
-export function runGeneration(
-  input: RunGenerationInput,
-): Promise<GenerationOutcome> {
+export function runGeneration(input: {
+  userId: string;
+  brief: Brief;
+}): Promise<GenerationOutcome> {
   const run = runGenerationToEnd(input);
   keepRequestAliveUntil(run);
   return run;
 }
 
-async function runGenerationToEnd(
-  input: RunGenerationInput,
-): Promise<GenerationOutcome> {
-  const { language, device } = input;
+async function runGenerationToEnd({
+  userId,
+  brief,
+}: {
+  userId: string;
+  brief: Brief;
+}): Promise<GenerationOutcome> {
   const log = logger.child({
     action: "generation.run",
-    userId: input.userId,
-    stylePreset: input.stylePreset,
-    language,
-    device,
+    userId,
+    stylePreset: brief.stylePreset,
+    language: brief.language,
+    device: brief.device,
   });
-
-  const invalid =
-    validateScreenshots(input.screenshots) ?? validateAppIcon(input.appIcon);
-  if (invalid) return invalid;
 
   let generationId: string;
   try {
-    const started = await debitAndStartGeneration(input);
+    const started = await debitAndStartGeneration({ userId, brief });
     generationId = started.generationId;
   } catch (err) {
     if (err instanceof InsufficientCreditsError) {
@@ -232,38 +170,13 @@ async function runGenerationToEnd(
   const shotLog = log.child({ generationId });
   shotLog.info("generation started");
 
-  const toDataUrl = async (f: File) => {
-    const buf = Buffer.from(await f.arrayBuffer());
-    return `data:${f.type};base64,${buf.toString("base64")}`;
-  };
-  const screenshotDataUrls = await Promise.all([
-    toDataUrl(input.screenshots[0]),
-    toDataUrl(input.screenshots[1]),
-    toDataUrl(input.screenshots[2]),
-  ]);
-  input.screenshots.splice(0);
-  const appIconDataUrl = await toDataUrl(input.appIcon);
-
-  const set = await generateSet({
-    brief: {
-      appName: input.appName,
-      pitch: input.pitch,
-      audience: input.audience,
-      category: input.category,
-      stylePreset: input.stylePreset,
-      language,
-      device,
-      referenceScreenshots: screenshotDataUrls,
-      appIcon: appIconDataUrl,
-    },
-    log: shotLog,
-  });
+  const set = await generateSet({ brief, log: shotLog });
 
   if (set.kind === "failed") {
     const reason = `Generation failed: ${set.failed}/${set.total} images failed`;
     try {
       await failAndRefund({
-        generation: { id: generationId, userId: input.userId },
+        generation: { id: generationId, userId },
         failureReason: reason,
         refundReason: "generation_failed",
       });

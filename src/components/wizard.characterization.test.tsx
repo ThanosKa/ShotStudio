@@ -170,6 +170,10 @@ describe("Wizard step 1 messages (characterization)", () => {
       "Audience must be 120 characters or fewer.",
     ],
     [{ category: "" }, "Please select a category."],
+    [
+      { appName: "x".repeat(61) },
+      "Please shorten your app name to 60 characters or fewer.",
+    ],
   ])("%o shows %s and stays on step 1", async (fields, message) => {
     const user = userEvent.setup();
     render(<Wizard />);
@@ -179,15 +183,5 @@ describe("Wizard step 1 messages (characterization)", () => {
 
     expect((await screen.findByRole("alert")).textContent).toBe(message);
     expect(screen.getByText("Step 1 of 3")).toBeTruthy();
-  });
-
-  it("lets a 61-character app name through to step 2 (the server refuses it)", async () => {
-    const user = userEvent.setup();
-    render(<Wizard />);
-
-    await fillStepApp(user, { appName: "x".repeat(61) });
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-
-    expect(screen.getByText("Step 2 of 3")).toBeTruthy();
   });
 });

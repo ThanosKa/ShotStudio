@@ -5,10 +5,11 @@ import { db, keepRequestAliveUntil } from "@/lib/db";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { generations, transactions, users } from "@/lib/db/schema";
 import { generateImage } from "@/lib/openrouter";
+import type { Brief } from "./brief";
 import { refundAbandonedGenerations, runGeneration } from "./lifecycle";
 
-function makeFile(name = "shot.png", type = "image/png", size = 1024): File {
-  return new File([new Uint8Array(size)], name, { type });
+function makeFile(): File {
+  return new File([new Uint8Array(1024)], "shot.png", { type: "image/png" });
 }
 
 const ICON_PNG = await sharp({
@@ -30,18 +31,21 @@ function shotPrompts(): string[] {
     .filter((prompt) => prompt.includes("Shot role:"));
 }
 
-function inputFor(userId: string) {
+function inputFor(userId: string, brief: Partial<Brief> = {}) {
   return {
     userId,
-    appName: "Acme",
-    pitch: "Track calories from a meal photo, no manual logging.",
-    audience: "Busy parents",
-    category: "productivity",
-    stylePreset: "friendly" as const,
-    language: "en" as const,
-    device: "iphone" as const,
-    screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
-    appIcon: appIcon(),
+    brief: {
+      appName: "Acme",
+      pitch: "Track calories from a meal photo, no manual logging.",
+      audience: "Busy parents",
+      category: "productivity",
+      stylePreset: "friendly",
+      language: "en",
+      device: "iphone",
+      referenceScreenshots: [makeFile(), makeFile(), makeFile()],
+      appIcon: appIcon(),
+      ...brief,
+    } satisfies Brief,
   };
 }
 
@@ -105,10 +109,7 @@ describe("runGeneration", () => {
     await userWithCredits("u_el", 2);
     vi.mocked(generateImage).mockClear();
 
-    const outcome = await runGeneration({
-      ...inputFor("u_el"),
-      language: "el",
-    });
+    const outcome = await runGeneration(inputFor("u_el", { language: "el" }));
 
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
@@ -153,10 +154,9 @@ describe("runGeneration", () => {
     await userWithCredits("u_de_fail", 2);
     vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
 
-    const outcome = await runGeneration({
-      ...inputFor("u_de_fail"),
-      language: "de",
-    });
+    const outcome = await runGeneration(
+      inputFor("u_de_fail", { language: "de" }),
+    );
 
     expect(outcome.kind).toBe("failed_and_refunded");
     expect(await creditsOf("u_de_fail")).toBe(2);
@@ -167,10 +167,7 @@ describe("runGeneration", () => {
     await userWithCredits("u_ipad", 2);
     vi.mocked(generateImage).mockReset();
 
-    const outcome = await runGeneration({
-      ...inputFor("u_ipad"),
-      device: "ipad",
-    });
+    const outcome = await runGeneration(inputFor("u_ipad", { device: "ipad" }));
 
     expect(outcome.kind).toBe("ok");
     if (outcome.kind !== "ok") return;
@@ -199,7 +196,7 @@ describe("runGeneration", () => {
     await userWithCredits("u_safe", 4);
 
     vi.mocked(generateImage).mockReset();
-    await runGeneration({ ...inputFor("u_safe"), device: "ipad" });
+    await runGeneration(inputFor("u_safe", { device: "ipad" }));
     const ipadPrompts = vi
       .mocked(generateImage)
       .mock.calls.map(([args]) => args.prompt);
@@ -221,11 +218,7 @@ describe("runGeneration", () => {
 
     for (const device of ["ipad", "iphone"] as const) {
       vi.mocked(generateImage).mockReset();
-      await runGeneration({
-        ...inputFor("u_nodevice"),
-        language: "es",
-        device,
-      });
+      await runGeneration(inputFor("u_nodevice", { language: "es", device }));
       const prompts = vi
         .mocked(generateImage)
         .mock.calls.map(([args]) => args.prompt);
@@ -269,10 +262,9 @@ describe("runGeneration", () => {
     await userWithCredits("u_ipad_fail", 2);
     vi.mocked(generateImage).mockRejectedValue(new Error("openrouter down"));
 
-    const outcome = await runGeneration({
-      ...inputFor("u_ipad_fail"),
-      device: "ipad",
-    });
+    const outcome = await runGeneration(
+      inputFor("u_ipad_fail", { device: "ipad" }),
+    );
 
     expect(outcome.kind).toBe("failed_and_refunded");
     expect(await creditsOf("u_ipad_fail")).toBe(2);
@@ -339,31 +331,6 @@ describe("runGeneration", () => {
     expect(txs).toHaveLength(0);
   });
 
-  test("rejects oversized screenshot before any debit", async () => {
-    await ensureUser({ userId: "u_big", email: "u_big@test" });
-    await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_big"));
-
-    const tooBig = makeFile("big.png", "image/png", 6 * 1024 * 1024);
-    const outcome = await runGeneration({
-      ...inputFor("u_big"),
-      screenshots: [tooBig, makeFile(), makeFile()],
-    });
-
-    expect(outcome.kind).toBe("invalid_input");
-
-    const [u] = await db
-      .select({ credits: users.credits })
-      .from(users)
-      .where(eq(users.id, "u_big"));
-    expect(u?.credits).toBe(5);
-
-    const txs = await db
-      .select()
-      .from(transactions)
-      .where(eq(transactions.userId, "u_big"));
-    expect(txs).toHaveLength(0);
-  });
-
   test("the Set leads with a Brand Hero made from the App Icon, in the Device's size", async () => {
     await userWithCredits("u_brand", 2);
     vi.mocked(generateImage).mockReset();
@@ -408,44 +375,6 @@ describe("runGeneration", () => {
       .from(generations)
       .where(eq(generations.userId, "u_brand_fail"));
     expect(gen?.status).toBe("failed");
-  });
-
-  test.each([
-    ["a GIF", makeFile("icon.gif", "image/gif")],
-    ["an oversized file", makeFile("icon.png", "image/png", 6 * 1024 * 1024)],
-  ])("rejects %s as the App Icon before any debit", async (_label, icon) => {
-    await userWithCredits("u_icon_bad", 5);
-
-    const outcome = await runGeneration({
-      ...inputFor("u_icon_bad"),
-      appIcon: icon,
-    });
-
-    expect(outcome.kind).toBe("invalid_input");
-    expect(await creditsOf("u_icon_bad")).toBe(5);
-    const txs = await db
-      .select()
-      .from(transactions)
-      .where(eq(transactions.userId, "u_icon_bad"));
-    expect(txs).toHaveLength(0);
-  });
-
-  test("rejects screenshot with disallowed MIME before any debit", async () => {
-    await ensureUser({ userId: "u_mime", email: "u_mime@test" });
-    await db.update(users).set({ credits: 5 }).where(eq(users.id, "u_mime"));
-
-    const outcome = await runGeneration({
-      ...inputFor("u_mime"),
-      screenshots: [makeFile("bad.gif", "image/gif"), makeFile(), makeFile()],
-    });
-
-    expect(outcome.kind).toBe("invalid_input");
-
-    const [u] = await db
-      .select({ credits: users.credits })
-      .from(users)
-      .where(eq(users.id, "u_mime"));
-    expect(u?.credits).toBe(5);
   });
 });
 
