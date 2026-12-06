@@ -6,7 +6,7 @@ import { getAllPostMetas } from "@/lib/blog";
 import { isCategoryPruned, isCompetitorPruned } from "@/lib/marketing/pruned";
 
 const REVISED = {
-  home: "2026-12-02",
+  home: "2026-12-06",
   pricing: "2026-12-02",
   screenshotsForHub: "2026-11-13",
   alternativesHub: "2026-11-25",

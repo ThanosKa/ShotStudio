@@ -7,7 +7,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Where are my screenshots stored?",
-    a: "Nowhere. Uploads are passed to the model in-memory and dropped after generation. Outputs are returned to your browser only — there's no images table, no S3 bucket, no thumbnail cache.",
+    a: "ShotStudio does not save them. Your uploads go to the image model (OpenAI's, through OpenRouter) to make the set, and the finished images come back to your browser only: there is no images table, no S3 bucket and no thumbnail cache.",
   },
   {
     q: "What if a generation fails?",
@@ -16,6 +16,10 @@ export const FAQS: Faq[] = [
   {
     q: "Can I edit the text after?",
     a: "Not inside ShotStudio. The headline is rendered into each image, so what you download is a finished PNG. To change the wording, generate a new set with a different pitch (one credit), or touch up the PNG in any image editor.",
+  },
+  {
+    q: "Does the AI redraw my screens?",
+    a: "It redraws them from your uploads. An image model (OpenAI's, through OpenRouter) renders each finished image, screen included, and every shot's prompt tells it to reproduce your screenshot exactly as captured: same layout, text, colors, photos and status bar, with no other UI in the image. The result stays close to your app, but it is not a paste of your pixels, so small text or fine detail can come out slightly different. Check every image before you upload it to App Store Connect. A new set costs one credit.",
   },
   {
     q: "What sizes do I get?",
