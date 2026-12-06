@@ -4,17 +4,17 @@ ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit =
 
 ## Starter
 - Price: $7 USD (one-time)
-- Includes: 2 generation sets (6 images)
+- Includes: 2 generation sets (8 images)
 - Features: All 4 style presets, AI-written headline.
 
 ## Growth (most chosen)
 - Price: $17 USD (one-time)
-- Includes: 5 generation sets (15 images)
+- Includes: 5 generation sets (20 images)
 - Features: Same as Starter. Best per-set value if you A/B test copy or hero angles.
 
 ## Studio
 - Price: $37 USD (one-time)
-- Includes: 12 generation sets (36 images)
+- Includes: 12 generation sets (48 images)
 - Features: Same as Growth. Lowest per-set price — built for indie portfolios and small studios shipping a few apps a year.
 
 ## What every plan includes

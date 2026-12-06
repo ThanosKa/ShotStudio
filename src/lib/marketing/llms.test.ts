@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CATEGORIES } from "@/data/categories";
 import { COMPETITORS } from "@/data/competitors";
+import { SET_SIZE } from "@/lib/generation/shot-set";
 import { CREDIT_PACKAGE_LIST } from "@/lib/packages";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
@@ -20,7 +21,7 @@ function priceLabel(cents: number): string {
 }
 
 function imageCount(credits: number): number {
-  return credits * 3;
+  return credits * SET_SIZE;
 }
 
 describe("pricing facts stay in sync with packages.ts", () => {

@@ -34,6 +34,8 @@ type SetImage = "brand_hero" | ShotRole;
 
 const ROLES: ShotRole[] = ["hero_feature", "differentiator", "another_feature"];
 
+export const SET_SIZE = ROLES.length + 1;
+
 function activeRoles(): ShotRole[] {
   const devHeroOnly =
     process.env.NODE_ENV === "development" &&

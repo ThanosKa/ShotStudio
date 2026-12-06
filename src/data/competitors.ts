@@ -129,7 +129,7 @@ export const COMPETITORS: Competitor[] = [
     faq: [
       {
         q: "Is Previewed worth it for indie iOS developers?",
-        a: "The $9.99 Plus tier is the closest one-time-pay option in the category — a fair fit if you want 3D snapshots or promo video output alongside static screenshots. The 10-export cap on Plus matters if you A/B-test multiple sets. If you only need polished static shots, ShotStudio's $7 Starter pack buys two full sets of three, with no export cap on what you download.",
+        a: "The $9.99 Plus tier is the closest one-time-pay option in the category — a fair fit if you want 3D snapshots or promo video output alongside static screenshots. The 10-export cap on Plus matters if you A/B-test multiple sets. If you only need polished static shots, ShotStudio's $7 Starter pack buys two full sets of four, with no export cap on what you download.",
       },
       {
         q: "Is Previewed free?",

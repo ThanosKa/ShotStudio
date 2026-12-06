@@ -132,7 +132,7 @@ export default function BlogIndexPage() {
               label: "ShotStudio pricing — $7, $17, $37 one-time",
               eyebrow: "No subscription",
               description:
-                "1 credit = 1 set = 3 polished 1290×2796 shots. Credits never expire; failed generations refund automatically.",
+                "1 credit = 1 set = 4 polished images (a brand image plus 3 shots). Credits never expire; failed generations refund automatically.",
             },
           ]}
         />
