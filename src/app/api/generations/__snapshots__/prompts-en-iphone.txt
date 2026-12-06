@@ -1,0 +1,46 @@
+--- reference data:image/png;base64,bm90IGFuIGltYWdl | 9:16 | 1K
+App Store brand hero image for "Acme" (dev tools): the first image in the listing, the app's poster.
+What the app does: Track calories from a meal photo, no manual logging.
+Canvas: portrait. It holds exactly three elements, stacked and centered top to bottom: the app icon, the app name "Acme", then the tagline. Everything else is background.
+Icon: the attached image is the app icon. Reproduce it exactly — same shape, colors and proportions — as a large rounded-square tile with a soft shadow, about a third of the canvas width.
+App name: "Acme" spelled exactly, bold, directly under the icon, about as wide as the icon.
+Tagline: a punchy 2-5 word marketing tagline in English, written as native English copy (not a translation of an English line), every word spelled exactly, in the Latin alphabet. Voice: considered, short sentences, calm. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: restrained sans, plenty of whitespace, type does the work.
+Background: built from the icon's own colors — a calm gradient or flat field in its main color or its darkest color, with at most a few large, soft shapes echoing the icon's forms. Bold, simple and poster-like, with the icon as the only object.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge — the final image is cropped to a narrower aspect ratio, so anything near the side edges is cut off.
+
+--- reference data:image/jpeg;base64,cmVmLTA= | 9:16 | 1K
+App Store screenshot for "Acme" (dev tools).
+Shot role: hero_feature — the hook — lead with the single biggest outcome the app delivers.
+What the app does: Track calories from a meal photo, no manual logging.
+Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the iPhone showing the app. Everything else is background.
+Tagline: a punchy 2-7 word marketing tagline in English, written as native English copy (not a translation of an English line), every word spelled exactly, in the Latin alphabet. Voice: considered, short sentences, calm. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: restrained sans, plenty of whitespace, type does the work.
+Device: a modern iPhone 16 Pro mockup at its natural proportions: slim uniform bezels, Dynamic Island, titanium frame. The whole phone is visible, centered, with breathing room below it.
+Screen: the attached reference screenshot is the iPhone's screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.
+Background: a soft backdrop in the reference's own theme (light behind a light app, dark behind a dark app), built from its dominant palette. Use 1-2 accent colors sampled from the reference, sparingly, for the highlighted tagline word and at most one subtle decorative shape.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge — the final image is cropped to a narrower aspect ratio, so anything near the side edges is cut off.
+
+--- reference data:image/jpeg;base64,cmVmLTE= | 9:16 | 1K
+App Store screenshot for "Acme" (dev tools).
+Shot role: differentiator — the journey — show one specific action the app makes effortless.
+What the app does: Track calories from a meal photo, no manual logging.
+Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the iPhone showing the app. Everything else is background.
+Tagline: a punchy 2-7 word marketing tagline in English, written as native English copy (not a translation of an English line), every word spelled exactly, in the Latin alphabet. Voice: considered, short sentences, calm. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: restrained sans, plenty of whitespace, type does the work.
+Device: a modern iPhone 16 Pro mockup at its natural proportions: slim uniform bezels, Dynamic Island, titanium frame. The whole phone is visible, centered, with breathing room below it.
+Screen: the attached reference screenshot is the iPhone's screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.
+Background: a soft backdrop in the reference's own theme (light behind a light app, dark behind a dark app), built from its dominant palette. Use 1-2 accent colors sampled from the reference, sparingly, for the highlighted tagline word and at most one subtle decorative shape.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge — the final image is cropped to a narrower aspect ratio, so anything near the side edges is cut off.
+
+--- reference data:image/jpeg;base64,cmVmLTI= | 9:16 | 1K
+App Store screenshot for "Acme" (dev tools).
+Shot role: another_feature — the closer — supporting feature or moment of trust.
+What the app does: Track calories from a meal photo, no manual logging.
+Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the iPhone showing the app. Everything else is background.
+Tagline: a punchy 2-7 word marketing tagline in English, written as native English copy (not a translation of an English line), every word spelled exactly, in the Latin alphabet. Voice: considered, short sentences, calm. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: restrained sans, plenty of whitespace, type does the work.
+Device: a modern iPhone 16 Pro mockup at its natural proportions: slim uniform bezels, Dynamic Island, titanium frame. The whole phone is visible, centered, with breathing room below it.
+Screen: the attached reference screenshot is the iPhone's screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.
+Background: a soft backdrop in the reference's own theme (light behind a light app, dark behind a dark app), built from its dominant palette. Use 1-2 accent colors sampled from the reference, sparingly, for the highlighted tagline word and at most one subtle decorative shape.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge — the final image is cropped to a narrower aspect ratio, so anything near the side edges is cut off.
