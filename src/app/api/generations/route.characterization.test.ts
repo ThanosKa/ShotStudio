@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { generations, transactions, users } from "@/lib/db/schema";
 import { ensureUser } from "@/lib/identity/user-sync";
-import { generateImage } from "@/lib/openrouter";
 import { POST } from "./route";
 
 const clerk = vi.hoisted(() => ({
@@ -113,25 +112,21 @@ describe("POST /api/generations 400s before the Debit (characterization)", () =>
   it.each<
     [string, { fields?: Record<string, string | null>; files?: Files }, string]
   >([
-    [
-      "no app name",
-      { fields: { appName: null } },
-      "Invalid input: expected string, received null",
-    ],
+    ["no app name", { fields: { appName: null } }, "Please enter an app name."],
     [
       "a blank app name",
       { fields: { appName: "   " } },
-      "Too small: expected string to have >=1 characters",
+      "Please enter an app name.",
     ],
     [
       "a 61-character app name",
       { fields: { appName: "x".repeat(61) } },
-      "Too big: expected string to have <=60 characters",
+      "Please shorten your app name to 60 characters or fewer.",
     ],
     [
       "no pitch",
       { fields: { pitch: null } },
-      "Invalid input: expected string, received null",
+      "Pitch must be at least 10 characters.",
     ],
     [
       "a 9-character pitch",
@@ -151,22 +146,27 @@ describe("POST /api/generations 400s before the Debit (characterization)", () =>
     [
       "no category",
       { fields: { category: null } },
-      "Invalid input: expected string, received null",
+      "Please select a category.",
     ],
     [
       "an empty category",
       { fields: { category: "" } },
-      "Too small: expected string to have >=1 characters",
+      "Please select a category.",
+    ],
+    [
+      "a Category outside the wizard's list",
+      { fields: { category: "made up" } },
+      "Please select a category.",
     ],
     [
       "no style preset",
       { fields: { stylePreset: null } },
-      'Invalid option: expected one of "friendly"|"professional"|"minimal"|"bold"',
+      "Please select a style preset.",
     ],
     [
       "an unknown style preset",
       { fields: { stylePreset: "loud" } },
-      'Invalid option: expected one of "friendly"|"professional"|"minimal"|"bold"',
+      "Please select a style preset.",
     ],
     [
       "an unknown Language",
@@ -181,17 +181,17 @@ describe("POST /api/generations 400s before the Debit (characterization)", () =>
     [
       "no screenshot_0",
       { files: { screenshot_0: null } },
-      "Missing screenshot_0",
+      "Please upload screenshot 1.",
     ],
     [
       "no screenshot_1",
       { files: { screenshot_1: null } },
-      "Missing screenshot_1",
+      "Please upload screenshot 2.",
     ],
     [
       "no screenshot_2",
       { files: { screenshot_2: null } },
-      "Missing screenshot_2",
+      "Please upload screenshot 3.",
     ],
     [
       "no App Icon",
@@ -235,11 +235,5 @@ describe("POST /api/generations 400s before the Debit (characterization)", () =>
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: message });
     await expectNoDebit();
-  });
-
-  it("accepts a Category outside the wizard's list today", async () => {
-    vi.mocked(generateImage).mockClear();
-    const res = await post({ fields: { category: "made up" } });
-    expect(res.status).toBe(200);
   });
 });

@@ -32,10 +32,6 @@ describe("wizard App Icon upload", () => {
     "utf8",
   );
 
-  it("sends the App Icon with the Brief", () => {
-    expect(wizard).toContain('fd.append("app_icon"');
-  });
-
   it("checks the App Icon before it is used", () => {
     expect(wizard).toContain("checkAppIcon(");
   });

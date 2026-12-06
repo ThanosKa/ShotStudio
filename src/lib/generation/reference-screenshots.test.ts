@@ -66,16 +66,18 @@ describe("runGeneration reference screenshots", () => {
 
     const outcome = await runGeneration({
       userId: "u_refs",
-      appName: "Acme",
-      pitch: "Track calories from a meal photo, no manual logging.",
-      category: "productivity",
-      stylePreset: "friendly",
-      language: "en",
-      device: "iphone",
-      screenshots,
-      appIcon: new File([new Uint8Array(brandHero)], "icon.png", {
-        type: "image/png",
-      }),
+      brief: {
+        appName: "Acme",
+        pitch: "Track calories from a meal photo, no manual logging.",
+        category: "productivity",
+        stylePreset: "friendly",
+        language: "en",
+        device: "iphone",
+        referenceScreenshots: screenshots,
+        appIcon: new File([new Uint8Array(brandHero)], "icon.png", {
+          type: "image/png",
+        }),
+      },
     });
 
     expect(outcome.kind).toBe("ok");

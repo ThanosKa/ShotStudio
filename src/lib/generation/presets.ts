@@ -45,7 +45,21 @@ export function formatCategory(value: string): string {
   return value.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-export const CATEGORY_DEFAULT_PRESET: Record<string, StylePresetId> = {
+export const CATEGORY_IDS = [
+  "productivity",
+  "wellness",
+  "finance",
+  "games",
+  "social",
+  "education",
+  "lifestyle",
+  "dev tools",
+  "other",
+] as const;
+
+export type CategoryId = (typeof CATEGORY_IDS)[number];
+
+export const CATEGORY_DEFAULT_PRESET: Record<CategoryId, StylePresetId> = {
   productivity: "minimal",
   wellness: "friendly",
   finance: "professional",
