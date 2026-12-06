@@ -23,35 +23,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  DEFAULT_DEVICE,
-  DEVICE_IDS,
-  DEVICES,
-  type DeviceId,
-} from "@/lib/generation/devices";
-import {
-  DEFAULT_LANGUAGE,
-  LANGUAGE_IDS,
-  LANGUAGES,
-  type LanguageId,
-} from "@/lib/generation/languages";
+import { DEVICE_IDS, DEVICES, type DeviceId } from "@/lib/generation/devices";
+import { LANGUAGE_IDS, LANGUAGES } from "@/lib/generation/languages";
 import {
   AUDIENCE_MAX_CHARS,
-  BRIEF_MESSAGES,
   PITCH_MAX_CHARS,
   PITCH_MIN_CHARS,
-  briefFieldsSchema,
-  briefSchema,
   encodeBrief,
-  firstProblem,
   type Brief,
 } from "@/lib/generation/brief";
 import {
-  CATEGORY_DEFAULT_PRESET,
   CATEGORY_IDS,
   STYLE_PRESETS,
   formatCategory,
-  type StylePresetId,
 } from "@/lib/generation/presets";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { useMountEffect } from "@/hooks/use-mount-effect";
@@ -61,6 +45,18 @@ import { parseApiError } from "@/lib/http";
 import { checkAppIcon } from "@/lib/image/app-icon";
 import { compressImage } from "@/lib/image/compress";
 import { cn } from "@/lib/utils";
+import {
+  INITIAL_DRAFT,
+  LAST_STEP,
+  SHOT_SLOTS,
+  effectivePreset,
+  previewUrls,
+  updateDraft,
+  type DraftEvent,
+  type Slot,
+  type SlotId,
+  type WizardDraft,
+} from "@/components/wizard-draft";
 
 const generationResponseSchema = z.object({
   imageUrls: z.array(z.string()).optional(),
@@ -69,35 +65,16 @@ const generationResponseSchema = z.object({
 const GENERATION_FAILED =
   "Couldn't generate your screenshots. Please try again.";
 
-const APP_STEP_FIELDS = briefFieldsSchema.pick({
-  appName: true,
-  pitch: true,
-  audience: true,
-  category: true,
-});
-
-const LAST_STEP = WIZARD_STEPS.length - 1;
-
 const SHOT_LABELS = [
   "Hero feature",
   "Differentiator",
   "Another feature",
 ] as const;
 
-type Status = "idle" | "submitting" | "done" | "error";
-type Step = number;
-
-type ShotState = {
-  file: File | null;
-  previewUrl: string | null;
-  compressing: boolean;
-};
-
-const EMPTY_SHOT: ShotState = {
-  file: null,
-  previewUrl: null,
-  compressing: false,
-};
+type Phase =
+  | { kind: "editing" }
+  | { kind: "submitting" }
+  | { kind: "done"; images: string[] };
 
 async function requestGeneration(
   brief: Brief,
@@ -124,240 +101,92 @@ async function requestGeneration(
 
 export function Wizard() {
   const router = useRouter();
-  const [step, setStep] = useState<Step>(0);
-  const [appName, setAppName] = useState("");
-  const [pitch, setPitch] = useState("");
-  const [audience, setAudience] = useState("");
-  const [category, setCategory] = useState<string>("");
-  const [language, setLanguage] = useState<LanguageId>(DEFAULT_LANGUAGE);
-  const [device, setDevice] = useState<DeviceId>(DEFAULT_DEVICE);
-  const [shots, setShots] = useState<ShotState[]>([
-    EMPTY_SHOT,
-    EMPTY_SHOT,
-    EMPTY_SHOT,
-  ]);
-  const [icon, setIcon] = useState<ShotState>(EMPTY_SHOT);
-  const [preset, setPreset] = useState<StylePresetId | "">("");
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [images, setImages] = useState<string[] | null>(null);
-
-  const categoryId = CATEGORY_IDS.find((id) => id === category);
-  const effectivePreset =
-    preset || (categoryId ? CATEGORY_DEFAULT_PRESET[categoryId] : "");
-  const pitchChars = pitch.trim().length;
-  const audienceChars = audience.trim().length;
-
-  const previewUrls = useRef(new Set<string>());
+  const [draft, setDraft] = useState(INITIAL_DRAFT);
+  const [phase, setPhase] = useState<Phase>({ kind: "editing" });
+  const latest = useRef(draft);
 
   useMountEffect(() => () => {
-    for (const url of previewUrls.current) URL.revokeObjectURL(url);
+    for (const url of previewUrls(latest.current)) URL.revokeObjectURL(url);
   });
 
-  function updateShot({
-    idx,
-    updater,
-  }: {
-    idx: number;
-    updater: (s: ShotState) => ShotState;
-  }) {
-    setShots((prev) => prev.map((s, i) => (i === idx ? updater(s) : s)));
+  function dispatch(event: DraftEvent) {
+    const result = updateDraft({ draft: latest.current, event });
+    latest.current = result.draft;
+    setDraft(result.draft);
+    for (const effect of result.effects) {
+      switch (effect.kind) {
+        case "revoke":
+          URL.revokeObjectURL(effect.url);
+          break;
+        case "process":
+          void processIntoSlot(effect);
+          break;
+        case "send":
+          void send(effect.brief);
+          break;
+        default: {
+          const _exhaustive: never = effect;
+          return _exhaustive;
+        }
+      }
+    }
   }
 
-  async function compressIntoSlot({ idx, raw }: { idx: number; raw: File }) {
-    updateShot({
-      idx,
-      updater: (s) => {
-        if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
-        return { file: null, previewUrl: null, compressing: true };
-      },
-    });
+  async function processIntoSlot({ slot, file }: { slot: SlotId; file: File }) {
     try {
-      const compressed = await compressImage(raw);
-      const url = URL.createObjectURL(compressed);
-      previewUrls.current.add(url);
-      updateShot({
-        idx,
-        updater: () => ({
-          file: compressed,
-          previewUrl: url,
-          compressing: false,
-        }),
+      if (slot === "icon") {
+        const problem = await checkAppIcon(file);
+        if (problem) {
+          dispatch({ kind: "icon refused", problem });
+          return;
+        }
+      }
+      const compressed = await compressImage(file);
+      dispatch({
+        kind: "slot processed",
+        slot,
+        file: compressed,
+        previewUrl: URL.createObjectURL(compressed),
       });
     } catch {
-      updateShot({ idx, updater: () => EMPTY_SHOT });
-      setError("Couldn't process that image. Please try a PNG or JPEG file.");
+      dispatch({ kind: "slot failed", slot });
     }
   }
 
-  function setShotFile({ idx, file }: { idx: number; file: File | null }) {
-    if (!file) {
-      updateShot({
-        idx,
-        updater: (s) => {
-          if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
-          return EMPTY_SHOT;
-        },
-      });
-      return;
-    }
-    void compressIntoSlot({ idx, raw: file });
-  }
-
-  async function setIconFile(raw: File | null) {
-    setIcon((s) => {
-      if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
-      return raw
-        ? { file: null, previewUrl: null, compressing: true }
-        : EMPTY_SHOT;
-    });
-    if (!raw) return;
-    try {
-      const problem = await checkAppIcon(raw);
-      if (problem) {
-        setIcon(EMPTY_SHOT);
-        setError(problem);
-        return;
-      }
-      const compressed = await compressImage(raw);
-      const url = URL.createObjectURL(compressed);
-      previewUrls.current.add(url);
-      setIcon({ file: compressed, previewUrl: url, compressing: false });
-      setError(null);
-    } catch {
-      setIcon(EMPTY_SHOT);
-      setError("Couldn't process that image. Please try a PNG or JPEG file.");
-    }
-  }
-
-  function fillEmptySlots(files: File[]) {
-    const emptyIndices: number[] = [];
-    shots.forEach((s, i) => {
-      if (!s.file && !s.compressing) emptyIndices.push(i);
-    });
-    const used = files.slice(0, emptyIndices.length);
-    used.forEach((f, j) => {
-      const idx = emptyIndices[j];
-      if (idx !== undefined) void compressIntoSlot({ idx, raw: f });
-    });
-    if (used.length === 0) {
-      setNotice(
-        `All 3 slots are full. Remove a screenshot to add more — none of the ${files.length} picked were used.`,
-      );
-    } else if (files.length > used.length) {
-      setNotice(
-        `Picked ${files.length} — used the first ${used.length}. Remove a screenshot to add more.`,
-      );
-    } else {
-      setNotice(null);
-    }
-  }
-
-  function validateStep(s: Step): string | null {
-    if (s === 0) {
-      const parsed = APP_STEP_FIELDS.safeParse({
-        appName,
-        pitch,
-        audience,
-        category,
-      });
-      return parsed.success ? null : firstProblem(parsed.error);
-    }
-    if (s === 1) {
-      for (const [i, shot] of shots.entries()) {
-        if (shot.compressing)
-          return `Screenshot ${i + 1} is processing. Please wait.`;
-        if (!shot.file) return BRIEF_MESSAGES.screenshot(i);
-      }
-      if (icon.compressing) return "Your app icon is processing. Please wait.";
-      if (!icon.file) return BRIEF_MESSAGES.appIcon;
-      return null;
-    }
-    if (s === 2) {
-      if (!effectivePreset) return BRIEF_MESSAGES.stylePreset;
-      return null;
-    }
-    return null;
-  }
-
-  function next() {
-    setError(null);
-    const v = validateStep(step);
-    if (v) {
-      setError(v);
-      return;
-    }
-    setNotice(null);
-    if (step < LAST_STEP) setStep(step + 1);
-  }
-
-  function prev() {
-    setError(null);
-    setNotice(null);
-    if (step > 0) setStep(step - 1);
-  }
-
-  async function onSubmit() {
-    setError(null);
-    for (const s of WIZARD_STEPS.keys()) {
-      const v = validateStep(s);
-      if (v) {
-        setError(v);
-        setStep(s);
-        return;
-      }
-    }
-    const brief = briefSchema.safeParse({
-      appName,
-      pitch,
-      audience,
-      category,
-      stylePreset: effectivePreset,
-      language,
-      device,
-      referenceScreenshots: shots.map((s) => s.file),
-      appIcon: icon.file,
-    });
-    if (!brief.success) {
-      setError(firstProblem(brief.error));
-      return;
-    }
-    setStatus("submitting");
-    const result = await requestGeneration(brief.data);
+  async function send(brief: Brief) {
+    setPhase({ kind: "submitting" });
+    const result = await requestGeneration(brief);
     if ("error" in result) {
-      setStatus("error");
-      setError(result.error);
+      setPhase({ kind: "editing" });
+      dispatch({ kind: "generation failed", message: result.error });
       return;
     }
-    setImages(result.imageUrls);
-    setStatus("done");
+    setPhase({ kind: "done", images: result.imageUrls });
     router.refresh();
   }
 
   function reset() {
-    setStatus("idle");
-    setImages(null);
-    setError(null);
-    setNotice(null);
-    setStep(0);
+    setPhase({ kind: "editing" });
+    dispatch({ kind: "started over" });
   }
 
-  if (status === "done" && images) {
+  if (phase.kind === "done") {
     return (
       <ResultPanel
-        images={images}
-        appName={appName}
-        language={language}
-        device={device}
+        images={phase.images}
+        appName={draft.appName}
+        language={draft.language}
+        device={draft.device}
         onReset={reset}
       />
     );
   }
 
-  if (status === "submitting") {
-    return <GeneratingPanel device={device} />;
+  if (phase.kind === "submitting") {
+    return <GeneratingPanel device={draft.device} />;
   }
+
+  const { step, error, notice } = draft;
 
   return (
     <div className="mx-auto w-full max-w-4xl">
@@ -373,44 +202,11 @@ export function Wizard() {
       <Card className="mt-10 border-border/60">
         <CardContent className="space-y-10 p-8 sm:p-12">
           <div>
-            {step === 0 && (
-              <StepApp
-                appName={appName}
-                setAppName={setAppName}
-                pitch={pitch}
-                setPitch={setPitch}
-                pitchChars={pitchChars}
-                audience={audience}
-                setAudience={setAudience}
-                audienceChars={audienceChars}
-                category={category}
-                setCategory={(v) => {
-                  setCategory(v);
-                  setPreset("");
-                }}
-                language={language}
-                setLanguage={setLanguage}
-                device={device}
-                setDevice={setDevice}
-              />
-            )}
+            {step === 0 && <StepApp draft={draft} dispatch={dispatch} />}
             {step === 1 && (
-              <StepScreenshots
-                device={device}
-                shots={shots}
-                icon={icon}
-                setShotFile={setShotFile}
-                setIconFile={(f) => void setIconFile(f)}
-                fillEmptySlots={fillEmptySlots}
-              />
+              <StepScreenshots draft={draft} dispatch={dispatch} />
             )}
-            {step === 2 && (
-              <StepStyle
-                category={category}
-                effectivePreset={effectivePreset}
-                setPreset={setPreset}
-              />
-            )}
+            {step === 2 && <StepStyle draft={draft} dispatch={dispatch} />}
           </div>
 
           {error && (
@@ -430,16 +226,21 @@ export function Wizard() {
 
           <div className="flex items-center justify-between border-t border-border/60 pt-6">
             {step > 0 ? (
-              <Button variant="outline" onClick={prev}>
+              <Button
+                variant="outline"
+                onClick={() => dispatch({ kind: "previous step" })}
+              >
                 Back
               </Button>
             ) : (
               <span />
             )}
             {step < LAST_STEP ? (
-              <Button onClick={next}>Continue</Button>
+              <Button onClick={() => dispatch({ kind: "next step" })}>
+                Continue
+              </Button>
             ) : (
-              <Button onClick={() => void onSubmit()} size="lg">
+              <Button onClick={() => dispatch({ kind: "submitted" })} size="lg">
                 Generate
               </Button>
             )}
@@ -450,37 +251,15 @@ export function Wizard() {
   );
 }
 
-function StepApp({
-  appName,
-  setAppName,
-  pitch,
-  setPitch,
-  pitchChars,
-  audience,
-  setAudience,
-  audienceChars,
-  category,
-  setCategory,
-  language,
-  setLanguage,
-  device,
-  setDevice,
-}: {
-  appName: string;
-  setAppName: (v: string) => void;
-  pitch: string;
-  setPitch: (v: string) => void;
-  pitchChars: number;
-  audience: string;
-  setAudience: (v: string) => void;
-  audienceChars: number;
-  category: string;
-  setCategory: (v: string) => void;
-  language: LanguageId;
-  setLanguage: (v: LanguageId) => void;
-  device: DeviceId;
-  setDevice: (v: DeviceId) => void;
-}) {
+type StepProps = {
+  draft: WizardDraft;
+  dispatch: (event: DraftEvent) => void;
+};
+
+function StepApp({ draft, dispatch }: StepProps) {
+  const { appName, pitch, audience, category, language, device } = draft;
+  const pitchChars = pitch.trim().length;
+  const audienceChars = audience.trim().length;
   const pitchInvalid =
     pitchChars > 0 &&
     (pitchChars < PITCH_MIN_CHARS || pitchChars > PITCH_MAX_CHARS);
@@ -493,7 +272,9 @@ function StepApp({
           <Input
             id="appName"
             value={appName}
-            onChange={(e) => setAppName(e.target.value)}
+            onChange={(e) =>
+              dispatch({ kind: "edited", fields: { appName: e.target.value } })
+            }
             placeholder="My Awesome App"
             autoComplete="off"
           />
@@ -503,7 +284,12 @@ function StepApp({
           <Combobox
             items={CATEGORY_IDS}
             value={category}
-            onValueChange={(v) => setCategory(v ?? "")}
+            onValueChange={(v) =>
+              dispatch({
+                kind: "category chosen",
+                category: CATEGORY_IDS.find((id) => id === v) ?? "",
+              })
+            }
             itemToStringLabel={formatCategory}
           >
             <ComboboxInput id="category" placeholder="Select a category" />
@@ -527,7 +313,9 @@ function StepApp({
             value={language}
             onValueChange={(v) => {
               const picked = LANGUAGE_IDS.find((id) => id === v);
-              if (picked) setLanguage(picked);
+              if (picked) {
+                dispatch({ kind: "edited", fields: { language: picked } });
+              }
             }}
           >
             <SelectTrigger id="language" className="w-full">
@@ -551,7 +339,9 @@ function StepApp({
             value={device}
             onValueChange={(v) => {
               const picked = DEVICE_IDS.find((id) => id === v);
-              if (picked) setDevice(picked);
+              if (picked) {
+                dispatch({ kind: "edited", fields: { device: picked } });
+              }
             }}
           >
             <SelectTrigger id="device" className="w-full">
@@ -590,7 +380,9 @@ function StepApp({
         <Textarea
           id="pitch"
           value={pitch}
-          onChange={(e) => setPitch(e.target.value)}
+          onChange={(e) =>
+            dispatch({ kind: "edited", fields: { pitch: e.target.value } })
+          }
           placeholder="Track calories by snapping a photo of your meal."
           rows={3}
           maxLength={PITCH_MAX_CHARS + 50}
@@ -621,7 +413,9 @@ function StepApp({
         <Input
           id="audience"
           value={audience}
-          onChange={(e) => setAudience(e.target.value)}
+          onChange={(e) =>
+            dispatch({ kind: "edited", fields: { audience: e.target.value } })
+          }
           placeholder="Busy parents, fitness coaches, college students"
           maxLength={AUDIENCE_MAX_CHARS + 30}
         />
@@ -630,24 +424,18 @@ function StepApp({
   );
 }
 
-function StepScreenshots({
-  device,
-  shots,
-  icon,
-  setShotFile,
-  setIconFile,
-  fillEmptySlots,
-}: {
-  device: DeviceId;
-  shots: ShotState[];
-  icon: ShotState;
-  setShotFile: (args: { idx: number; file: File | null }) => void;
-  setIconFile: (file: File | null) => void;
-  fillEmptySlots: (files: File[]) => void;
-}) {
-  const filledShots = shots.filter((s) => s.file).length;
+function StepScreenshots({ draft, dispatch }: StepProps) {
+  const { device, shots, icon } = draft;
+  function onFile({ slot, file }: { slot: SlotId; file: File | null }) {
+    dispatch(
+      file
+        ? { kind: "file chosen", slot, file }
+        : { kind: "slot cleared", slot },
+    );
+  }
+  const filledShots = shots.filter((s) => s.kind === "ready").length;
   const allFilled = filledShots === 3;
-  const filled = filledShots + (icon.file ? 1 : 0);
+  const filled = filledShots + (icon.kind === "ready" ? 1 : 0);
   return (
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4">
@@ -671,8 +459,13 @@ function StepScreenshots({
               multiple
               className="sr-only"
               onChange={(e) => {
-                const files = Array.from(e.target.files ?? []);
-                if (files.length) fillEmptySlots(files);
+                const [first, ...rest] = Array.from(e.target.files ?? []);
+                if (first) {
+                  dispatch({
+                    kind: "screenshots picked",
+                    files: [first, ...rest],
+                  });
+                }
                 e.target.value = "";
               }}
             />
@@ -687,18 +480,18 @@ function StepScreenshots({
           removeLabel="Remove app icon"
           aspectRatio="1 / 1"
           shot={icon}
-          onFile={setIconFile}
+          onFile={(file) => onFile({ slot: "icon", file })}
         />
-        {SHOT_LABELS.map((label, idx) => (
+        {SHOT_SLOTS.map((slot) => (
           <ScreenshotTile
-            key={label}
-            inputId={`shot-${idx}`}
-            position={idx + 2}
-            label={label}
-            removeLabel={`Remove screenshot ${idx + 1}`}
+            key={slot}
+            inputId={`shot-${slot}`}
+            position={slot + 2}
+            label={SHOT_LABELS[slot]}
+            removeLabel={`Remove screenshot ${slot + 1}`}
             aspectRatio={`${DEVICES[device].width} / ${DEVICES[device].height}`}
-            shot={shots[idx] ?? EMPTY_SHOT}
-            onFile={(f) => setShotFile({ idx, file: f })}
+            shot={shots[slot]}
+            onFile={(file) => onFile({ slot, file })}
           />
         ))}
       </div>
@@ -720,7 +513,7 @@ function ScreenshotTile({
   label: string;
   removeLabel: string;
   aspectRatio: string;
-  shot: ShotState;
+  shot: Slot;
   onFile: (f: File | null) => void;
 }) {
   return (
@@ -734,17 +527,17 @@ function ScreenshotTile({
           style={{ aspectRatio }}
           className={cn(
             "relative flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-foreground/[0.02] transition hover:border-foreground/40 hover:bg-foreground/[0.04]",
-            shot.previewUrl && "border-solid",
+            shot.kind === "ready" && "border-solid",
           )}
         >
-          {shot.previewUrl ? (
+          {shot.kind === "ready" ? (
             // oxlint-disable-next-line nextjs/no-img-element
             <img
               src={shot.previewUrl}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
             />
-          ) : shot.compressing ? (
+          ) : shot.kind === "processing" ? (
             <div className="flex flex-col items-center gap-2 text-muted-foreground">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-foreground/20 border-t-foreground" />
               <span className="text-xs">Processing</span>
@@ -763,7 +556,7 @@ function ScreenshotTile({
             onChange={(e) => onFile(e.target.files?.[0] ?? null)}
           />
         </label>
-        {shot.previewUrl && (
+        {shot.kind === "ready" && (
           <button
             type="button"
             aria-label={removeLabel}
@@ -778,15 +571,9 @@ function ScreenshotTile({
   );
 }
 
-function StepStyle({
-  category,
-  effectivePreset,
-  setPreset,
-}: {
-  category: string;
-  effectivePreset: string;
-  setPreset: (v: StylePresetId) => void;
-}) {
+function StepStyle({ draft, dispatch }: StepProps) {
+  const { category } = draft;
+  const preset = effectivePreset(draft);
   return (
     <div className="space-y-6">
       {category && (
@@ -798,12 +585,12 @@ function StepStyle({
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {Object.values(STYLE_PRESETS).map((p) => {
-          const active = effectivePreset === p.id;
+          const active = preset === p.id;
           return (
             <button
               key={p.id}
               type="button"
-              onClick={() => setPreset(p.id)}
+              onClick={() => dispatch({ kind: "preset chosen", preset: p.id })}
               className={cn(
                 "rounded-xl border p-5 text-left transition",
                 active
