@@ -45,7 +45,7 @@ ShotStudio is a single-tenant, one-time-pay tool that turns an app icon and thre
 
 ### Marketing
 
-- **Product Facts** — What the public site states about the product that the code also defines: images per Set, the size of each Device, the Languages, and each Credit Pack's price and Credits. Taken from the code, never typed by hand. _Avoid_ "specs", "stats".
+- **Product Facts** — What the public site states about the product that the code also defines: images per Set, the size of each Device, the Languages, and each Credit Pack's price and Credits. The fact files and page metadata take them from the code; hand-written copy (FAQ, blog, competitor answers) still repeats some of them. _Avoid_ "specs", "stats".
 
 ## Relationships
 
