@@ -2,9 +2,9 @@
 
 ## `src/app/sitemap.ts`: dates
 
-- Every `lastModified` comes from a hand-kept date in `REVISED`, `CATEGORY_REVISED` or `COMPETITOR_REVISED`. Never use `new Date()` here.
+- Every `lastModified` comes from a hand-kept date: `REVISED` in `sitemap.ts` for the fixed pages, and the `revised` field of each record in `src/data/categories.ts` and `src/data/competitors.ts` for category and competitor pages. Never use `new Date()` here.
 - Next caches `sitemap.ts` at build time, so `new Date()` stamps every URL with the build time. That happened once: the 2026-06-13 build gave all 52 non-blog URLs the same timestamp, and Google did not come back for 45 days. Google ignores a `<lastmod>` that changes on every URL at once.
-- When the content behind a page changes, change only that page's date. To re-date one category or competitor page, add an override to `CATEGORY_REVISED` or `COMPETITOR_REVISED` instead of changing the shared fallback.
+- When the content behind a page changes, change only that page's date. To re-date one category or competitor page, change the `revised` field of its record. Every record must have one, so a new page cannot ship without a date.
 - `src/app/sitemap.test.ts` fails if the output depends on the clock or if every URL has the same date.
 
 ## `src/app/robots.ts`: what to block

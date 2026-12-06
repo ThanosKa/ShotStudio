@@ -1,14 +1,19 @@
-import { CATEGORIES, type Category } from "@/data/categories";
+import {
+  CATEGORIES,
+  type Category,
+  type CategorySlug,
+} from "@/data/categories";
+import type { Competitor, CompetitorSlug } from "@/data/competitors";
 import { isCategoryPruned } from "@/lib/marketing/pruned";
 
 export type CompetitorEditorial = {
   anchor: string;
   quickAnswer: string;
   switchSteps: [string, string, string];
-  categorySlugs: string[];
+  categorySlugs: CategorySlug[];
 };
 
-export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
+export const COMPETITOR_EDITORIAL = {
   appmockup: {
     anchor: "AppMockUp alternatives",
     quickAnswer:
@@ -116,27 +121,20 @@ export const COMPETITOR_EDITORIAL: Record<string, CompetitorEditorial> = {
     ],
     categorySlugs: ["fitness-apps", "finance-apps", "vpn-apps", "running-apps"],
   },
-};
+} satisfies Record<CompetitorSlug, CompetitorEditorial>;
 
-export function competitorAnchor({
-  slug,
-  name,
-}: {
-  slug: string;
-  name: string;
-}): string {
-  return COMPETITOR_EDITORIAL[slug]?.anchor ?? `${name} alternatives`;
+export function competitorAnchor(competitor: Pick<Competitor, "slug">): string {
+  return COMPETITOR_EDITORIAL[competitor.slug].anchor;
 }
 
 export function getCompetitorEditorial(
-  slug: string,
-): CompetitorEditorial | undefined {
+  slug: CompetitorSlug,
+): CompetitorEditorial {
   return COMPETITOR_EDITORIAL[slug];
 }
 
-export function categoriesForCompetitor(slug: string): Category[] {
-  const slugs = COMPETITOR_EDITORIAL[slug]?.categorySlugs ?? [];
-  return slugs
+export function categoriesForCompetitor(slug: CompetitorSlug): Category[] {
+  return COMPETITOR_EDITORIAL[slug].categorySlugs
     .map((s) => CATEGORIES.find((c) => c.slug === s))
     .filter((c): c is Category => Boolean(c))
     .filter((c) => !isCategoryPruned(c.slug));

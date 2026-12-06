@@ -1,7 +1,12 @@
+import { SHOTS, type Snippet } from "@/lib/marketing/meta";
+import { ENTRY_PACK, deviceSize } from "@/lib/product-facts";
+
 export type CompetitorFaq = { q: string; a: string };
 
-export type Competitor = {
-  slug: string;
+type CompetitorPage<Slug extends string> = {
+  slug: Slug;
+  revised: string;
+  snippet?: Snippet;
   name: string;
   positioning: string;
   pricingModel: string;
@@ -13,9 +18,16 @@ export type Competitor = {
   faq: [CompetitorFaq, CompetitorFaq, CompetitorFaq, CompetitorFaq];
 };
 
-export const COMPETITORS: Competitor[] = [
+function definePages<Slug extends string>(
+  pages: CompetitorPage<Slug>[],
+): CompetitorPage<Slug>[] {
+  return pages;
+}
+
+export const COMPETITORS = definePages([
   {
     slug: "screenshots-pro",
+    revised: "2026-07-29",
     name: "Screenshots.pro",
     positioning:
       "A subscription screenshot generator with a $19–$49/mo paywall and a logo wall (Google, Reddit, Revolut).",
@@ -59,6 +71,11 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "appmockup",
+    revised: "2026-12-02",
+    snippet: {
+      title: `AppMockUp alternatives — ShotStudio, ${ENTRY_PACK.price} one-time`,
+      description: `AppMockUp Studio is free but you still edit templates by hand. ShotStudio generates ${SHOTS} polished ${deviceSize("iphone")} App Store shots from ${SHOTS} uploads. ${ENTRY_PACK.price} once.`,
+    },
     name: "AppMockUp",
     positioning:
       "Two products: AppMockUp Studio (a free template editor that says 10M+ screenshots have been exported from it) and a separate AI generator at appmockupgenerator.com, sold as monthly plans from $9/mo for 25 screenshots (as of 2026-11-25).",
@@ -103,6 +120,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "previewed",
+    revised: "2026-12-02",
     name: "Previewed",
     positioning:
       "A browser-based 3D mockup tool that covers App Store shots, social media mockups, and promo videos in one app.",
@@ -147,6 +165,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "rotato",
+    revised: "2026-07-29",
     name: "Rotato",
     positioning:
       "A premium one-time-pay 3D mockup desktop app for Mac that says it serves 200,000+ brands and freelancers.",
@@ -191,6 +210,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "shotbot",
+    revised: "2026-12-02",
     name: "Shotbot",
     positioning:
       "A native iOS, macOS, and visionOS app that frames screenshots with Share Sheet, Shortcuts, and iCloud sync.",
@@ -234,6 +254,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "applaunchpad",
+    revised: "2026-12-02",
     name: "AppLaunchpad",
     positioning:
       "A browser-based App Store and Google Play screenshot template editor with 1,000+ templates on Pro, a free tier, and a monthly or annual Pro subscription (pricing checked 2026-11-06).",
@@ -277,6 +298,11 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "appscreens",
+    revised: "2026-12-02",
+    snippet: {
+      title: `AppScreens alternatives — ShotStudio, ${ENTRY_PACK.price} one-time`,
+      description: `AppScreens Pro is $25/mo or $99/yr. ShotStudio turns ${SHOTS} uploads into a brand image and ${SHOTS} polished App Store shots for ${ENTRY_PACK.price} one-time, no subscription.`,
+    },
     name: "AppScreens",
     positioning:
       "An online App Store and Google Play screenshot editor with AI captions, localization into 80+ languages and direct upload to App Store Connect, sold as a monthly or annual subscription (pricing checked 2026-11-09).",
@@ -317,7 +343,10 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
   },
-];
+]);
+
+export type CompetitorSlug = (typeof COMPETITORS)[number]["slug"];
+export type Competitor = CompetitorPage<CompetitorSlug>;
 
 export function getCompetitorBySlug(slug: string): Competitor | undefined {
   return COMPETITORS.find((c) => c.slug === slug);

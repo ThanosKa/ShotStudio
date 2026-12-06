@@ -38,7 +38,7 @@ export function MarketingFooter() {
   const competitorLinks: FooterLink[] = indexableCompetitors()
     .slice(0, FOOTER_COMPETITOR_COUNT)
     .map((c) => ({
-      label: competitorAnchor({ slug: c.slug, name: c.name }),
+      label: competitorAnchor(c),
       href: `/alternatives/${c.slug}`,
     }));
   competitorLinks.push({

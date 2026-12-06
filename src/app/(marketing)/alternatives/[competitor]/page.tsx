@@ -150,31 +150,29 @@ export default async function CompetitorAlternativesPage({
         </div>
       </Section>
 
-      {editorial && (
-        <Section eyebrow="In short" title={`What is ${data.name}?`}>
-          <p className="max-w-3xl text-body-lg">{editorial.quickAnswer}</p>
-          <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
-            <div className="bg-background p-7">
-              <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                Pricing model
-              </dt>
-              <dd className="mt-3 text-body-lg">{data.pricingModel}</dd>
-            </div>
-            <div className="bg-background p-7">
-              <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                What it costs
-              </dt>
-              <dd className="mt-3 text-body-lg">{data.pricingNote}</dd>
-            </div>
-            <div className="bg-background p-7">
-              <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                Who still picks it
-              </dt>
-              <dd className="mt-3 text-body-lg">{data.whenTheyAreRight}</dd>
-            </div>
-          </dl>
-        </Section>
-      )}
+      <Section eyebrow="In short" title={`What is ${data.name}?`}>
+        <p className="max-w-3xl text-body-lg">{editorial.quickAnswer}</p>
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+          <div className="bg-background p-7">
+            <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              Pricing model
+            </dt>
+            <dd className="mt-3 text-body-lg">{data.pricingModel}</dd>
+          </div>
+          <div className="bg-background p-7">
+            <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              What it costs
+            </dt>
+            <dd className="mt-3 text-body-lg">{data.pricingNote}</dd>
+          </div>
+          <div className="bg-background p-7">
+            <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              Who still picks it
+            </dt>
+            <dd className="mt-3 text-body-lg">{data.whenTheyAreRight}</dd>
+          </div>
+        </dl>
+      </Section>
 
       <Section
         eyebrow={`Why people leave ${data.name}`}
@@ -306,42 +304,40 @@ export default async function CompetitorAlternativesPage({
         </div>
       </Section>
 
-      {editorial && (
-        <Section
-          eyebrow="Switching"
-          title={`Moving from ${data.name} to ShotStudio`}
-          description={`There is no import, no project migration and no account to reconnect — the whole switch is the three screens you already have. ${relatedCats.length > 0 ? `Start from the category page for your app to see what the carousel has to prove before you generate.` : ""}`}
-        >
-          <ol className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
-            {editorial.switchSteps.map((step, i) => (
-              <li key={step} className="bg-background p-7">
-                <div className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                  Step {String(i + 1).padStart(2, "0")}
-                </div>
-                <p className="mt-4 text-body-lg">{step}</p>
-              </li>
-            ))}
-          </ol>
-          {relatedCats.length > 0 && (
-            <div className="mt-8">
-              <p className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                What converts in your category
-              </p>
-              <div className="mt-4">
-                <LinkCards
-                  columns={2}
-                  items={relatedCats.map((c) => ({
-                    href: `/screenshots-for/${c.slug}`,
-                    label: categoryAnchor(c),
-                    eyebrow: `For ${c.noun}`,
-                    description: c.lead,
-                  }))}
-                />
+      <Section
+        eyebrow="Switching"
+        title={`Moving from ${data.name} to ShotStudio`}
+        description={`There is no import, no project migration and no account to reconnect — the whole switch is the three screens you already have. ${relatedCats.length > 0 ? `Start from the category page for your app to see what the carousel has to prove before you generate.` : ""}`}
+      >
+        <ol className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+          {editorial.switchSteps.map((step, i) => (
+            <li key={step} className="bg-background p-7">
+              <div className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+                Step {String(i + 1).padStart(2, "0")}
               </div>
+              <p className="mt-4 text-body-lg">{step}</p>
+            </li>
+          ))}
+        </ol>
+        {relatedCats.length > 0 && (
+          <div className="mt-8">
+            <p className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              What converts in your category
+            </p>
+            <div className="mt-4">
+              <LinkCards
+                columns={2}
+                items={relatedCats.map((c) => ({
+                  href: `/screenshots-for/${c.slug}`,
+                  label: categoryAnchor(c),
+                  eyebrow: `For ${c.noun}`,
+                  description: c.lead,
+                }))}
+              />
             </div>
-          )}
-        </Section>
-      )}
+          </div>
+        )}
+      </Section>
 
       <Section
         eyebrow="FAQ"
@@ -370,7 +366,7 @@ export default async function CompetitorAlternativesPage({
               </div>
               <div className="mt-3 flex items-start justify-between gap-3">
                 <span className="text-heading-sm font-semibold">
-                  {competitorAnchor({ slug: c.slug, name: c.name })}
+                  {competitorAnchor(c)}
                 </span>
                 <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </div>

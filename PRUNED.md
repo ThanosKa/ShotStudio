@@ -25,7 +25,7 @@ One typed list drives everything: `src/lib/marketing/pruned-list.ts` (`PRUNED`: 
 2. `src/app/sitemap.ts` skips pruned category and competitor pages.
 3. Hubs (`/screenshots-for`, `/alternatives`), the footer, the homepage competitor cards, the pricing and blog category links, the category "related" ring, the compared-tools lists and the competitor "other alternatives" lists all filter pruned pages (`categoriesByDemand`, `categoriesInCluster`, `relatedCategories`, `categoriesForCompetitor`, `indexableCompetitors`).
 
-**Revert one URL:** delete its line in `pruned-list.ts`. That restores the header, the sitemap row and every internal link at once. Then bump the matching `REVISED` / `CATEGORY_REVISED` / `COMPETITOR_REVISED` date in `src/app/sitemap.ts`.
+**Revert one URL:** delete its line in `pruned-list.ts`. That restores the header, the sitemap row and every internal link at once. Then bump that page's `revised` date in `src/data/categories.ts` or `src/data/competitors.ts` (or `REVISED` in `src/app/sitemap.ts` for a hub).
 **Revert everything:** empty the `PRUNED` array.
 **Turn a noindex into a 308:** set `action: "redirect"` and `target`.
 

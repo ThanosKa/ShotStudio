@@ -18,7 +18,7 @@ AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → 
 - Before working on Stripe or Clerk webhooks or transactional email, read `.claude/docs/webhooks.md`.
 - Before changing the schema, migrations, DB scripts or DB-backed tests, read `.claude/docs/database.md`.
 - Before writing marketing copy, blog posts or SEO pages, read `.agents/product-marketing.md` (code wins on product facts).
-- Before changing `src/app/sitemap.ts` or `src/app/robots.ts`, read `.claude/docs/seo-files.md`.
+- Before changing `src/app/sitemap.ts`, `src/app/robots.ts` or a `revised` date in `src/data/categories.ts` or `src/data/competitors.ts`, read `.claude/docs/seo-files.md`.
 - Before pruning or restoring a `/screenshots-for` or `/alternatives` URL, read "How pruning works" in `PRUNED.md`.
 - Before using a Next.js API or file convention this repo does not use yet, read its guide in `node_modules/next/dist/docs/`: Next 16 differs from older versions.
 
