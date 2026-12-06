@@ -2,8 +2,7 @@ import type { BriefFields } from "./brief";
 import { DEVICES, type Device } from "./devices";
 import { LANGUAGES } from "./languages";
 import { STYLE_PRESETS } from "./presets";
-
-export type ShotRole = "hero_feature" | "differentiator" | "another_feature";
+import type { ShotRole } from "./shot-roles";
 
 export type SetPalette = {
   background: string;

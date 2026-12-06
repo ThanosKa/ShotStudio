@@ -19,7 +19,7 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 - **Does ShotStudio store my screenshots?** No. Uploads pass through memory to the image model and are dropped. There is no images table, no object storage bucket, and no thumbnail cache. Generated images are returned to the browser only.
 - **Is ShotStudio a subscription?** No. It sells one-time credit packs. No recurring charge exists anywhere in the product.
 - **How long does it take?** About one minute per set of four images: a brand image and three screenshots.
-- **Does ShotStudio support Google Play / Android?** No. v1 outputs 1290×2796 iPhone portrait only (one of Apple's accepted 6.9" sizes).
+- **Does ShotStudio support Google Play / Android?** No. v1 outputs App Store sizes only: 1290×2796 for iPhone (one of Apple's accepted 6.9" sizes), 2007×2853 for iPhone Duo or 2064×2752 for iPad, portrait.
 
 ## What it does
 
@@ -110,6 +110,6 @@ Detailed, per-tool comparisons: https://shotstudio.dev/alternatives
 ## Technical facts
 
 - Stack: Next.js, Clerk (auth), Stripe (payments), Drizzle + Postgres, Resend (email), OpenRouter (image generation), Cloudflare Workers (hosting), Cloudflare Images (image resizing).
-- Output spec: 1290×2796 PNG, sRGB, no transparency, no rounded corners, no watermark — one of Apple's accepted sizes for the 6.9" iPhone display.
+- Output spec: PNG at 1290×2796 for iPhone (one of Apple's accepted sizes for the 6.9" display), 2007×2853 for iPhone Duo or 2064×2752 for iPad, portrait, sRGB, no transparency, no rounded corners, no watermark.
 - Launched: 2026-05-12. Independent, bootstrapped, single-developer product.
 - Contact: hello@shotstudio.dev

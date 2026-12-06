@@ -4,12 +4,8 @@ import { generateImage } from "@/lib/openrouter";
 import type { Brief } from "./brief";
 import { DEVICES, type DeviceId } from "./devices";
 import { setPaletteFromIcon } from "./palette";
-import {
-  buildBrandHeroPrompt,
-  buildPrompt,
-  type SetPalette,
-  type ShotRole,
-} from "./prompts";
+import { buildBrandHeroPrompt, buildPrompt, type SetPalette } from "./prompts";
+import { SHOT_ROLES, type ShotRole } from "./shot-roles";
 import { upscaleShot } from "@/lib/generation/upscale";
 
 export type SetOutcome =
@@ -18,15 +14,11 @@ export type SetOutcome =
 
 type SetImage = "brand_hero" | ShotRole;
 
-const ROLES: ShotRole[] = ["hero_feature", "differentiator", "another_feature"];
-
-export const SET_SIZE = ROLES.length + 1;
-
-function activeRoles(): ShotRole[] {
+function activeRoles(): readonly ShotRole[] {
   const devHeroOnly =
     process.env.NODE_ENV === "development" &&
     process.env.DEV_FULL_SET !== "true";
-  return devHeroOnly ? ["hero_feature"] : ROLES;
+  return devHeroOnly ? ["hero_feature"] : SHOT_ROLES;
 }
 
 const REF_INDEX: Record<ShotRole, 0 | 1 | 2> = {

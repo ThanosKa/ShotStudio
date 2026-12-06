@@ -18,10 +18,18 @@ import { indexableCategories } from "@/lib/marketing/pruned";
 import { socialMetadata } from "@/lib/marketing/meta";
 import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { APP_URL } from "@/lib/utils";
+import {
+  ENTRY_PACK,
+  PACKS,
+  capitalized,
+  numberWord,
+} from "@/lib/product-facts";
 
-const TITLE = "ShotStudio pricing — $7 one-time, no subscription";
-const DESCRIPTION =
-  "Three credit packs, one-time pay: Starter $7 / 2 sets, Growth $17 / 5, Studio $37 / 12. Credits never expire. Failed generations refund automatically.";
+const TITLE = `ShotStudio pricing — ${ENTRY_PACK.price} one-time, no subscription`;
+const PACK_SUMMARY = PACKS.map(
+  (p, i) => `${p.name} ${p.price} / ${p.credits}${i === 0 ? " sets" : ""}`,
+).join(", ");
+const DESCRIPTION = `${capitalized(numberWord(PACKS.length))} credit packs, one-time pay: ${PACK_SUMMARY}. Credits never expire. Failed generations refund automatically.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -130,6 +130,6 @@ After deploying: confirm `https://shotstudio.dev/bedfc13f5733ed9217c99edc5423cda
 - The artwork in `public/og-default.png` prints "shotstudio.app" but the domain is shotstudio.dev. Needs a design fix by hand (keep the file size under 300 KB).
 - Privacy page, terms page and the footer still publish kazakis.th@gmail.com as the contact (terms is a merge-risk file). Switch to hello@shotstudio.dev together.
 - The sizes blog post says "iPhone 6.7\" display"; Apple now calls the 1290x2796 class 6.9". Body edit needed, then bump its `updatedAt`.
-- `public/llms.txt` / `llms-full.txt` still list every category and competitor, including pruned ones (the llms tests require it). llms-full blog titles were updated to the new titles.
+- `public/llms.txt` / `llms-full.txt` still list every category and competitor, including pruned ones (their templates list every entry of `CATEGORIES` and `COMPETITORS`). llms-full blog titles were updated to the new titles.
 - Blog body still links to /alternatives/rotato and /alternatives/screenshots-pro (noindex, follow pages). Harmless; remove if you want zero links to pruned pages.
 - Local `next start` needed a syntactically valid dummy Clerk key at build time: `.env.local` has `pk_test_placeholder`, so the middleware 500s on every page until a real key is set. The production build is unaffected.

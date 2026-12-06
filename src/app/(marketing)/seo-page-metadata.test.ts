@@ -7,6 +7,7 @@ vi.mock("@clerk/nextjs", () => ({
 
 import { generateMetadata as competitorMetadata } from "./alternatives/[competitor]/page";
 import { generateMetadata as categoryMetadata } from "./screenshots-for/[category]/page";
+import { ENTRY_PACK } from "@/lib/product-facts";
 import { APP_URL } from "@/lib/utils";
 
 const competitor = (slug: string) =>
@@ -17,7 +18,7 @@ const category = (slug: string) =>
 describe("/alternatives/[competitor] metadata", () => {
   it("has its own Twitter card and keeps its title, description and URLs", async () => {
     const meta = await competitor("appscreens");
-    const title = "AppScreens alternatives — ShotStudio, $7 one-time";
+    const title = `AppScreens alternatives — ShotStudio, ${ENTRY_PACK.price} one-time`;
     expect(meta.title).toEqual({ absolute: title });
     expect(meta.alternates?.canonical).toBe("/alternatives/appscreens");
     expect(meta.openGraph?.title).toBe(title);
