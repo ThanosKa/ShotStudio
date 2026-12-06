@@ -49,7 +49,7 @@ pnpm check:worker-bundle
 pnpm exec cf deploy --prebuilt
 ```
 
-All three need Node 26 (`.nvmrc`). `check:worker-bundle` fails if sharp got into the Worker or the Clerk publishable key was not baked in, both of which build without an error. **Merging to `main` updates the Worker**: `.github/workflows/deploy.yml` runs these commands on every push to `main`, without running CI again. If `drizzle/` changed since the last successful deploy, its `migrate` job waits for approval in the `production` environment, backs up the database, checks the migrations and applies them before the deploy. Run the commands yourself only to deploy by hand.
+All three need Node 26 (`.nvmrc`). `check:worker-bundle` fails if sharp got into the Worker or the Clerk publishable key was not baked in, both of which build without an error. **Merging to `main` updates the Worker**: `.github/workflows/deploy.yml` runs these commands on every push to `main`, without running CI again. If `drizzle/` changed since the last successful deploy, its `migrate` job runs without an approval in the `production` environment, backs up the database, checks the migrations and applies them before the deploy. Run the commands yourself only to deploy by hand.
 
 The deploy also sets the Worker's Cron Trigger (every 5 minutes), which refunds Generations left `pending` by a run that was cut off (see `.claude/docs/generation.md`).
 

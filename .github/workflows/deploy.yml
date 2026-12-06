@@ -3,8 +3,8 @@ name: Deploy
 # Puts main on the Cloudflare Worker on every push to main. CI does not run again
 # here: the full checks ran on the PR into main (ci.yml).
 # When drizzle/ changed since the last successful deploy, the migrate job first backs up
-# the database, checks every migration on an empty Postgres and applies them; it waits
-# for approval in the `production` environment. "Run workflow" in the Actions tab runs
+# the database, checks every migration on an empty Postgres and applies them; it runs
+# without an approval, only from main, in the `production` environment. "Run workflow" in the Actions tab runs
 # the same jobs by hand.
 on:
   push:
@@ -56,7 +56,7 @@ jobs:
     if: ${{ needs.changes.outputs.migrations == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Waits for a required reviewer; its secrets are readable only after the approval.
+    # Runs without an approval, only from main; its secrets are readable only in this environment.
     environment: production
     services:
       postgres:
