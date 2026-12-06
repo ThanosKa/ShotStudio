@@ -1,0 +1,50 @@
+--- reference data:image/png;base64,iVBORw0KGgoAAAANSU | 3:4 | 1K
+App Store brand hero image for "Sweypee" (lifestyle): the first image in the listing, the app's poster.
+What the app does: Swipe through your photos to keep or delete them.
+For: People with a full camera roll.
+Canvas: portrait. It holds exactly three elements, stacked and centered top to bottom: the app icon, the app name "Sweypee", then the tagline. Everything else is background.
+Icon: the attached image is the app icon. Reproduce it exactly — same shape, colors and proportions — as a large rounded-square tile with a soft shadow, about a third of the canvas width.
+App name: "Sweypee" spelled exactly, bold, directly under the icon, about as wide as the icon.
+Tagline: a punchy 2-5 word marketing tagline in Greek, written as native Greek copy (not a translation of an English line), every word spelled exactly, in the Greek alphabet. Voice: punchy, direct, single verb hooks. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: oversized display sans, sticker-energy, headlines first.
+Background: identical on every image of this Set — a soft vertical gradient from #1E3A8A at the top to a slightly deeper shade of #1E3A8A at the bottom, plain, with at most one large soft shape in a lighter tint of it. Tagline text in #FFFFFF; the highlighted word in #FF5A36. App name in #FFFFFF. Simple and poster-like, with the icon as the only object.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge.
+
+--- reference data:image/jpeg;base64,cmVmLTA= | 3:4 | 1K
+App Store screenshot for "Sweypee" (lifestyle).
+Shot role: hero_feature — the hook — lead with the single biggest outcome the app delivers.
+What the app does: Swipe through your photos to keep or delete them.
+For: People with a full camera roll.
+Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the iPad showing the app. Everything else is background.
+Tagline: a punchy 2-7 word marketing tagline in Greek, written as native Greek copy (not a translation of an English line), every word spelled exactly, in the Greek alphabet. Voice: punchy, direct, single verb hooks. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: oversized display sans, sticker-energy, headlines first.
+Device: a modern iPad Pro mockup in portrait at its natural tablet proportions: slim uniform bezels on all four sides, rounded display corners, aluminium frame, full-screen display. The whole tablet is visible, centered, with breathing room below it.
+Screen: the attached reference screenshot is the iPad's screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.
+Background: identical on every image of this Set — a soft vertical gradient from #1E3A8A at the top to a slightly deeper shade of #1E3A8A at the bottom, plain, with at most one large soft shape in a lighter tint of it. Tagline text in #FFFFFF; the highlighted word in #FF5A36.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge.
+
+--- reference data:image/jpeg;base64,cmVmLTE= | 3:4 | 1K
+App Store screenshot for "Sweypee" (lifestyle).
+Shot role: differentiator — the journey — show one specific action the app makes effortless.
+What the app does: Swipe through your photos to keep or delete them.
+For: People with a full camera roll.
+Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the iPad showing the app. Everything else is background.
+Tagline: a punchy 2-7 word marketing tagline in Greek, written as native Greek copy (not a translation of an English line), every word spelled exactly, in the Greek alphabet. Voice: punchy, direct, single verb hooks. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: oversized display sans, sticker-energy, headlines first.
+Device: a modern iPad Pro mockup in portrait at its natural tablet proportions: slim uniform bezels on all four sides, rounded display corners, aluminium frame, full-screen display. The whole tablet is visible, centered, with breathing room below it.
+Screen: the attached reference screenshot is the iPad's screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.
+Background: identical on every image of this Set — a soft vertical gradient from #1E3A8A at the top to a slightly deeper shade of #1E3A8A at the bottom, plain, with at most one large soft shape in a lighter tint of it. Tagline text in #FFFFFF; the highlighted word in #FF5A36.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge.
+
+--- reference data:image/jpeg;base64,cmVmLTI= | 3:4 | 1K
+App Store screenshot for "Sweypee" (lifestyle).
+Shot role: another_feature — the closer — supporting feature or moment of trust.
+What the app does: Swipe through your photos to keep or delete them.
+For: People with a full camera roll.
+Canvas: portrait. It holds exactly two elements, top to bottom: the tagline, then the iPad showing the app. Everything else is background.
+Tagline: a punchy 2-7 word marketing tagline in Greek, written as native Greek copy (not a translation of an English line), every word spelled exactly, in the Greek alphabet. Voice: punchy, direct, single verb hooks. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.
+Typography: oversized display sans, sticker-energy, headlines first.
+Device: a modern iPad Pro mockup in portrait at its natural tablet proportions: slim uniform bezels on all four sides, rounded display corners, aluminium frame, full-screen display. The whole tablet is visible, centered, with breathing room below it.
+Screen: the attached reference screenshot is the iPad's screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.
+Background: identical on every image of this Set — a soft vertical gradient from #1E3A8A at the top to a slightly deeper shade of #1E3A8A at the bottom, plain, with at most one large soft shape in a lighter tint of it. Tagline text in #FFFFFF; the highlighted word in #FF5A36.
+Safe area: keep every element inside the centre 80% of the canvas, with at least 10% empty padding on the left edge and 10% on the right edge.
