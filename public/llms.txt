@@ -24,21 +24,21 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 ## What it does
 
 - **Input:** 3 raw mobile screenshots (PNG or JPEG), an app name, a one-sentence pitch, and an iOS App Store category.
-- **Output:** 3 PNGs at 1290×2796 (one of Apple's accepted 6.9" iPhone sizes) — sRGB, no transparency, no watermark. One polished shot per uploaded source screen.
+- **Output:** 4 PNGs at 1290×2796 (one of Apple's accepted 6.9" iPhone sizes) or 2064×2752 for iPad — sRGB, no transparency, no watermark. A brand image, then one polished shot per uploaded source screen.
 - **Speed:** about 1 minute per set.
 - **Headline copy** is AI-written from the user's pitch and target audience — the user does not write the marketing copy.
 - **Style:** 4 personality presets (Friendly, Professional, Minimal, Bold) controlling typography and headline voice only. Auto-picked from the app's category; the user can override.
 - **Theme and palette** are derived from the uploaded screenshots, not from the preset. A light app gets a light marketing backdrop; a dark app gets a dark one.
 - **Editing:** none inside the product. The headline is rendered into each image; to change copy, the user runs a new set (one credit) with a different pitch.
-- **Delivery:** the three PNGs download together as one ZIP.
+- **Delivery:** the four PNGs download together as one ZIP.
 
 ## Pricing (one-time, no subscription)
 
 - Starter — $7 USD for 2 generation sets.
 - Growth — $17 USD for 5 generation sets (most chosen).
 - Studio — $37 USD for 12 generation sets.
-- 1 credit = 1 set = 3 polished images. Credits never expire.
-- A credit is consumed per set of three, not per image. There is no free per-shot re-roll: every new set costs one credit.
+- 1 credit = 1 set = 4 polished images. Credits never expire.
+- A credit is consumed per set of four, not per image. There is no free per-shot re-roll: every new set costs one credit.
 - Credits are refunded automatically when image generation fails after the retry/fallback path is exhausted. Cash refunds are not offered.
 - Tax is calculated at checkout via Stripe Tax.
 - Structured pricing file: https://shotstudio.dev/pricing.md
@@ -69,7 +69,7 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 
 | Tool | Pricing model | Entry price | Workflow |
 |---|---|---|---|
-| ShotStudio | One-time credit packs | $7 (2 sets) | AI generator — upload 3 screens, get 3 polished shots |
+| ShotStudio | One-time credit packs | $7 (2 sets) | AI generator — upload 3 screens, get a brand image and 3 polished shots |
 | AppMockUp Studio | Free | $0 | Manual template editor |
 | appmockupgenerator.com (AppMockUp's AI generator) | Monthly subscription | $9/mo for 25 screenshots (as of 2026-11-25) | AI generator for iPhone, iPad, iPhone Duo and Google Play |
 | Previewed | Free + one-time + subscription | $9.99 one-time Plus (10-export cap) | Mockup editor with 3D and promo video |

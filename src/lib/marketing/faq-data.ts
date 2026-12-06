@@ -11,7 +11,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What if a generation fails?",
-    a: "We retry the failing shot once automatically. If our retries and fallback can't deliver three valid images, the credit is returned to your balance — no support ticket needed.",
+    a: "We retry the failing shot once automatically. If our retries and fallback can't deliver four valid images, the credit is returned to your balance — no support ticket needed.",
   },
   {
     q: "Can I edit the text after?",
@@ -19,7 +19,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What sizes do I get?",
-    a: "Three PNGs at 1290×2796, one of Apple's accepted 6.9\" iPhone sizes, portrait — sRGB, no transparency, no watermark.",
+    a: "Four PNGs at 1290×2796, one of Apple's accepted 6.9\" iPhone sizes, or 2064×2752 for iPad, portrait — sRGB, no transparency, no watermark.",
   },
   {
     q: "Do you offer refunds?",
