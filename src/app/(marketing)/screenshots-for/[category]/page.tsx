@@ -276,7 +276,7 @@ export default async function CategoryPage({
           items={[
             ...comparedTools.map((c) => ({
               href: `/alternatives/${c.slug}`,
-              label: competitorAnchor({ slug: c.slug, name: c.name }),
+              label: competitorAnchor(c),
               eyebrow: c.pricingModel,
               description: c.primaryWeakness,
             })),
