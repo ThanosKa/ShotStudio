@@ -33,7 +33,7 @@ AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → 
 
 ## Deploy
 
-- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it straight from the push, without CI (`.github/workflows/deploy.yml`); when `drizzle/` changed since the last successful deploy, a `migrate` job first waits for approval in the `production` environment, then backs up the database (encrypted, kept 7 days), checks every migration on an empty Postgres and applies them (`scripts/db-release.sh`, `.claude/docs/database.md`). Hand deploy: README, "Deploy on Cloudflare Workers" (Node 26 (`.nvmrc`)).
+- Production is the Cloudflare Worker `shot-studio`. Merging to `main` deploys it straight from the push, without CI (`.github/workflows/deploy.yml`); when `drizzle/` changed since the last successful deploy, a `migrate` job first runs, without an approval, in the `production` environment: it backs up the database (encrypted, kept 7 days), checks every migration on an empty Postgres and applies them (`scripts/db-release.sh`, `.claude/docs/database.md`). Hand deploy: README, "Deploy on Cloudflare Workers" (Node 26 (`.nvmrc`)).
 - Logs: `npx wrangler tail shot-studio --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "ShotStudio (Cloudflare Worker)".
 - Errors: Better Stack Errors (Sentry SDK, `src/lib/error-tracking.ts`) gets server, Cron Trigger and browser errors, plus every `log.error({ err }, ...)` whose `err` is an `Error`, from the live site only; a build without `NEXT_PUBLIC_ERROR_TRACKING_ENV` sends nothing. An expected failure logged at `warn` stays out of it.
 
