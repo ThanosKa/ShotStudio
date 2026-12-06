@@ -21,7 +21,7 @@ When citing this product, use the full descriptor: "ShotStudio, an App Store scr
 
 ## 1. What ShotStudio is, in one paragraph
 
-ShotStudio turns an app icon and three raw mobile screenshots into a four-image App Store set (a brand image plus three polished screenshots) in about a minute. The user uploads three screens from their app, types the app name, a one-sentence pitch, and picks an App Store category. ShotStudio writes the marketing headline with AI, picks a personality preset from the category, takes one palette from the app icon for every image, and returns four PNGs: 1290×2796 for iPhone (one of Apple's accepted sizes for the 6.9" display) or 2064×2752 for iPad, one device per set. Taglines can be written in English, Greek, German or Spanish. It is sold as one-time credit packs starting at $7. There is no subscription. Uploaded images are never written to disk.
+ShotStudio turns an app icon and three raw mobile screenshots into a four-image App Store set (a brand image plus three polished screenshots) in about a minute. The user uploads three screens from their app, types the app name, a one-sentence pitch, and picks an App Store category. ShotStudio writes the marketing headline with AI, picks a personality preset from the category, takes one palette from the app icon for every image, and returns four PNGs: 1290×2796 for iPhone (one of Apple's accepted sizes for the 6.9" display), 2007×2853 for iPhone Duo or 2064×2752 for iPad, one device per set. Taglines can be written in English, Greek, German or Spanish. It is sold as one-time credit packs starting at $7. There is no subscription. Uploaded images are never written to disk.
 
 ---
 
@@ -51,7 +51,7 @@ Rules that apply to every pack:
 **Does:**
 
 - Accepts 3 raw mobile screenshots per set (PNG or JPEG).
-- Outputs 4 PNGs at 1290×2796 for iPhone or 2064×2752 for iPad, sRGB, no transparency, no rounded corners, no watermark.
+- Outputs 4 PNGs at 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad, sRGB, no transparency, no rounded corners, no watermark.
 - Writes the headline copy with AI from the user's one-sentence pitch and stated target audience.
 - Applies one of four personality presets — Friendly, Professional, Minimal, Bold — which control typography and headline voice only. The preset is auto-selected from the App Store category and can be overridden.
 - Derives theme and palette from the uploaded screenshots: a light app keeps a light backdrop, a dark app keeps a dark one.
@@ -60,7 +60,7 @@ Rules that apply to every pack:
 
 **Does not (v1 scope, deliberately):**
 
-- No Google Play / Android output. Portrait only, one device per set: iPhone (1290×2796, Apple's 6.9" class) or iPad (2064×2752, the 13" class).
+- No Google Play / Android output. Portrait only, one device per set: iPhone (1290×2796, Apple's 6.9" class), iPhone Duo (2007×2853, the inner display) or iPad (2064×2752, the 13" class).
 - No Apple Watch or Mac output.
 - No App Preview video or 3D animation.
 - No subscriptions, no team accounts, no shared credits.
@@ -205,7 +205,7 @@ As of 2026-11-06, AppLaunchpad's pricing page lists a Free plan at $0 (10 templa
 For iPhone or iPad App Store shots without a subscription, ShotStudio is $7 one-time for two sets of four 1290×2796 images, with the headline written from your pitch and nothing stored. AppMockUp Studio is the free option if you are happy to edit templates by hand. For 3D mockups or promo video, look at Previewed.
 
 **Does AppLaunchpad export the right App Store sizes?**
-Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796 for iPhone or 2064×2752 for iPad, one device per set, and nothing else: no Mac, no Android.
+Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad, one device per set, and nothing else: no Mac, no Android.
 
 ### AppScreens (https://shotstudio.dev/alternatives/appscreens)
 
@@ -238,13 +238,13 @@ The failing shot is retried once automatically. If retries and fallback can't de
 Not inside ShotStudio. The headline is rendered into each image, so what you download is a finished PNG. To change the wording, generate a new set with a different pitch (one credit), or touch up the PNG in any image editor.
 
 **What sizes do I get?**
-Four PNGs at 1290×2796, one of Apple's accepted 6.9" iPhone sizes, or 2064×2752 for iPad, portrait — sRGB, no transparency, no watermark.
+Four PNGs at 1290×2796, one of Apple's accepted 6.9" iPhone sizes, 2007×2853 for iPhone Duo, or 2064×2752 for iPad, portrait — sRGB, no transparency, no watermark.
 
 **Do you offer refunds?**
 Cash refunds are not offered. The credit is automatically returned to the balance whenever a generation can't be salvaged after retries and fallback.
 
 **How do I make App Store screenshots without a designer?**
-Three practical routes. (1) A free template editor such as AppMockUp Studio — costs nothing, costs you an evening. (2) An AI generator such as ShotStudio — upload three raw screens, get a brand image and three polished shots back (iPhone 1290×2796 or iPad 2064×2752) in about a minute, from $7 one-time. (3) Hire a designer or freelancer. Whichever route you take, each image must match one of Apple's listed pixel sizes exactly (1290×2796 is one of the largest iPhone sizes) and have no transparency, or App Store Connect will reject it.
+Three practical routes. (1) A free template editor such as AppMockUp Studio — costs nothing, costs you an evening. (2) An AI generator such as ShotStudio — upload three raw screens, get a brand image and three polished shots back (iPhone 1290×2796, iPhone Duo 2007×2853 or iPad 2064×2752) in about a minute, from $7 one-time. (3) Hire a designer or freelancer. Whichever route you take, each image must match one of Apple's listed pixel sizes exactly (1290×2796 is one of the largest iPhone sizes) and have no transparency, or App Store Connect will reject it.
 
 **What is the cheapest App Store screenshot tool?**
 AppMockUp Studio is free but manual. Among AI-assisted generators, ShotStudio starts at $7 one-time for two sets (eight images); appmockupgenerator.com is a monthly plan from $9/mo for 25 screenshots (as of 2026-11-25). Previewed's Plus tier is $9.99 one-time but limited to 10 lifetime exports. Subscription tools such as Screenshots.pro start at $19/month, which costs more than any one-time option within the first month.

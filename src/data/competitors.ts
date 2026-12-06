@@ -271,7 +271,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Does AppLaunchpad export the right App Store sizes?",
-        a: "Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796 for iPhone or 2064×2752 for iPad, one device per set, and nothing else: no Mac, no Android.",
+        a: "Yes. AppLaunchpad says it covers all required App Store and Google Play sizes, including the latest iPhones and iPads, and Pro scales one design to every size automatically. ShotStudio outputs 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad, one device per set, and nothing else: no Mac, no Android.",
       },
     ],
   },

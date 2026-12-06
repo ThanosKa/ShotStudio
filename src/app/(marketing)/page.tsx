@@ -53,7 +53,7 @@ export default function LandingPage() {
         id="how-it-works"
         eyebrow="How it works"
         title="How do you make App Store screenshots without a designer?"
-        description="ShotStudio is a one-time-pay App Store screenshot generator for indie iOS developers. Upload your app icon and three raw mobile screenshots, add your app name and a one-line pitch, and get a brand image plus three polished shots back (1290×2796 for iPhone, 2064×2752 for iPad) in about a minute. No design tool, no template gallery, nothing to learn. The flow is opinionated on purpose."
+        description="ShotStudio is a one-time-pay App Store screenshot generator for indie iOS developers. Upload your app icon and three raw mobile screenshots, add your app name and a one-line pitch, and get a brand image plus three polished shots back (1290×2796 for iPhone, 2007×2853 for iPhone Duo, 2064×2752 for iPad) in about a minute. No design tool, no template gallery, nothing to learn. The flow is opinionated on purpose."
       >
         <FadeIn>
           <HowItWorks />

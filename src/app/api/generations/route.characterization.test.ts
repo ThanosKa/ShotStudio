@@ -176,7 +176,7 @@ describe("POST /api/generations 400s before the Debit (characterization)", () =>
     [
       "an unknown Device",
       { fields: { device: "watch" } },
-      "Choose iPhone or iPad.",
+      "Choose iPhone, iPhone Duo or iPad.",
     ],
     [
       "no screenshot_0",

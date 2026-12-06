@@ -158,6 +158,22 @@ describe("Wizard request (characterization)", () => {
       ["device", "ipad"],
     ]);
   });
+
+  it("sends the iPhone Duo Device when it is picked", async () => {
+    const user = userEvent.setup();
+    render(<Wizard />);
+
+    await fillStepApp(user);
+    await pick(user, "Device", "iPhone Duo");
+    expect(screen.getByText("Shots come out at 2007×2853.")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await fillUploads(user);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Generate" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+
+    expect(await entries(sent[0]!)).toContainEqual(["device", "iphone_duo"]);
+  });
 });
 
 describe("Wizard step 1 messages (characterization)", () => {

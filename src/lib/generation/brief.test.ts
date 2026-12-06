@@ -90,6 +90,12 @@ describe("decodeBrief", () => {
     expect(decoded.ok && summary(decoded.brief)).toEqual(summary(sent));
   });
 
+  it("accepts the iPhone Duo Device", () => {
+    const decoded = decodeBrief(encodeBrief(brief({ device: "iphone_duo" })));
+
+    expect(decoded.ok && decoded.brief.device).toBe("iphone_duo");
+  });
+
   it("trims the text and drops a blank audience", () => {
     const decoded = decodeBrief(
       body({
@@ -182,7 +188,12 @@ describe("decodeBrief", () => {
       {},
       "Choose a supported language.",
     ],
-    ["an unknown Device", { device: "watch" }, {}, "Choose iPhone or iPad."],
+    [
+      "an unknown Device",
+      { device: "watch" },
+      {},
+      "Choose iPhone, iPhone Duo or iPad.",
+    ],
     [
       "no screenshot_0",
       {},

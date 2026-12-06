@@ -30,6 +30,14 @@ describe("buildBrandHeroPrompt safe area", () => {
     expect(ipad).toContain("at least 10% empty padding");
     expect(ipad).not.toMatch(/cropped/i);
   });
+
+  test("an iPhone Duo Brand Hero warns about the crop", () => {
+    const duo = buildBrandHeroPrompt({
+      brief: { ...brief, device: "iphone_duo" },
+    });
+    expect(duo).toContain("at least 10% empty padding");
+    expect(duo).toContain("the final image is cropped");
+  });
 });
 
 describe("buildPrompt", () => {

@@ -20,7 +20,7 @@ export const BRIEF_MESSAGES = {
   category: "Please select a category.",
   stylePreset: "Please select a style preset.",
   language: "Choose a supported language.",
-  device: "Choose iPhone or iPad.",
+  device: "Choose iPhone, iPhone Duo or iPad.",
   screenshot: (index: number) => `Please upload screenshot ${index + 1}.`,
   screenshotType: "Screenshots must be JPEG or PNG.",
   screenshotTooLarge: "Screenshot too large after compression.",

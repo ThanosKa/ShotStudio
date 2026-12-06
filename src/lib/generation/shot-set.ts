@@ -55,7 +55,7 @@ async function runImage({
       const b64 = await generateImage({
         prompt,
         referenceImages: [referenceImage],
-        aspectRatio: size.aspectRatio,
+        aspectRatio: size.aspectRatio.join(":"),
         imageSize: "1K",
       });
       const png = await upscaleShot({
