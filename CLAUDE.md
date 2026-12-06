@@ -28,6 +28,7 @@ AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → 
 - Tests: `pnpm test` runs once on in-memory PGlite (`pnpm test:watch` watches).
 - Done means `pnpm check` passes (lint, format check, type-check, tests); the pre-push hook in `.githooks/` runs it before every push. A PR into `dev` runs lint, format check and type-check in CI; a PR into `main` also runs tests, both builds and `check:worker-bundle`.
 - `db:migrate`, `db:push`, `db:reset` (drops every table), `db:reconcile` and `test:user` act on whatever `.env.local` points at.
+- Local Postgres: README, "Local database". `pnpm db:seed` loads no env file and refuses any `DATABASE_URL` host but `localhost` or `127.0.0.1`.
 
 ## Deploy
 
