@@ -241,6 +241,23 @@ describe("decodeBrief", () => {
     expect(messageFor(body(fields, files))).toBe(message);
   });
 
+  it("accepts a screenshot and an App Icon of exactly 5 MB", () => {
+    const fiveMb = BIG - 1;
+    const decoded = decodeBrief(
+      encodeBrief(
+        brief({
+          referenceScreenshots: [
+            file("a.png", "image/png", fiveMb),
+            file("b.png"),
+            file("c.png"),
+          ],
+          appIcon: file("icon.png", "image/png", fiveMb),
+        }),
+      ),
+    );
+    expect(decoded.ok).toBe(true);
+  });
+
   it("names the first problem: fields, then missing files, then file types and sizes", () => {
     expect(
       messageFor(
