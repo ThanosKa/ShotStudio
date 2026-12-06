@@ -6,6 +6,12 @@
 - DB scripts load env from `.env.local` through `dotenv-cli`. `db:generate` only writes files; `CLAUDE.md` lists the ones to ask about first.
 - `DATABASE_URL` is the transaction pooler used at runtime under Node (hence `prepare: false` in `src/lib/db/index.ts`). `DATABASE_URL_MIGRATIONS` is the session pooler used by drizzle-kit.
 
+## Releasing a migration
+
+- `.github/workflows/deploy.yml` runs a `migrate` job before the deploy when `drizzle/` changed since the last successful deploy. It waits for a required reviewer in the GitHub Environment `production`, whose secrets `DATABASE_URL_MIGRATIONS` and `DB_BACKUP_PASSPHRASE` it alone can read. Then `scripts/db-release.sh` runs `backup` (pg_dump of the `public` and `drizzle` schemas with a Postgres 17 client, encrypted with `gpg --symmetric`, uploaded as an artifact kept 7 days), `check` (every migration applied to an empty Postgres 17 service container) and `apply` (`drizzle-kit migrate`). The deploy runs only when that job succeeded or was skipped.
+- Decrypt a backup with the `DB_BACKUP_PASSPHRASE` in `.env.production.local`: `gpg --decrypt db-backup-<sha>.dump.gpg > backup.dump`, then `pg_restore --list backup.dump`. Never commit or upload the decrypted file: the repo is public.
+- The previous Worker keeps serving while a migration applies, so write migrations expand/contract: add a column or table first, and remove or rename one only in a later release, once no deployed code reads it.
+
 ## Connections
 
 - A Worker cannot reuse a socket across requests. `worker/index.ts` wraps each request in `runWithRequestDb`, so `db` resolves to that request's own client, opened on first use and closed when the response body ends. Under Node (`next dev`, `next start`) `db` uses one shared client.
