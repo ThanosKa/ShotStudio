@@ -28,7 +28,8 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 - **Speed:** about 1 minute per set.
 - **Headline copy** is AI-written from the user's pitch and target audience — the user does not write the marketing copy.
 - **Style:** 4 personality presets (Friendly, Professional, Minimal, Bold) controlling typography and headline voice only. Auto-picked from the app's category; the user can override.
-- **Theme and palette** are derived from the uploaded screenshots, not from the preset. A light app gets a light marketing backdrop; a dark app gets a dark one.
+- **Colors:** one palette taken from the app icon sets every image's background and accent, not the preset. If the icon's colors can't be read, each shot's backdrop follows its own screenshot (light behind a light app, dark behind a dark one).
+- **Your screens:** an image model (OpenAI's, through OpenRouter) redraws each screen from the upload, told to reproduce it exactly as captured with no other UI. It is not a paste of the pixels, so small text can come out slightly different: check every image before upload.
 - **Editing:** none inside the product. The headline is rendered into each image; to change copy, the user runs a new set (one credit) with a different pitch.
 - **Delivery:** the four PNGs download together as one ZIP.
 

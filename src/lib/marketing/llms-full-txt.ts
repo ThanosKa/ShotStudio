@@ -180,13 +180,16 @@ ${competitorQa()}
 No. Credit packs are one-time purchases. Buy what you need; what you don't use stays in your account and never expires.
 
 **Where are my screenshots stored?**
-Nowhere. Uploads are passed to the model in-memory and dropped after generation. Outputs are returned to the browser only — there's no images table, no S3 bucket, no thumbnail cache.
+ShotStudio does not save them. Your uploads go to the image model (OpenAI's, through OpenRouter) to make the set, and the finished images come back to your browser only: there is no images table, no S3 bucket and no thumbnail cache.
 
 **What if a generation fails?**
 The failing shot is retried once automatically. If retries and fallback can't deliver ${numberWord(SET_SIZE)} valid images, the credit is returned to the balance — no support ticket needed.
 
 **Can I edit the text afterwards?**
 Not inside ShotStudio. The headline is rendered into each image, so what you download is a finished PNG. To change the wording, generate a new set with a different pitch (one credit), or touch up the PNG in any image editor.
+
+**Does the AI redraw my screens?**
+It redraws them from your uploads. An image model (OpenAI's, through OpenRouter) renders each finished image, screen included, and every shot's prompt tells it to reproduce your screenshot exactly as captured: same layout, text, colors, photos and status bar, with no other UI in the image. The result stays close to your app, but it is not a paste of your pixels, so small text or fine detail can come out slightly different. Check every image before you upload it to App Store Connect. A new set costs one credit.
 
 **What sizes do I get?**
 ${capitalized(numberWord(SET_SIZE))} PNGs at ${serialOrList(DEVICE_FACTS.map((d) => (d.id === "iphone" ? `${d.size}, one of Apple's accepted 6.9" iPhone sizes` : `${d.size} for ${d.label}`)))}, portrait — sRGB, no transparency, no watermark.
