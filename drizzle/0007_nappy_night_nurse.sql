@@ -1,0 +1,1 @@
+ALTER TYPE "public"."generation_device" ADD VALUE 'iphone_duo' BEFORE 'ipad';

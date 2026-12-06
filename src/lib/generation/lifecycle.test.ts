@@ -192,6 +192,38 @@ describe("runGeneration", () => {
     expect(gen?.device).toBe("ipad");
   });
 
+  test("a Brief with Device iphone_duo asks for 3:4 with a foldable iPhone mockup, delivers 2007x2853 Shots and records iphone_duo", async () => {
+    await userWithCredits("u_duo", 2);
+    vi.mocked(generateImage).mockReset();
+
+    const outcome = await runGeneration(
+      inputFor("u_duo", { device: "iphone_duo" }),
+    );
+
+    expect(outcome.kind).toBe("ok");
+    if (outcome.kind !== "ok") return;
+    const calls = vi.mocked(generateImage).mock.calls.map(([args]) => args);
+    expect(calls).toHaveLength(4);
+    for (const call of calls) {
+      expect(call.aspectRatio).toBe("3:4");
+      expect(call.prompt).not.toContain("iPad");
+      expect(call.prompt).toContain("the final image is cropped");
+    }
+    expect(shotPrompts()).toHaveLength(3);
+    for (const prompt of shotPrompts()) {
+      expect(prompt).toContain("foldable iPhone");
+    }
+    expect(outcome.imageUrls).toHaveLength(4);
+    for (const url of outcome.imageUrls) {
+      expect(await shotSize(url)).toEqual({ width: 2007, height: 2853 });
+    }
+    const [gen] = await db
+      .select()
+      .from(generations)
+      .where(eq(generations.id, outcome.generationId));
+    expect(gen?.device).toBe("iphone_duo");
+  });
+
   test("an iPad prompt keeps the safe-area margins but does not claim a crop, while iPhone does", async () => {
     await userWithCredits("u_safe", 4);
 

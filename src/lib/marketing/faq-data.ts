@@ -19,7 +19,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What sizes do I get?",
-    a: "Four PNGs at 1290×2796, one of Apple's accepted 6.9\" iPhone sizes, or 2064×2752 for iPad, portrait — sRGB, no transparency, no watermark.",
+    a: "Four PNGs at 1290×2796, one of Apple's accepted 6.9\" iPhone sizes, 2007×2853 for iPhone Duo, or 2064×2752 for iPad, portrait — sRGB, no transparency, no watermark.",
   },
   {
     q: "Do you offer refunds?",
