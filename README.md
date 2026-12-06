@@ -29,6 +29,10 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Local database
+
+Start Postgres 17 on `127.0.0.1:5433` with `docker compose up -d --wait`, export the two local URLs from `.env.example`, then run `pnpm exec drizzle-kit migrate && pnpm db:seed` (not `pnpm db:migrate`, which reads `.env.local`; `docker compose down` stops it; add `-v` to wipe it).
+
 ## Checks
 
 - `pnpm check` runs lint, format check, type-check and tests. A pre-push hook (`.githooks/pre-push`, turned on by `pnpm install`) runs it before every push.
@@ -45,7 +49,7 @@ pnpm check:worker-bundle
 pnpm exec cf deploy --prebuilt
 ```
 
-All three need Node 26 (`.nvmrc`). `check:worker-bundle` fails if sharp got into the Worker or the Clerk publishable key was not baked in, both of which build without an error. **Merging to `main` updates the Worker**: `.github/workflows/deploy.yml` runs these commands on every push to `main`, without running CI again. If `drizzle/` changed it stops: apply the migration, then press Run workflow in the Actions tab. Run the commands yourself only to deploy by hand.
+All three need Node 26 (`.nvmrc`). `check:worker-bundle` fails if sharp got into the Worker or the Clerk publishable key was not baked in, both of which build without an error. **Merging to `main` updates the Worker**: `.github/workflows/deploy.yml` runs these commands on every push to `main`, without running CI again. If `drizzle/` changed since the last successful deploy, its `migrate` job runs without an approval in the `production` environment, backs up the database, checks the migrations and applies them before the deploy. Run the commands yourself only to deploy by hand.
 
 The deploy also sets the Worker's Cron Trigger (every 5 minutes), which refunds Generations left `pending` by a run that was cut off (see `.claude/docs/generation.md`).
 

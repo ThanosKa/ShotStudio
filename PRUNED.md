@@ -25,7 +25,7 @@ One typed list drives everything: `src/lib/marketing/pruned-list.ts` (`PRUNED`: 
 2. `src/app/sitemap.ts` skips pruned category and competitor pages.
 3. Hubs (`/screenshots-for`, `/alternatives`), the footer, the homepage competitor cards, the pricing and blog category links, the category "related" ring, the compared-tools lists and the competitor "other alternatives" lists all filter pruned pages (`categoriesByDemand`, `categoriesInCluster`, `relatedCategories`, `categoriesForCompetitor`, `indexableCompetitors`).
 
-**Revert one URL:** delete its line in `pruned-list.ts`. That restores the header, the sitemap row and every internal link at once. Then bump the matching `REVISED` / `CATEGORY_REVISED` / `COMPETITOR_REVISED` date in `src/app/sitemap.ts`.
+**Revert one URL:** delete its line in `pruned-list.ts`. That restores the header, the sitemap row and every internal link at once. Then bump that page's `revised` date in `src/data/categories.ts` or `src/data/competitors.ts` (or `REVISED` in `src/app/sitemap.ts` for a hub).
 **Revert everything:** empty the `PRUNED` array.
 **Turn a noindex into a 308:** set `action: "redirect"` and `target`.
 
@@ -130,6 +130,6 @@ After deploying: confirm `https://shotstudio.dev/bedfc13f5733ed9217c99edc5423cda
 - The artwork in `public/og-default.png` prints "shotstudio.app" but the domain is shotstudio.dev. Needs a design fix by hand (keep the file size under 300 KB).
 - Privacy page, terms page and the footer still publish kazakis.th@gmail.com as the contact (terms is a merge-risk file). Switch to hello@shotstudio.dev together.
 - The sizes blog post says "iPhone 6.7\" display"; Apple now calls the 1290x2796 class 6.9". Body edit needed, then bump its `updatedAt`.
-- `public/llms.txt` / `llms-full.txt` still list every category and competitor, including pruned ones (the llms tests require it). llms-full blog titles were updated to the new titles.
+- `public/llms.txt` / `llms-full.txt` still list every category and competitor, including pruned ones (their templates list every entry of `CATEGORIES` and `COMPETITORS`). llms-full blog titles were updated to the new titles.
 - Blog body still links to /alternatives/rotato and /alternatives/screenshots-pro (noindex, follow pages). Harmless; remove if you want zero links to pruned pages.
 - Local `next start` needed a syntactically valid dummy Clerk key at build time: `.env.local` has `pk_test_placeholder`, so the middleware 500s on every page until a real key is set. The production build is unaffected.

@@ -1,30 +1,12 @@
 import "server-only";
 import type { Logger } from "pino";
 import { generateImage } from "@/lib/openrouter";
+import type { Brief } from "./brief";
 import { DEVICES, type DeviceId } from "./devices";
-import type { LanguageId } from "./languages";
 import { setPaletteFromIcon } from "./palette";
-import { STYLE_PRESETS, type StylePresetId } from "./presets";
-import {
-  buildBrandHeroPrompt,
-  buildPrompt,
-  type BrandHeroInput,
-  type SetPalette,
-  type ShotRole,
-} from "./prompts";
+import { buildBrandHeroPrompt, buildPrompt, type SetPalette } from "./prompts";
+import { SHOT_ROLES, type ShotRole } from "./shot-roles";
 import { upscaleShot } from "@/lib/generation/upscale";
-
-export type Brief = {
-  appName: string;
-  pitch: string;
-  audience?: string;
-  category: string;
-  stylePreset: StylePresetId;
-  language: LanguageId;
-  device: DeviceId;
-  referenceScreenshots: readonly [string, string, string];
-  appIcon: string;
-};
 
 export type SetOutcome =
   | { kind: "ok"; shots: string[] }
@@ -32,13 +14,11 @@ export type SetOutcome =
 
 type SetImage = "brand_hero" | ShotRole;
 
-const ROLES: ShotRole[] = ["hero_feature", "differentiator", "another_feature"];
-
-function activeRoles(): ShotRole[] {
+function activeRoles(): readonly ShotRole[] {
   const devHeroOnly =
     process.env.NODE_ENV === "development" &&
     process.env.DEV_FULL_SET !== "true";
-  return devHeroOnly ? ["hero_feature"] : ROLES;
+  return devHeroOnly ? ["hero_feature"] : SHOT_ROLES;
 }
 
 const REF_INDEX: Record<ShotRole, 0 | 1 | 2> = {
@@ -67,7 +47,7 @@ async function runImage({
       const b64 = await generateImage({
         prompt,
         referenceImages: [referenceImage],
-        aspectRatio: size.aspectRatio,
+        aspectRatio: size.aspectRatio.join(":"),
         imageSize: "1K",
       });
       const png = await upscaleShot({
@@ -88,8 +68,15 @@ async function runImage({
   throw lastError;
 }
 
-function dataUrlBytes(dataUrl: string): Buffer {
-  return Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
+function dataUrlOf({ type, bytes }: { type: string; bytes: Buffer }): string {
+  return `data:${type};base64,${bytes.toString("base64")}`;
+}
+
+async function fileDataUrl(file: File): Promise<string> {
+  return dataUrlOf({
+    type: file.type,
+    bytes: Buffer.from(await file.arrayBuffer()),
+  });
 }
 
 export async function generateSet({
@@ -102,37 +89,35 @@ export async function generateSet({
   const roles = activeRoles();
   const total = roles.length + 1;
 
-  const palette = await setPaletteFromIcon(dataUrlBytes(brief.appIcon)).catch(
+  const [shot0, shot1, shot2] = brief.referenceScreenshots;
+  const referenceScreenshots = await Promise.all([
+    fileDataUrl(shot0),
+    fileDataUrl(shot1),
+    fileDataUrl(shot2),
+  ]);
+  const iconBytes = Buffer.from(await brief.appIcon.arrayBuffer());
+  const appIcon = dataUrlOf({ type: brief.appIcon.type, bytes: iconBytes });
+
+  const palette = await setPaletteFromIcon(iconBytes).catch(
     (err: unknown): SetPalette | undefined => {
       log.warn({ err }, "set palette could not be read; Set runs without it");
       return undefined;
     },
   );
 
-  const shared: BrandHeroInput = {
-    appName: brief.appName,
-    pitch: brief.pitch,
-    audience: brief.audience,
-    category: brief.category,
-    preset: STYLE_PRESETS[brief.stylePreset],
-    language: brief.language,
-    device: brief.device,
-    palette,
-  };
-
   const results = await Promise.allSettled([
     runImage({
       image: "brand_hero",
-      prompt: buildBrandHeroPrompt(shared),
-      referenceImage: brief.appIcon,
+      prompt: buildBrandHeroPrompt({ brief, palette }),
+      referenceImage: appIcon,
       device: brief.device,
       log,
     }),
     ...roles.map((role) =>
       runImage({
         image: role,
-        prompt: buildPrompt({ ...shared, role }),
-        referenceImage: brief.referenceScreenshots[REF_INDEX[role]],
+        prompt: buildPrompt({ brief, role, palette }),
+        referenceImage: referenceScreenshots[REF_INDEX[role]],
         device: brief.device,
         log,
       }),

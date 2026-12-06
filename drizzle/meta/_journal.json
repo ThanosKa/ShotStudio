@@ -50,6 +50,13 @@
       "when": 1796160274843,
       "tag": "0006_exotic_the_executioner",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796571359350,
+      "tag": "0007_nappy_night_nurse",
+      "breakpoints": true
     }
   ]
 }

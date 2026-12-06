@@ -4,7 +4,11 @@ import { dark } from "@clerk/themes";
 import "./globals.css";
 import { CloudflareWebAnalytics } from "@/components/cloudflare-web-analytics";
 import { APP_URL } from "@/lib/utils";
+import { SET_SIZE, SHOTS_PER_SET, numberWord } from "@/lib/product-facts";
 import { htmlClassName } from "./fonts";
+
+const SHOTS = numberWord(SHOTS_PER_SET);
+const SOCIAL_DESCRIPTION = `Your icon and ${SHOTS} raw screenshots in, a brand image and ${SHOTS} polished App Store shots out. One-time pay, never stored.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
@@ -12,8 +16,7 @@ export const metadata: Metadata = {
     default: "ShotStudio — App Store screenshots in under a minute",
     template: "%s — ShotStudio",
   },
-  description:
-    "Drop in your app icon and three raw screenshots. Get a polished four-image App Store set back in under a minute. One-time pay.",
+  description: `Drop in your app icon and ${SHOTS} raw screenshots. Get a polished ${numberWord(SET_SIZE)}-image App Store set back in under a minute. One-time pay.`,
   applicationName: "ShotStudio",
   keywords: [
     "App Store screenshots",
@@ -31,8 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "ShotStudio",
     title: "ShotStudio — App Store screenshots in under a minute",
-    description:
-      "Your icon and three raw screenshots in, a brand image and three polished App Store shots out. One-time pay, never stored.",
+    description: SOCIAL_DESCRIPTION,
     url: APP_URL,
     locale: "en_US",
     images: [
@@ -47,8 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "ShotStudio — App Store screenshots in under a minute",
-    description:
-      "Your icon and three raw screenshots in, a brand image and three polished App Store shots out. One-time pay, never stored.",
+    description: SOCIAL_DESCRIPTION,
     images: ["/og-default.png"],
   },
   robots: {

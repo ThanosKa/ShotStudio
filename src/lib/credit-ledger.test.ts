@@ -8,6 +8,7 @@ import {
   refundAbandonedGenerations,
   runGeneration,
 } from "@/lib/generation/lifecycle";
+import type { Brief } from "@/lib/generation/brief";
 import { generateImage } from "@/lib/openrouter";
 
 const ONE_PX_PNG_B64 =
@@ -20,16 +21,18 @@ function makeFile(): File {
 function inputFor(userId: string) {
   return {
     userId,
-    appName: "Acme",
-    pitch: "Track calories from a meal photo, no manual logging.",
-    category: "productivity",
-    stylePreset: "friendly" as const,
-    language: "en" as const,
-    device: "iphone" as const,
-    screenshots: [makeFile(), makeFile(), makeFile()] as [File, File, File],
-    appIcon: new File([Buffer.from(ONE_PX_PNG_B64, "base64")], "icon.png", {
-      type: "image/png",
-    }),
+    brief: {
+      appName: "Acme",
+      pitch: "Track calories from a meal photo, no manual logging.",
+      category: "productivity",
+      stylePreset: "friendly",
+      language: "en",
+      device: "iphone",
+      referenceScreenshots: [makeFile(), makeFile(), makeFile()],
+      appIcon: new File([Buffer.from(ONE_PX_PNG_B64, "base64")], "icon.png", {
+        type: "image/png",
+      }),
+    } satisfies Brief,
   };
 }
 

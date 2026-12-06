@@ -18,10 +18,18 @@ import { indexableCategories } from "@/lib/marketing/pruned";
 import { socialMetadata } from "@/lib/marketing/meta";
 import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { APP_URL } from "@/lib/utils";
+import {
+  ENTRY_PACK,
+  PACKS,
+  capitalized,
+  numberWord,
+} from "@/lib/product-facts";
 
-const TITLE = "ShotStudio pricing — $7 one-time, no subscription";
-const DESCRIPTION =
-  "Three credit packs, one-time pay: Starter $7 / 2 sets, Growth $17 / 5, Studio $37 / 12. Credits never expire. Failed generations refund automatically.";
+const TITLE = `ShotStudio pricing — ${ENTRY_PACK.price} one-time, no subscription`;
+const PACK_SUMMARY = PACKS.map(
+  (p, i) => `${p.name} ${p.price} / ${p.credits}${i === 0 ? " sets" : ""}`,
+).join(", ");
+const DESCRIPTION = `${capitalized(numberWord(PACKS.length))} credit packs, one-time pay: ${PACK_SUMMARY}. Credits never expire. Failed generations refund automatically.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -66,7 +74,7 @@ export default function PricingPage() {
         as="h1"
         eyebrow="Pricing"
         title="ShotStudio pricing — three one-time packs, no subscription"
-        description="ShotStudio costs $7 once for 2 sets, $17 for 5 sets, or $37 for 12 sets. There is no subscription and no recurring charge. 1 credit = 1 set = 4 polished images (a brand image plus 3 shots), at 1290×2796 for iPhone or 2064×2752 for iPad. Credits never expire, and failed generations return the credit automatically."
+        description="ShotStudio costs $7 once for 2 sets, $17 for 5 sets, or $37 for 12 sets. There is no subscription and no recurring charge. 1 credit = 1 set = 4 polished images (a brand image plus 3 shots), at 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad. Credits never expire, and failed generations return the credit automatically."
         className="border-t-0"
       >
         <LandingPricing />

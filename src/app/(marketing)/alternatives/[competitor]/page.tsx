@@ -24,6 +24,7 @@ import {
   getCompetitorEditorial,
 } from "@/data/competitor-editorial";
 import { categoryAnchor } from "@/data/category-editorial";
+import { deviceSizes } from "@/lib/product-facts";
 import { getAllPostMetas } from "@/lib/blog";
 import { APP_URL } from "@/lib/utils";
 
@@ -150,29 +151,39 @@ export default async function CompetitorAlternativesPage({
         </div>
       </Section>
 
-      {editorial && (
-        <Section eyebrow="In short" title={`What is ${data.name}?`}>
-          <p className="max-w-3xl text-body-lg">{editorial.quickAnswer}</p>
-          <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
-            <div className="bg-background p-7">
-              <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                Pricing model
-              </dt>
-              <dd className="mt-3 text-body-lg">{data.pricingModel}</dd>
-            </div>
-            <div className="bg-background p-7">
-              <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                What it costs
-              </dt>
-              <dd className="mt-3 text-body-lg">{data.pricingNote}</dd>
-            </div>
-            <div className="bg-background p-7">
-              <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                Who still picks it
-              </dt>
-              <dd className="mt-3 text-body-lg">{data.whenTheyAreRight}</dd>
-            </div>
-          </dl>
+      <Section eyebrow="In short" title={`What is ${data.name}?`}>
+        <p className="max-w-3xl text-body-lg">{editorial.quickAnswer}</p>
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+          <div className="bg-background p-7">
+            <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              Pricing model
+            </dt>
+            <dd className="mt-3 text-body-lg">{data.pricingModel}</dd>
+          </div>
+          <div className="bg-background p-7">
+            <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              What it costs
+            </dt>
+            <dd className="mt-3 text-body-lg">{data.pricingNote}</dd>
+          </div>
+          <div className="bg-background p-7">
+            <dt className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              Who still picks it
+            </dt>
+            <dd className="mt-3 text-body-lg">{data.whenTheyAreRight}</dd>
+          </div>
+        </dl>
+      </Section>
+
+      {data.spotlight && (
+        <Section eyebrow={data.spotlight.eyebrow} title={data.spotlight.title}>
+          <div className="max-w-3xl space-y-5">
+            {data.spotlight.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-body-lg">
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </Section>
       )}
 
@@ -196,16 +207,16 @@ export default async function CompetitorAlternativesPage({
       <Section
         eyebrow="ShotStudio"
         title={`What does ShotStudio do differently from ${data.name}?`}
-        description="ShotStudio is a one-time-pay App Store screenshot generator built for the indie iOS developer doing this once or twice a year. Your icon and three raw uploads in, a brand image and three polished shots back, for iPhone or iPad, in under a minute, from $7. The preset is matched to your category and the headline is written from your pitch — you bring the screenshots and the app name."
+        description="ShotStudio is a one-time-pay App Store screenshot generator built for the indie iOS developer doing this once or twice a year. Your icon and three raw uploads in, a brand image and three polished shots back, for iPhone, iPhone Duo or iPad, from $7. The preset is matched to your category and the headline is written from your pitch — you bring the screenshots and the app name."
       >
         <ul className="grid gap-4 md:grid-cols-2">
           {[
             "$7 one-time entry — credits never expire, no subscription anywhere on the site.",
             "Auto-refund on failed generations — credits return automatically when retries can't produce a valid shot.",
-            "Zero image persistence — uploads pass through memory to the model and are dropped. No images table, no S3.",
+            "No images saved — ShotStudio keeps no copy of your uploads or your set; OpenRouter and OpenAI process them to make it.",
             "Category-aware preset auto-selection — no scrolling a 200-template gallery to start.",
             "AI-written headline from your one-line pitch — you don't bring the copywriting.",
-            "Three finished 1290×2796 PNGs in one ZIP — nothing to lay out or export by hand.",
+            "Four finished PNGs in one ZIP — nothing to lay out or export by hand.",
           ].map((point) => (
             <li
               key={point}
@@ -251,36 +262,35 @@ export default async function CompetitorAlternativesPage({
                 <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
                   Output spec
                 </td>
-                <td className="py-4 pr-6">1290×2796, sRGB, no watermark</td>
+                <td className="py-4 pr-6">{deviceSizes()}; no watermark</td>
                 <td className="py-4 text-muted-foreground">
                   Varies by template
                 </td>
               </tr>
-              <tr>
-                <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                  AI-written headlines
-                </td>
-                <td className="py-4 pr-6">Yes — from your pitch</td>
-                <td className="py-4 text-muted-foreground">No</td>
-              </tr>
-              <tr>
-                <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                  Image persistence
-                </td>
-                <td className="py-4 pr-6">None — never written to disk</td>
-                <td className="py-4 text-muted-foreground">
-                  Stored on their servers
-                </td>
-              </tr>
-              <tr>
-                <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                  Refund on failure
-                </td>
-                <td className="py-4 pr-6">Auto-refund of credits</td>
-                <td className="py-4 text-muted-foreground">
-                  Manual support ticket
-                </td>
-              </tr>
+              {data.aiCopy && (
+                <tr>
+                  <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+                    AI-written copy
+                  </td>
+                  <td className="py-4 pr-6">
+                    A headline written from your pitch, rendered into each image
+                  </td>
+                  <td className="py-4 text-muted-foreground">{data.aiCopy}</td>
+                </tr>
+              )}
+              {data.savedWork && (
+                <tr>
+                  <td className="py-4 pr-6 font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+                    Your work afterwards
+                  </td>
+                  <td className="py-4 pr-6">
+                    ShotStudio does not save your images
+                  </td>
+                  <td className="py-4 text-muted-foreground">
+                    {data.savedWork}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -306,42 +316,40 @@ export default async function CompetitorAlternativesPage({
         </div>
       </Section>
 
-      {editorial && (
-        <Section
-          eyebrow="Switching"
-          title={`Moving from ${data.name} to ShotStudio`}
-          description={`There is no import, no project migration and no account to reconnect — the whole switch is the three screens you already have. ${relatedCats.length > 0 ? `Start from the category page for your app to see what the carousel has to prove before you generate.` : ""}`}
-        >
-          <ol className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
-            {editorial.switchSteps.map((step, i) => (
-              <li key={step} className="bg-background p-7">
-                <div className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                  Step {String(i + 1).padStart(2, "0")}
-                </div>
-                <p className="mt-4 text-body-lg">{step}</p>
-              </li>
-            ))}
-          </ol>
-          {relatedCats.length > 0 && (
-            <div className="mt-8">
-              <p className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
-                What converts in your category
-              </p>
-              <div className="mt-4">
-                <LinkCards
-                  columns={2}
-                  items={relatedCats.map((c) => ({
-                    href: `/screenshots-for/${c.slug}`,
-                    label: categoryAnchor(c),
-                    eyebrow: `For ${c.noun}`,
-                    description: c.lead,
-                  }))}
-                />
+      <Section
+        eyebrow="Switching"
+        title={`Moving from ${data.name} to ShotStudio`}
+        description={`There is no import, no project migration and no account to reconnect — the whole switch is the three screens you already have. ${relatedCats.length > 0 ? `Start from the category page for your app to see what the carousel has to prove before you generate.` : ""}`}
+      >
+        <ol className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+          {editorial.switchSteps.map((step, i) => (
+            <li key={step} className="bg-background p-7">
+              <div className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+                Step {String(i + 1).padStart(2, "0")}
               </div>
+              <p className="mt-4 text-body-lg">{step}</p>
+            </li>
+          ))}
+        </ol>
+        {relatedCats.length > 0 && (
+          <div className="mt-8">
+            <p className="font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+              What converts in your category
+            </p>
+            <div className="mt-4">
+              <LinkCards
+                columns={2}
+                items={relatedCats.map((c) => ({
+                  href: `/screenshots-for/${c.slug}`,
+                  label: categoryAnchor(c),
+                  eyebrow: `For ${c.noun}`,
+                  description: c.lead,
+                }))}
+              />
             </div>
-          )}
-        </Section>
-      )}
+          </div>
+        )}
+      </Section>
 
       <Section
         eyebrow="FAQ"
@@ -370,7 +378,7 @@ export default async function CompetitorAlternativesPage({
               </div>
               <div className="mt-3 flex items-start justify-between gap-3">
                 <span className="text-heading-sm font-semibold">
-                  {competitorAnchor({ slug: c.slug, name: c.name })}
+                  {competitorAnchor(c)}
                 </span>
                 <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </div>

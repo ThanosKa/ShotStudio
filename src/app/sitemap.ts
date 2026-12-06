@@ -6,7 +6,7 @@ import { getAllPostMetas } from "@/lib/blog";
 import { isCategoryPruned, isCompetitorPruned } from "@/lib/marketing/pruned";
 
 const REVISED = {
-  home: "2026-12-02",
+  home: "2026-12-06",
   pricing: "2026-12-02",
   screenshotsForHub: "2026-11-13",
   alternativesHub: "2026-11-25",
@@ -14,30 +14,7 @@ const REVISED = {
   privacy: "2026-07-29",
   terms: "2026-07-29",
   sizeChecker: "2026-11-18",
-  categories: "2026-07-29",
-  competitors: "2026-07-29",
 } as const;
-
-const CATEGORY_REVISED: Record<string, string> = {
-  "fitness-apps": "2026-12-02",
-  "finance-apps": "2026-12-02",
-  "education-apps": "2026-12-02",
-  "music-apps": "2026-12-02",
-  "weather-apps": "2026-12-02",
-  "vpn-apps": "2026-12-02",
-  "pet-care-apps": "2026-12-02",
-  "running-apps": "2026-12-02",
-  "ai-chatbot-apps": "2026-12-02",
-  "indie-games": "2026-12-02",
-};
-
-const COMPETITOR_REVISED: Record<string, string> = {
-  appmockup: "2026-12-02",
-  previewed: "2026-12-02",
-  shotbot: "2026-12-02",
-  applaunchpad: "2026-12-02",
-  appscreens: "2026-12-02",
-};
 
 function revisedAt(iso: string | undefined): Date {
   const raw = iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? iso : REVISED.blogHub;
@@ -100,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (c) => !isCategoryPruned(c.slug),
   ).map((c) => ({
     url: `${APP_URL}/screenshots-for/${c.slug}`,
-    lastModified: revisedAt(CATEGORY_REVISED[c.slug] ?? REVISED.categories),
+    lastModified: revisedAt(c.revised),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -109,7 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (c) => !isCompetitorPruned(c.slug),
   ).map((c) => ({
     url: `${APP_URL}/alternatives/${c.slug}`,
-    lastModified: revisedAt(COMPETITOR_REVISED[c.slug] ?? REVISED.competitors),
+    lastModified: revisedAt(c.revised),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

@@ -5,7 +5,7 @@ Rules for all user-facing strings in ShotStudio — validation errors, route err
 Applies to:
 
 - `jsonError({ status, error })` messages in `src/app/api/` and `src/lib/route-auth.ts`, which the client shows as is
-- Outcome messages in `src/lib/generation/lifecycle.ts`
+- Brief messages in `src/lib/generation/brief.ts`, which both the wizard and the route show
 - Copy in `src/components/` and `src/app/`
 
 ---

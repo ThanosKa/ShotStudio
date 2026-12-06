@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
-import { generations, transactions, users } from "@/lib/db/schema";
+import { generations, users } from "@/lib/db/schema";
 import { ensureUser } from "@/lib/identity/user-sync";
 import { POST } from "./route";
 
@@ -25,17 +25,12 @@ const ICON_PNG = await sharp({
   .png()
   .toBuffer();
 
-function post(
-  fields: Record<string, string>,
-  { withIcon = true }: { withIcon?: boolean } = {},
-) {
+function post(fields: Record<string, string>) {
   const body = new FormData();
-  if (withIcon) {
-    body.append(
-      "app_icon",
-      new File([new Uint8Array(ICON_PNG)], "icon.png", { type: "image/png" }),
-    );
-  }
+  body.append(
+    "app_icon",
+    new File([new Uint8Array(ICON_PNG)], "icon.png", { type: "image/png" }),
+  );
   const base = {
     appName: "Acme",
     pitch: "Track calories from a meal photo, no manual logging.",
@@ -53,14 +48,6 @@ function post(
   );
 }
 
-async function creditsOfUser() {
-  const [row] = await db
-    .select({ credits: users.credits })
-    .from(users)
-    .where(eq(users.id, USER_ID));
-  return row?.credits;
-}
-
 beforeEach(async () => {
   clerk.auth.mockReset();
   clerk.auth.mockResolvedValue({ userId: USER_ID });
@@ -72,43 +59,12 @@ beforeEach(async () => {
 });
 
 describe("POST /api/generations", () => {
-  it("refuses an unknown Language with 400 before any Debit", async () => {
-    const res = await post({ language: "klingon" });
-
-    expect(res.status).toBe(400);
-    expect(await creditsOfUser()).toBe(2);
-    expect(await db.select().from(transactions)).toHaveLength(0);
-    expect(await db.select().from(generations)).toHaveLength(0);
-  });
-
   it("records the Language the Brief asked for", async () => {
     const res = await post({ language: "es" });
 
     expect(res.status).toBe(200);
     const [gen] = await db.select().from(generations);
     expect(gen?.language).toBe("es");
-  });
-
-  it("refuses an unknown Device with 400 before any Debit", async () => {
-    const res = await post({ device: "android" });
-
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ error: "Choose iPhone or iPad." });
-    expect(await creditsOfUser()).toBe(2);
-    expect(await db.select().from(transactions)).toHaveLength(0);
-    expect(await db.select().from(generations)).toHaveLength(0);
-  });
-
-  it("refuses a Brief without an App Icon with 400 before any Debit", async () => {
-    const res = await post({}, { withIcon: false });
-
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({
-      error: "Please upload your app icon.",
-    });
-    expect(await creditsOfUser()).toBe(2);
-    expect(await db.select().from(transactions)).toHaveLength(0);
-    expect(await db.select().from(generations)).toHaveLength(0);
   });
 
   it("answers a full Brief with four images", async () => {

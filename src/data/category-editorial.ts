@@ -1,4 +1,9 @@
-import { CATEGORIES, type Category } from "@/data/categories";
+import {
+  CATEGORIES,
+  type Category,
+  type CategorySlug,
+} from "@/data/categories";
+import type { CompetitorSlug } from "@/data/competitors";
 import { isCategoryPruned } from "@/lib/marketing/pruned";
 
 export const CATEGORY_CLUSTER_IDS = [
@@ -447,7 +452,7 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
   },
 };
 
-export const PRIORITY_CATEGORY_SLUGS: string[] = [
+export const PRIORITY_CATEGORY_SLUGS: CategorySlug[] = [
   "fitness-apps",
   "indie-games",
   "finance-apps",
@@ -466,7 +471,7 @@ export const PRIORITY_CATEGORY_SLUGS: string[] = [
   "social-apps",
 ];
 
-const CLUSTER_COMPETITORS: Record<CategoryClusterId, string[]> = {
+const CLUSTER_COMPETITORS: Record<CategoryClusterId, CompetitorSlug[]> = {
   health: ["appmockup", "previewed"],
   money: ["screenshots-pro", "previewed"],
   work: ["appmockup", "screenshots-pro"],
@@ -559,7 +564,7 @@ export function relatedCategories({
   return picked.slice(0, limit);
 }
 
-export function competitorSlugsForCategory(slug: string): string[] {
+export function competitorSlugsForCategory(slug: string): CompetitorSlug[] {
   const cluster = CATEGORY_EDITORIAL[slug]?.cluster;
   return cluster ? CLUSTER_COMPETITORS[cluster] : ["appmockup", "previewed"];
 }
