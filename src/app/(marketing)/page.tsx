@@ -21,13 +21,18 @@ import {
 import { categoriesByDemand, categoryAnchor } from "@/data/category-editorial";
 import { competitorAnchor } from "@/data/competitor-editorial";
 import { getAllPostMetas } from "@/lib/blog";
+import {
+  DEVICE_NAMES,
+  SHOTS_PER_SET,
+  numberWord,
+  orList,
+} from "@/lib/product-facts";
 
 export const metadata: Metadata = {
   title: {
     absolute: "ShotStudio: AI App Store Screenshot Generator",
   },
-  description:
-    "Your icon and three raw mobile screenshots in, a brand image and three polished App Store shots out, for iPhone or iPad — in under a minute. One-time pay, never stored.",
+  description: `Your icon and ${numberWord(SHOTS_PER_SET)} raw mobile screenshots in, a brand image and ${numberWord(SHOTS_PER_SET)} polished App Store shots out, for ${orList(DEVICE_NAMES)} — in under a minute. One-time pay, never stored.`,
   alternates: { canonical: "/" },
 };
 

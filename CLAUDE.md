@@ -10,6 +10,7 @@ AI App Store screenshot generator: an app icon and 3 raw mobile screenshots → 
 - Users: `src/lib/identity/user-sync.ts` owns creating the `users` row and its email; the Clerk webhook and `ensureUser` both write it, because either can arrive first. `src/lib/credits.ts` changes only the credits column.
 - Emails: `src/lib/emails/templates.ts` builds them as plain strings, because the Worker cannot run react-email's `render`; `emails/` holds the react-email originals (`pnpm email` previews), and a test keeps the two identical.
 - Database: `src/lib/db/`; migrations in `drizzle/`.
+- Product facts (Set size, Device sizes, Languages, Credit Pack prices) are derived in `src/lib/product-facts.ts`. `public/llms.txt`, `llms-full.txt` and `pricing.md` are written by the templates in `src/lib/marketing/` (`llms-txt.ts`, `llms-full-txt.ts`, `pricing-md.ts`): edit the template, never the file, then run `pnpm exec vitest run src/lib/marketing/fact-files.test.ts -u`.
 - Terms: `GLOSSARY.md`. Look and feel: `.doc/DESIGN.md`, tokens in `src/app/globals.css`. Dashboard is dark-only.
 - Before writing user-facing errors or empty states, read `.doc/ux-writing.md`.
 - Before working on credit balances, debit, `grant` or `refund`, read `.claude/docs/credits.md`.

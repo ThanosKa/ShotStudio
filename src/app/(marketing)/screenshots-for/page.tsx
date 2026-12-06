@@ -25,10 +25,16 @@ import { STYLE_PRESETS } from "@/lib/generation/presets";
 import { getAllPostMetas } from "@/lib/blog";
 import { hubMetadata } from "@/lib/marketing/meta";
 import { APP_URL } from "@/lib/utils";
+import {
+  ENTRY_PACK,
+  SHOTS_PER_SET,
+  capitalized,
+  numberWord,
+} from "@/lib/product-facts";
 
 const KEPT_CATEGORIES = indexableCategories();
 const TITLE = `App Store screenshot guides for ${KEPT_CATEGORIES.length} categories`;
-const DESCRIPTION = `What converts in fitness, finance, VPN, running, weather and ${KEPT_CATEGORIES.length - 5} more categories — and what kills the carousel. Three polished shots from $7.`;
+const DESCRIPTION = `What converts in fitness, finance, VPN, running, weather and ${KEPT_CATEGORIES.length - 5} more categories — and what kills the carousel. ${capitalized(numberWord(SHOTS_PER_SET))} polished shots from ${ENTRY_PACK.price}.`;
 
 export const metadata: Metadata = hubMetadata({
   title: TITLE,
