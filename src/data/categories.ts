@@ -282,7 +282,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Does ShotStudio handle the App Store Connect screenshot spec for budgeting apps?",
-        a: 'Yes — every output is 1290×2796, sRGB, no transparency, regardless of category. That\'s one of Apple\'s accepted sizes for the 6.9" iPhone display; with a 6.9" set, Apple does not require a separate 6.5" set.',
+        a: 'Yes — for iPhone, every output is 1290×2796 with no transparency, regardless of category. That\'s one of Apple\'s accepted sizes for the 6.9" iPhone display; iPhone Duo is 2007×2853 and iPad 2064×2752; with a 6.9" set, Apple does not require a separate 6.5" set.',
       },
     ],
   },
