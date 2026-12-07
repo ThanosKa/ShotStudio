@@ -237,7 +237,7 @@ export default async function CategoryPage({
             {
               n: "03",
               title: "Download four polished images",
-              body: "1290×2796 sRGB PNGs, no watermark, delivered as one ZIP. Want different copy? Change the pitch and run a new set.",
+              body: "Four PNGs at 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad, no watermark, delivered as one ZIP. Want different copy? Change the pitch and run a new set.",
             },
           ].map((step) => (
             <div key={step.n} className="bg-background p-7">
