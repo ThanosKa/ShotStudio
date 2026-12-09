@@ -463,7 +463,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Minimal for ecommerce apps?",
-        a: "Because the product should be the hero, not your UI chrome. Minimal uses whitespace and restrained type so the merchandise carries the shot. Theme and palette are sampled from your uploads, so a bright brand stays bright.",
+        a: "Because the product should be the hero, not your UI chrome. Minimal uses whitespace and restrained type so the merchandise carries the shot. The palette comes from your app icon, so a bright brand stays bright.",
       },
     ],
   },
@@ -569,7 +569,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Friendly for travel apps?",
-        a: "Because travel is emotional and warm, and Friendly's rounded type plus plainspoken voice match that mood. The palette is sampled from your uploads, so a sun-soaked brand keeps its warmth.",
+        a: "Because travel is emotional and warm, and Friendly's rounded type plus plainspoken voice match that mood. The palette comes from your app icon, so a sun-soaked brand keeps its warmth.",
       },
     ],
   },
@@ -713,7 +713,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Bold for photo editing apps?",
-        a: "Because visual results reward visual confidence — oversized type lets the finished image breathe and feel premium. Bold gives you that. The palette is sampled from your example edits, so the marketing matches your actual aesthetic.",
+        a: "Because visual results reward visual confidence — oversized type lets the finished image breathe and feel premium. Bold gives you that. The palette comes from your app icon, so the marketing matches your actual aesthetic.",
       },
     ],
   },
@@ -781,7 +781,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Minimal for podcast apps?",
-        a: "Because the category buyer wants a calmer, cleaner listening experience — whitespace signals exactly that. Minimal uses restraint and typography. Palette is sampled from your uploads.",
+        a: "Because the category buyer wants a calmer, cleaner listening experience — whitespace signals exactly that. Minimal uses restraint and typography. The palette comes from your app icon.",
       },
     ],
   },
@@ -921,7 +921,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Minimal for weather apps?",
-        a: "Because a glanceable, beautiful weather hero is about restraint and typography, not data density. Minimal lets one clear reading carry the shot. Palette is sampled from your uploads.",
+        a: "Because a glanceable, beautiful weather hero is about restraint and typography, not data density. Minimal lets one clear reading carry the shot. The palette comes from your app icon.",
       },
     ],
   },
@@ -997,7 +997,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Minimal for task management apps?",
-        a: "Because the buyer's pain is overload, and whitespace is the visual promise of calm. Minimal uses restraint over ornament. Palette is sampled from your uploaded screenshots.",
+        a: "Because the buyer's pain is overload, and whitespace is the visual promise of calm. Minimal uses restraint over ornament. The palette comes from your app icon.",
       },
     ],
   },
@@ -1035,7 +1035,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Professional for health tracking apps?",
-        a: "Because trust and clarity carry this category, and Professional's restrained type plus confident copy signal a credible tool. Theme and palette are sampled from your uploads — light app stays light.",
+        a: "Because trust and clarity carry this category, and Professional's restrained type plus confident copy signal a credible tool. The palette comes from your app icon, so a light brand stays light.",
       },
     ],
   },
@@ -1069,7 +1069,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Minimal for real estate apps?",
-        a: "Because the property photo should be the hero, not your UI. Minimal uses whitespace and restrained type so the listing carries the shot. Palette is sampled from your uploads.",
+        a: "Because the property photo should be the hero, not your UI. Minimal uses whitespace and restrained type so the listing carries the shot. The palette comes from your app icon.",
       },
     ],
   },
@@ -1145,7 +1145,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Professional for VPN apps?",
-        a: "Because trust is the whole game in a category full of sketchy free apps, and Professional's restrained type plus confident copy signal a credible product. Theme is sampled from your uploads.",
+        a: "Because trust is the whole game in a category full of sketchy free apps, and Professional's restrained type plus confident copy signal a credible product. The palette comes from your app icon.",
       },
     ],
   },
@@ -1217,7 +1217,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Friendly for parenting apps?",
-        a: "Because parenting is emotional and these buyers need reassurance, which Friendly's rounded type and gentle voice provide. The palette is sampled from your uploads, so a soft pastel app stays soft.",
+        a: "Because parenting is emotional and these buyers need reassurance, which Friendly's rounded type and gentle voice provide. The palette comes from your app icon, so a soft pastel brand stays soft.",
       },
     ],
   },
@@ -1251,7 +1251,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Professional for scanner apps?",
-        a: "Because the output needs to read as business-grade, and Professional's restrained type plus confident copy reinforce that. Theme and palette are sampled from your uploads.",
+        a: "Because the output needs to read as business-grade, and Professional's restrained type plus confident copy reinforce that. The palette comes from your app icon.",
       },
     ],
   },
@@ -1327,7 +1327,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Professional for invoicing apps?",
-        a: "Because the buyer is selling professionalism to their own clients, and Professional's clean type plus confident copy reinforce that. Theme and palette are sampled from your uploads.",
+        a: "Because the buyer is selling professionalism to their own clients, and Professional's clean type plus confident copy reinforce that. The palette comes from your app icon.",
       },
     ],
   },
@@ -1471,7 +1471,7 @@ export const CATEGORIES = definePages([
       },
       {
         q: "Why Minimal for ebook reader apps?",
-        a: "Because reading is about calm and typography, and Minimal makes the page itself the hero with restraint and whitespace. Theme is sampled from your uploads, so a warm sepia reader keeps its warmth.",
+        a: "Because reading is about calm and typography, and Minimal makes the page itself the hero with restraint and whitespace. The palette comes from your app icon, so a warm sepia brand keeps its warmth.",
       },
     ],
   },

@@ -49,8 +49,8 @@ export function Hero() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mt-4 max-w-lg text-pretty text-body-lg text-muted-foreground md:text-heading-sm"
         >
-          Three raw uploads in, three polished shots back from $7, ready for App
-          Store Connect.
+          Your icon and three raw screenshots in, four polished images back from
+          $7, ready for App Store Connect.
         </motion.p>
 
         <motion.div
