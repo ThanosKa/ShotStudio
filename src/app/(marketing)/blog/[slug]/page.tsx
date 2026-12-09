@@ -192,7 +192,7 @@ export default async function BlogPostPage({
 
           <div className="mt-14 rounded-2xl border bg-muted/40 p-8">
             <h2 className="text-heading-sm font-semibold">
-              Three uploads in. Three polished shots back.
+              Four uploads in. Four polished images back.
             </h2>
             <p className="mt-3 max-w-prose text-body-lg text-muted-foreground">
               ShotStudio is the indie iOS developer&rsquo;s screenshot tool — $7
