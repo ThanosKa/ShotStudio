@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Show, SignUpButton } from "@clerk/nextjs";
+import { SignUpButton } from "@clerk/nextjs";
+import { ClientShow } from "@/components/marketing/client-show";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/marketing/section";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
@@ -180,7 +181,7 @@ export default function CategoriesHubPage() {
           </>
         }
       >
-        <Show
+        <ClientShow
           when="signed-in"
           fallback={
             <SignUpButton mode="modal">
@@ -201,7 +202,7 @@ export default function CategoriesHubPage() {
             Generate my screenshots
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </Show>
+        </ClientShow>
       </Section>
     </>
   );

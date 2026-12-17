@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { ClientShow } from "@/components/marketing/client-show";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/components/wordmark";
 
@@ -25,7 +26,7 @@ export function MarketingNav() {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Show
+          <ClientShow
             when="signed-in"
             fallback={
               <>
@@ -47,7 +48,7 @@ export function MarketingNav() {
             <Button asChild size="sm">
               <Link href="/home">Go to app</Link>
             </Button>
-          </Show>
+          </ClientShow>
         </div>
       </div>
     </header>

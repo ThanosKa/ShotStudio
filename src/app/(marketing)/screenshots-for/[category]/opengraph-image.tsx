@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
-import { getCategoryBySlug } from "@/data/categories";
+import { CATEGORIES, getCategoryBySlug } from "@/data/categories";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "App Store screenshots — ShotStudio";
+
+export async function generateStaticParams() {
+  return CATEGORIES.map((c) => ({ category: c.slug }));
+}
 
 export default async function Image({
   params,

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Show, SignUpButton } from "@clerk/nextjs";
+import { SignUpButton } from "@clerk/nextjs";
+import { ClientShow } from "@/components/marketing/client-show";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/marketing/section";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
@@ -119,7 +120,7 @@ export default async function CategoryPage({
         className="border-t-0"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Show
+          <ClientShow
             when="signed-in"
             fallback={
               <SignUpButton mode="modal">
@@ -140,7 +141,7 @@ export default async function CategoryPage({
               Generate my screenshots
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-          </Show>
+          </ClientShow>
           <Link
             href="/pricing"
             className="text-sm text-muted-foreground hover:text-foreground"
