@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const bundle =
-  process.argv[2] ?? ".cloudflare/output/v0/workers/default/bundle";
+  process.argv[2] ?? ".cloudflare/output/v1/workers/default/bundle";
 const files = readdirSync(bundle, { recursive: true })
   .map(String)
   .filter((f) => f.endsWith(".js"))
