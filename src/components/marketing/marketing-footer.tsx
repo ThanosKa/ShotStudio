@@ -70,7 +70,7 @@ export function MarketingFooter() {
               stored.
             </p>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              Three raw uploads in, three polished 1290×2796 shots back.{" "}
+              Your icon and three raw screenshots in, four polished images back.{" "}
               <Link
                 href="/pricing"
                 className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"

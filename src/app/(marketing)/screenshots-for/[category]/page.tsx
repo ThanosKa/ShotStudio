@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Show, SignUpButton } from "@clerk/nextjs";
+import { SignUpButton } from "@clerk/nextjs";
+import { ClientShow } from "@/components/marketing/client-show";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/marketing/section";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
@@ -119,7 +120,7 @@ export default async function CategoryPage({
         className="border-t-0"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Show
+          <ClientShow
             when="signed-in"
             fallback={
               <SignUpButton mode="modal">
@@ -140,7 +141,7 @@ export default async function CategoryPage({
               Generate my screenshots
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-          </Show>
+          </ClientShow>
           <Link
             href="/pricing"
             className="text-sm text-muted-foreground hover:text-foreground"
@@ -219,7 +220,7 @@ export default async function CategoryPage({
 
       <Section
         eyebrow="Workflow"
-        title="Three uploads in. Three polished shots back."
+        title="Four uploads in. Four polished images back."
         description="Drop your app icon and three raw simulator screenshots, name your app, write a one-line pitch. ShotStudio writes the headlines, picks the preset, and returns a brand image plus three polished shots ready for App Store Connect — in under a minute."
       >
         <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
@@ -237,7 +238,7 @@ export default async function CategoryPage({
             {
               n: "03",
               title: "Download four polished images",
-              body: "1290×2796 sRGB PNGs, no watermark, delivered as one ZIP. Want different copy? Change the pitch and run a new set.",
+              body: "Four PNGs at 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad, no watermark, delivered as one ZIP. Want different copy? Change the pitch and run a new set.",
             },
           ].map((step) => (
             <div key={step.n} className="bg-background p-7">

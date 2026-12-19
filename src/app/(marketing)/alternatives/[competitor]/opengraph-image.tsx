@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
-import { getCompetitorBySlug } from "@/data/competitors";
+import { COMPETITORS, getCompetitorBySlug } from "@/data/competitors";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "App Store screenshot tool alternatives — ShotStudio";
+
+export async function generateStaticParams() {
+  return COMPETITORS.map((c) => ({ competitor: c.slug }));
+}
 
 export default async function Image({
   params,

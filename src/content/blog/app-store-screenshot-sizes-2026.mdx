@@ -2,11 +2,11 @@
 title: "App Store screenshot sizes 2026: the full spec"
 description: "Every App Store screenshot size Apple lists in November 2026 for iPhone, iPad, Mac, TV, Vision Pro and Watch, which are required, and what gets rejected."
 publishedAt: "2026-05-10"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-14"
 heroImage: "/blog/screenshot-sizes-hero.png"
 ---
 
-App Store screenshots are PNG or JPEG, with no transparency, 1 to 10 per device size, and the pixel size has to match one of Apple's listed sizes exactly. For iPhone, Apple's largest display class (iPhone with Dynamic Island, large display) takes **1260×2736, 1290×2796 or 1320×2868 portrait**; 1290×2796 is the most common because most templates and tools (ShotStudio included) export it.
+The App Store screenshot sizes you need for iPhone in 2026: one portrait set at **1290×2796** (or 1260×2736 or 1320×2868) for the large Dynamic Island display, which App Store Connect scales down for smaller iPhones; Apple's page also marks the medium display (**1179×2556** or 1206×2622) as the required class, so check your version page before you submit. Files are PNG or JPEG, no transparency, 1 to 10 per device size, and the pixel size has to match one of Apple's listed sizes exactly. 1290×2796 is the most common because most templates and tools (ShotStudio included) export it; want to check a file? Use the [App Store screenshot size checker](/tools/app-store-screenshot-sizes).
 
 Apple updated its screenshot specification in October 2026: the page now drops the inch labels, adds a "Required device sizes" section, and lists the new iPhone Duo. This post walks through the current page, with every size for every Apple device below, and the failure modes we see most.
 
@@ -210,7 +210,7 @@ From the same Apple page, as of 2026-11-11. Each platform needs its own upload i
 </table>
 </div>
 
-ShotStudio v1 outputs iPhone portrait only, at 1290×2796 (a Dynamic Island large-display size). iPad, Mac and Google Play export are out of scope for v1.
+ShotStudio outputs 1290×2796 for iPhone, 2007×2853 for iPhone Duo and 2064×2752 for iPad; you choose one device per set. Mac and Google Play export are not supported.
 
 ## TL;DR
 
@@ -220,4 +220,4 @@ ShotStudio v1 outputs iPhone portrait only, at 1290×2796 (a Dynamic Island larg
 - Don't draw rounded corners. A real status bar is fine.
 - iPad, Mac, Apple TV, Vision Pro and Apple Watch need their own uploads; iPhone Duo screenshots become required from April 2027.
 
-Need to ship by tomorrow morning? [Generate three polished shots in under a minute](/sign-up) — no subscription, $7 once. The full breakdown of the three credit packs is on the [ShotStudio pricing page](/pricing), and if you're still shortlisting tools, the [App Store screenshot tool alternatives](/alternatives) index compares AppMockUp, Previewed, Shotbot, AppLaunchpad and AppScreens on price and on how much layout work they leave you.
+Need to ship by tomorrow morning? [Generate a four-image set in under a minute](/sign-up) — no subscription, $7 once. The full breakdown of the three credit packs is on the [ShotStudio pricing page](/pricing), and if you're still shortlisting tools, the [App Store screenshot tool alternatives](/alternatives) index compares AppMockUp, Previewed, Shotbot, AppLaunchpad and AppScreens on price and on how much layout work they leave you.

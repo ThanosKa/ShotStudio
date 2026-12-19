@@ -122,7 +122,7 @@ export function softwareApplicationSchema() {
       "AI-generated App Store screenshots",
       `${deviceList((d) => `${d.size} ${d.label}${d.id === "iphone" ? ` (Apple's 6.9" class)` : ""}`)} portrait output`,
       `${capitalized(numberWord(STYLE_PRESET_NAMES.length))} personality presets (${STYLE_PRESET_NAMES.join(", ")}) — typography and headline voice`,
-      "Theme and palette derived from your uploaded screenshots (light app stays light, dark app stays dark)",
+      "Set palette taken from your app icon, shared by every image in the set",
       "AI-written headline from your pitch and audience",
       "Auto-refund on failed generations",
       "Zero image persistence",
