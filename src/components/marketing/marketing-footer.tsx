@@ -16,6 +16,10 @@ const PRODUCT_LINKS: FooterLink[] = [
     label: "Free App Store screenshot size checker",
     href: "/tools/app-store-screenshot-sizes",
   },
+  {
+    label: "Free App Store screenshot preview",
+    href: "/tools/app-store-search-preview",
+  },
 ];
 
 const FOOTER_CATEGORY_COUNT = 5;

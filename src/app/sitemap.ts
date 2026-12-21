@@ -14,6 +14,7 @@ const REVISED = {
   privacy: "2026-07-29",
   terms: "2026-07-29",
   sizeChecker: "2026-11-18",
+  searchPreview: "2026-12-21",
 } as const;
 
 function revisedAt(iso: string | undefined): Date {
@@ -58,6 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: revisedAt(REVISED.sizeChecker),
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${APP_URL}/tools/app-store-search-preview`,
+      lastModified: revisedAt(REVISED.searchPreview),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${APP_URL}/privacy`,
