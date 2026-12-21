@@ -73,7 +73,14 @@ export default function LandingPage() {
             App Store screenshot size checker
           </Link>{" "}
           tests each file against every App Store and Google Play size in your
-          browser, with no signup.
+          browser, with no signup, and the{" "}
+          <Link
+            href="/tools/app-store-search-preview"
+            className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            App Store screenshot preview
+          </Link>{" "}
+          shows how your first three look in search results.
         </p>
       </Section>
 

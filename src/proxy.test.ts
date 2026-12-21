@@ -79,6 +79,7 @@ describe("proxy matcher", () => {
       "/privacy",
       "/terms",
       "/tools/app-store-screenshot-sizes",
+      "/tools/app-store-search-preview",
       "/robots.txt",
       "/sitemap.xml",
       "/llms.txt",

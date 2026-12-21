@@ -116,7 +116,11 @@ export default function ScreenshotSizesToolPage() {
             >
               App Store screenshot sizes 2026 guide
             </Link>{" "}
-            explains which size to design for first.
+            explains which size to design for first, and the{" "}
+            <Link href="/tools/app-store-search-preview" className={linkClass}>
+              App Store screenshot preview
+            </Link>{" "}
+            shows how the first three look in search.
           </>
         }
         className="border-t-0"
