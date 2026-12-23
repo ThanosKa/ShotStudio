@@ -4,14 +4,17 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Wizard } from "./wizard";
 
+const refresh = vi.hoisted(() => vi.fn());
+
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ refresh: vi.fn() }),
+  useRouter: () => ({ refresh }),
 }));
 
 const sent: FormData[] = [];
 
 beforeEach(() => {
   sent.length = 0;
+  refresh.mockReset();
   vi.stubGlobal(
     "createImageBitmap",
     vi.fn(async () => ({ width: 1024, height: 1024, close() {} })),
@@ -110,7 +113,7 @@ async function pick(
 describe("Wizard request (characterization)", () => {
   it("sends this FormData for a filled Brief with the defaults", async () => {
     const user = userEvent.setup();
-    render(<Wizard />);
+    render(<Wizard hasCredits />);
 
     await fillStepApp(user);
     await user.click(screen.getByRole("button", { name: "Continue" }));
@@ -138,7 +141,7 @@ describe("Wizard request (characterization)", () => {
 
   it("leaves out an empty audience and sends the chosen Language, Device and Style Preset", async () => {
     const user = userEvent.setup();
-    render(<Wizard />);
+    render(<Wizard hasCredits />);
 
     await fillStepApp(user, { audience: "   ", category: "Games" });
     await pick(user, "Language", "Greek");
@@ -163,7 +166,7 @@ describe("Wizard request (characterization)", () => {
 
   it("sends Split iPhone when it is picked", async () => {
     const user = userEvent.setup();
-    render(<Wizard />);
+    render(<Wizard hasCredits />);
 
     await fillStepApp(user);
     await user.click(screen.getByRole("button", { name: "Continue" }));
@@ -178,7 +181,7 @@ describe("Wizard request (characterization)", () => {
 
   it("sends the iPhone Duo Device when it is picked", async () => {
     const user = userEvent.setup();
-    render(<Wizard />);
+    render(<Wizard hasCredits />);
 
     await fillStepApp(user);
     await pick(user, "Device", "iPhone Duo");
@@ -209,12 +212,47 @@ describe("Wizard step 1 messages (characterization)", () => {
     ],
   ])("%o shows %s and stays on step 1", async (fields, message) => {
     const user = userEvent.setup();
-    render(<Wizard />);
+    render(<Wizard hasCredits />);
 
     await fillStepApp(user, fields);
     await user.click(screen.getByRole("button", { name: "Continue" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(message);
     expect(screen.getByText("Step 1 of 3")).toBeTruthy();
+  });
+});
+
+describe("Wizard when the last credit is spent", () => {
+  it("keeps the finished set on screen, then asks for credits on the next set", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({ imageUrls: ["data:image/png;base64,AA=="] }),
+      ),
+    );
+    const user = userEvent.setup();
+    const { rerender } = render(<Wizard hasCredits />);
+    refresh.mockImplementation(() => rerender(<Wizard hasCredits={false} />));
+
+    await fillStepApp(user);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await fillUploads(user);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Generate" }));
+
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    expect(screen.getByRole("button", { name: /Download all/ })).toBeTruthy();
+    expect(screen.queryByText("Buy credits to begin")).toBeNull();
+
+    await user.click(
+      screen.getByRole("button", { name: "Create another set" }),
+    );
+    expect(screen.getByText("Buy credits to begin")).toBeTruthy();
+  });
+
+  it("asks for credits straight away when there are none", () => {
+    render(<Wizard hasCredits={false} />);
+    expect(screen.getByText("Buy credits to begin")).toBeTruthy();
+    expect(screen.queryByText("Step 1 of 3")).toBeNull();
   });
 });

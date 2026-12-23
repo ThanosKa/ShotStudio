@@ -45,6 +45,7 @@ import {
 import { TemplatePreview } from "@/components/template-preview";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { useMountEffect } from "@/hooks/use-mount-effect";
+import { BuyCreditsPanel } from "@/components/buy-credits-panel";
 import { ResultPanel } from "@/components/result-panel";
 import { WizardStepper, WIZARD_STEPS } from "@/components/wizard-stepper";
 import { parseApiError } from "@/lib/http";
@@ -106,7 +107,7 @@ async function requestGeneration(
   }
 }
 
-export function Wizard() {
+export function Wizard({ hasCredits }: { hasCredits: boolean }) {
   const router = useRouter();
   const [draft, setDraft] = useState(INITIAL_DRAFT);
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
@@ -197,6 +198,8 @@ export function Wizard() {
       />
     );
   }
+
+  if (!hasCredits) return <BuyCreditsPanel />;
 
   const { step, error, notice } = draft;
 
