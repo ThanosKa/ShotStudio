@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, test } from "vitest";
-import { upscaleShot } from "./upscale";
+import { upscaleHalves, upscaleShot } from "./upscale";
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const RED = { r: 255, g: 0, b: 0 };
@@ -71,5 +71,49 @@ describe("upscaleShot (Next runtime)", () => {
     expect(meta.format).toBe("png");
     expect(meta.width).toBe(2064);
     expect(meta.height).toBe(2752);
+  });
+});
+
+describe("upscaleHalves (Next runtime)", () => {
+  test("cuts a wide image exactly down the middle into two 1290x2796 PNGs", async () => {
+    const wide = await sharp({
+      create: { width: 1408, height: 1536, channels: 3, background: RED },
+    })
+      .composite([
+        {
+          input: {
+            create: {
+              width: 704,
+              height: 1536,
+              channels: 3,
+              background: GREEN,
+            },
+          },
+          left: 704,
+          top: 0,
+        },
+      ])
+      .png()
+      .toBuffer();
+
+    const halves = await upscaleHalves({
+      b64: wide.toString("base64"),
+      width: 1290,
+      height: 2796,
+    });
+
+    for (const [png, color] of [
+      [halves[0], RED],
+      [halves[1], GREEN],
+    ] as const) {
+      const meta = await sharp(png).metadata();
+      expect([meta.format, meta.width, meta.height]).toEqual([
+        "png",
+        1290,
+        2796,
+      ]);
+      expect(await pixelAt(png, 0, 1398)).toEqual(color);
+      expect(await pixelAt(png, 1289, 1398)).toEqual(color);
+    }
   });
 });

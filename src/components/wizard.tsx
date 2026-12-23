@@ -37,6 +37,12 @@ import {
   STYLE_PRESETS,
   formatCategory,
 } from "@/lib/generation/presets";
+import {
+  TEMPLATES,
+  templateFits,
+  type TemplateId,
+} from "@/lib/generation/templates";
+import { TemplatePreview } from "@/components/template-preview";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { useMountEffect } from "@/hooks/use-mount-effect";
 import { ResultPanel } from "@/components/result-panel";
@@ -50,6 +56,7 @@ import {
   LAST_STEP,
   SHOT_SLOTS,
   effectivePreset,
+  effectiveTemplate,
   previewUrls,
   updateDraft,
   type DraftEvent,
@@ -183,7 +190,12 @@ export function Wizard() {
   }
 
   if (phase.kind === "submitting") {
-    return <GeneratingPanel device={draft.device} />;
+    return (
+      <GeneratingPanel
+        device={draft.device}
+        template={effectiveTemplate(draft)}
+      />
+    );
   }
 
   const { step, error, notice } = draft;
@@ -571,11 +583,64 @@ function ScreenshotTile({
   );
 }
 
+function TemplatePicker({ draft, dispatch }: StepProps) {
+  const { device, shots, icon } = draft;
+  const chosen = effectiveTemplate(draft);
+  const offered = Object.values(TEMPLATES).filter(({ id }) =>
+    templateFits({ template: id, device }),
+  );
+  if (offered.length < 2) return null;
+  const previewOf = (slot: Slot) =>
+    slot.kind === "ready" ? slot.previewUrl : undefined;
+  return (
+    <div className="space-y-4 border-b border-border/60 pb-8">
+      <h3 className="font-medium">Template</h3>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {offered.map((t) => {
+          const active = chosen === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() =>
+                dispatch({ kind: "edited", fields: { template: t.id } })
+              }
+              className={cn(
+                "rounded-xl border p-5 text-left transition",
+                active
+                  ? "border-foreground bg-foreground/5"
+                  : "border-border hover:border-foreground/40",
+              )}
+            >
+              <TemplatePreview
+                template={t.id}
+                icon={previewOf(icon)}
+                screens={[
+                  previewOf(shots[0]),
+                  previewOf(shots[1]),
+                  previewOf(shots[2]),
+                ]}
+              />
+              <div className="mt-4 font-medium">{t.label}</div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t.description}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function StepStyle({ draft, dispatch }: StepProps) {
   const { category } = draft;
   const preset = effectivePreset(draft);
   return (
     <div className="space-y-6">
+      <TemplatePicker draft={draft} dispatch={dispatch} />
+      <h3 className="font-medium">Style</h3>
       {category && (
         <p className="text-sm text-muted-foreground">
           Auto-picked for{" "}
@@ -611,14 +676,23 @@ function StepStyle({ draft, dispatch }: StepProps) {
   );
 }
 
-const SHOT_OUTPUT_LABELS = [
-  "Brand hero",
-  "Hero feature",
-  "Differentiator",
-  "Another feature",
-] as const;
+const SHOT_OUTPUT_LABELS: Record<TemplateId, readonly string[]> = {
+  classic: ["Brand hero", "Hero feature", "Differentiator", "Another feature"],
+  split: [
+    "Split iPhone, left",
+    "Split iPhone, right",
+    "Differentiator",
+    "Another feature",
+  ],
+};
 
-function GeneratingPanel({ device }: { device: DeviceId }) {
+function GeneratingPanel({
+  device,
+  template,
+}: {
+  device: DeviceId;
+  template: TemplateId;
+}) {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mx-auto max-w-md rounded-xl border border-border bg-card px-5 py-4">
@@ -627,14 +701,14 @@ function GeneratingPanel({ device }: { device: DeviceId }) {
           <span className="font-medium">Generating your set</span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          Running 4 parallel jobs · 30–120 seconds.
+          Creating 4 images · 30–120 seconds.
         </p>
         <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-foreground/10">
           <span className="block h-full animate-generating-progress rounded-full bg-foreground" />
         </div>
       </div>
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {SHOT_OUTPUT_LABELS.map((label, i) => (
+        {SHOT_OUTPUT_LABELS[template].map((label, i) => (
           <GeneratingTile
             key={i}
             index={i}

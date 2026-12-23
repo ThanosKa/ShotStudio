@@ -2,17 +2,24 @@ import "server-only";
 import type { Logger } from "pino";
 import { generateImage } from "@/lib/openrouter";
 import type { Brief } from "./brief";
-import { DEVICES, type DeviceId } from "./devices";
+import { DEVICES } from "./devices";
 import { setPaletteFromIcon } from "./palette";
-import { buildBrandHeroPrompt, buildPrompt, type SetPalette } from "./prompts";
+import {
+  buildBrandHeroPrompt,
+  buildPrompt,
+  buildSplitPrompt,
+  type SetPalette,
+} from "./prompts";
 import { SHOT_ROLES, type ShotRole } from "./shot-roles";
-import { upscaleShot } from "@/lib/generation/upscale";
+import { upscaleHalves, upscaleShot } from "@/lib/generation/upscale";
 
 export type SetOutcome =
   | { kind: "ok"; shots: string[] }
   | { kind: "failed"; failed: number; total: number };
 
-type SetImage = "brand_hero" | ShotRole;
+type SetImage = "brand_hero" | "split" | ShotRole;
+
+const SPLIT_ASPECT_RATIO = "11:12";
 
 function activeRoles(): readonly ShotRole[] {
   const devHeroOnly =
@@ -27,35 +34,35 @@ const REF_INDEX: Record<ShotRole, 0 | 1 | 2> = {
   another_feature: 2,
 };
 
-async function runImage({
-  image,
-  prompt,
-  referenceImage,
-  device,
-  log,
-}: {
+type Job = {
   image: SetImage;
   prompt: string;
-  referenceImage: string;
-  device: DeviceId;
+  referenceImages: string[];
+  aspectRatio: string;
+  finish: (b64: string) => Promise<Buffer[]>;
+};
+
+async function runJob({
+  job,
+  log,
+}: {
+  job: Job;
   log: Logger;
-}): Promise<string> {
-  const size = DEVICES[device];
+}): Promise<string[]> {
+  const { image, prompt, referenceImages, aspectRatio, finish } = job;
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const b64 = await generateImage({
         prompt,
-        referenceImages: [referenceImage],
-        aspectRatio: size.aspectRatio.join(":"),
+        referenceImages,
+        aspectRatio,
         imageSize: "1K",
       });
-      const png = await upscaleShot({
-        b64,
-        width: size.width,
-        height: size.height,
-      });
-      return `data:image/png;base64,${png.toString("base64")}`;
+      const pngs = await finish(b64);
+      return pngs.map(
+        (png) => `data:image/png;base64,${png.toString("base64")}`,
+      );
     } catch (err) {
       lastError = err;
       log.warn({ err, image, attempt }, "image attempt failed");
@@ -86,9 +93,6 @@ export async function generateSet({
   brief: Brief;
   log: Logger;
 }): Promise<SetOutcome> {
-  const roles = activeRoles();
-  const total = roles.length + 1;
-
   const [shot0, shot1, shot2] = brief.referenceScreenshots;
   const referenceScreenshots = await Promise.all([
     fileDataUrl(shot0),
@@ -105,31 +109,49 @@ export async function generateSet({
     },
   );
 
-  const results = await Promise.allSettled([
-    runImage({
-      image: "brand_hero",
-      prompt: buildBrandHeroPrompt({ brief, palette }),
-      referenceImage: appIcon,
-      device: brief.device,
-      log,
-    }),
-    ...roles.map((role) =>
-      runImage({
-        image: role,
-        prompt: buildPrompt({ brief, role, palette }),
-        referenceImage: referenceScreenshots[REF_INDEX[role]],
-        device: brief.device,
-        log,
-      }),
-    ),
-  ]);
+  const { width, height, aspectRatio } = DEVICES[brief.device];
+  const single = {
+    aspectRatio: aspectRatio.join(":"),
+    finish: async (b64: string) => [await upscaleShot({ b64, width, height })],
+  };
+  const shotJobs = activeRoles().map((role) => ({
+    ...single,
+    image: role,
+    prompt: buildPrompt({ brief, role, palette }),
+    referenceImages: [referenceScreenshots[REF_INDEX[role]]],
+  }));
+  const jobs: Job[] =
+    brief.template === "split"
+      ? [
+          {
+            image: "split",
+            prompt: buildSplitPrompt({ brief, palette }),
+            referenceImages: [appIcon, referenceScreenshots[0]],
+            aspectRatio: SPLIT_ASPECT_RATIO,
+            finish: (b64) => upscaleHalves({ b64, width, height }),
+          },
+          ...shotJobs.filter((job) => job.image !== "hero_feature"),
+        ]
+      : [
+          {
+            ...single,
+            image: "brand_hero",
+            prompt: buildBrandHeroPrompt({ brief, palette }),
+            referenceImages: [appIcon],
+          },
+          ...shotJobs,
+        ];
+
+  const results = await Promise.allSettled(
+    jobs.map((job) => runJob({ job, log })),
+  );
 
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length > 0) {
-    return { kind: "failed", failed: failed.length, total };
+    return { kind: "failed", failed: failed.length, total: jobs.length };
   }
   return {
     kind: "ok",
-    shots: results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : [])),
+    shots: results.flatMap((r) => (r.status === "fulfilled" ? r.value : [])),
   };
 }

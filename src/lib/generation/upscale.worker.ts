@@ -5,21 +5,26 @@ import { logger } from "@/lib/logger";
 // Cloudflare Images error 9422 means the usage limit is reached: https://developers.cloudflare.com/images/reference/troubleshooting/
 const MONTHLY_LIMIT_CODE = /\b9422\b/;
 
-export async function upscaleShot({
+type Target = { b64: string; width: number; height: number };
+
+function streamOf(b64: string): ReadableStream<Uint8Array> {
+  const stream = new Response(Buffer.from(b64, "base64")).body;
+  if (!stream) throw new Error("Image to upscale is empty");
+  return stream;
+}
+
+async function enlarge({
   b64,
   width,
   height,
-}: {
-  b64: string;
-  width: number;
-  height: number;
-}): Promise<Buffer> {
-  const input = new Response(Buffer.from(b64, "base64")).body;
-  if (!input) throw new Error("Image to upscale is empty");
+  trim,
+}: Target & { trim?: { left: number } | { right: number } }): Promise<Buffer> {
+  const input = streamOf(b64);
 
   try {
     const result = await env.IMAGES.input(input)
       .transform({
+        ...(trim && { trim }),
         width,
         height,
         fit: "cover",
@@ -35,6 +40,28 @@ export async function upscaleShot({
     }
     throw err;
   }
+}
+
+export async function upscaleShot({
+  b64,
+  width,
+  height,
+}: Target): Promise<Buffer> {
+  return enlarge({ b64, width, height });
+}
+
+export async function upscaleHalves({
+  b64,
+  width,
+  height,
+}: Target): Promise<[left: Buffer, right: Buffer]> {
+  const source = await env.IMAGES.info(streamOf(b64));
+  if (!("width" in source)) throw new Error("Image to cut has no pixel size");
+  const cut = source.width - Math.floor(source.width / 2);
+  return [
+    await enlarge({ b64, width, height, trim: { right: cut } }),
+    await enlarge({ b64, width, height, trim: { left: cut } }),
+  ];
 }
 
 export const ICON_SAMPLE_EDGE = 32;

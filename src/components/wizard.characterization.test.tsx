@@ -127,6 +127,7 @@ describe("Wizard request (characterization)", () => {
       ["stylePreset", "professional"],
       ["language", "en"],
       ["device", "iphone"],
+      ["template", "classic"],
       ["screenshot_0", "File(a.jpg, image/jpeg, jpeg-bytes)"],
       ["screenshot_1", "File(b.jpg, image/jpeg, jpeg-bytes)"],
       ["screenshot_2", "File(c.jpg, image/jpeg, jpeg-bytes)"],
@@ -145,6 +146,7 @@ describe("Wizard request (characterization)", () => {
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await fillUploads(user);
     await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.queryByRole("button", { name: /^Split iPhone/ })).toBeNull();
     await user.click(screen.getByRole("button", { name: /^Minimal/ }));
     await user.click(screen.getByRole("button", { name: "Generate" }));
     await waitFor(() => expect(sent).toHaveLength(1));
@@ -157,6 +159,21 @@ describe("Wizard request (characterization)", () => {
       ["language", "el"],
       ["device", "ipad"],
     ]);
+  });
+
+  it("sends Split iPhone when it is picked", async () => {
+    const user = userEvent.setup();
+    render(<Wizard />);
+
+    await fillStepApp(user);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await fillUploads(user);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: /^Split iPhone/ }));
+    await user.click(screen.getByRole("button", { name: "Generate" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+
+    expect(await entries(sent[0]!)).toContainEqual(["template", "split"]);
   });
 
   it("sends the iPhone Duo Device when it is picked", async () => {

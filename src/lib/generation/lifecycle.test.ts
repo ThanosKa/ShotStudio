@@ -42,6 +42,7 @@ function inputFor(userId: string, brief: Partial<Brief> = {}) {
       stylePreset: "friendly",
       language: "en",
       device: "iphone",
+      template: "classic",
       referenceScreenshots: [makeFile(), makeFile(), makeFile()],
       appIcon: appIcon(),
       ...brief,

@@ -41,6 +41,7 @@ const brief: Brief = {
   stylePreset: "friendly",
   language: "en",
   device: "iphone",
+  template: "classic",
   referenceScreenshots: [refFile(0), refFile(1), refFile(2)],
   appIcon: new File([new Uint8Array(ICON_PNG)], "icon.png", {
     type: "image/png",
@@ -80,8 +81,10 @@ async function settle<T>(pending: Promise<T>): Promise<T> {
   return pending;
 }
 
-function run(): Promise<Awaited<ReturnType<typeof generateSet>>> {
-  return settle(generateSet({ brief, log }));
+function run(
+  overrides: Partial<Brief> = {},
+): Promise<Awaited<ReturnType<typeof generateSet>>> {
+  return settle(generateSet({ brief: { ...brief, ...overrides }, log }));
 }
 
 async function untilAsked(ref: string): Promise<void> {
@@ -336,5 +339,46 @@ describe("generateSet", () => {
         expect(outcome.kind === "ok" && outcome.shots).toHaveLength(4);
       },
     );
+  });
+
+  describe("Split iPhone", () => {
+    test("makes four images from three requests, the wide one first", async () => {
+      const outcome = await run({ template: "split" });
+
+      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(4);
+      expect(calls()).toHaveLength(3);
+      expect(vi.mocked(generateImage).mock.calls[0]?.[0]).toMatchObject({
+        referenceImages: [APP_ICON, ref(0)],
+        aspectRatio: "11:12",
+      });
+      expect(callsFor(ref(0))).toHaveLength(0);
+      expect(callsFor(ref(1))[0]?.prompt).toContain("differentiator");
+      expect(callsFor(ref(2))[0]?.prompt).toContain("another_feature");
+    });
+
+    test("fails the Set when the wide image fails twice", async () => {
+      vi.mocked(generateImage).mockImplementation(
+        async ({ referenceImages }) => {
+          if (referenceImages?.length === 2) throw new Error("boom");
+          return solidPng();
+        },
+      );
+
+      expect(await run({ template: "split" })).toEqual({
+        kind: "failed",
+        failed: 1,
+        total: 3,
+      });
+    });
+
+    test("in development only the wide image runs", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("DEV_FULL_SET", "");
+
+      const outcome = await run({ template: "split" });
+
+      expect(outcome.kind === "ok" && outcome.shots).toHaveLength(2);
+      expect(calls()).toHaveLength(1);
+    });
   });
 });

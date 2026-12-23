@@ -73,6 +73,7 @@ describe("runGeneration reference screenshots", () => {
         stylePreset: "friendly",
         language: "en",
         device: "iphone",
+        template: "classic",
         referenceScreenshots: screenshots,
         appIcon: new File([new Uint8Array(brandHero)], "icon.png", {
           type: "image/png",

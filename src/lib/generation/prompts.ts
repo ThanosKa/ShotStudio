@@ -35,12 +35,14 @@ function aboutLines(brief: BriefFields): string[] {
 function taglineLine({
   brief,
   words,
+  lines = "one or two lines",
 }: {
   brief: BriefFields;
   words: string;
+  lines?: string;
 }): string {
   const language = LANGUAGES[brief.language];
-  return `Tagline: a punchy ${words} word marketing tagline in ${language.label}, written as native ${language.label} copy (not a translation of an English line), every word spelled exactly, in the ${language.script}. Voice: ${STYLE_PRESETS[brief.stylePreset].voice}. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in one or two lines and color the single most important word with the accent color.`;
+  return `Tagline: a punchy ${words} word marketing tagline in ${language.label}, written as native ${language.label} copy (not a translation of an English line), every word spelled exactly, in the ${language.script}. Voice: ${STYLE_PRESETS[brief.stylePreset].voice}. Write it about what the user gets from what this image shows; leave device and platform names out of it. Set it in ${lines} and color the single most important word with the accent color.`;
 }
 
 function paletteLine(palette: SetPalette): string {
@@ -104,5 +106,30 @@ export function buildBrandHeroPrompt({
       ? `${paletteLine(palette)} App name in ${palette.ink}. Simple and poster-like, with the icon as the only object.`
       : "Background: built from the icon's own colors — a calm gradient or flat field in its main color or its darkest color, with at most a few large, soft shapes echoing the icon's forms. Bold, simple and poster-like, with the icon as the only object.",
     safeAreaLine(DEVICES[brief.device]),
+  ].join("\n");
+}
+
+export function buildSplitPrompt({
+  brief,
+  palette,
+}: {
+  brief: BriefFields;
+  palette?: SetPalette;
+}): string {
+  const { label } = DEVICES[brief.device];
+  return [
+    `One wide App Store panorama for "${brief.appName}" (${brief.category}). It will be cut exactly down the vertical middle into two portrait screenshots shown side by side, so the left half and the right half must each work as its own poster.`,
+    ...aboutLines(brief),
+    `Centre: one large ${label} with a thin black bezel, tilted about 15 degrees clockwise, crossing the vertical middle line so roughly half of it is in each half. It is seen flat from the front, not in perspective, fills the lower two thirds of the canvas, and its bottom runs off the bottom edge.`,
+    `Screen: the second attached image is the ${label}'s screen, reproduced exactly as captured: same layout, text, colors, photos and status bar. It is the only UI in the image.`,
+    `Left half, top left, above the ${label}: the app icon (first attached image, reproduced exactly as a rounded-square tile with a soft shadow), and under it the app name "${brief.appName}", spelled exactly, in bold.`,
+    `Right half, top right, above the ${label}: the tagline.`,
+    taglineLine({ brief, words: "2-5", lines: "two or three lines" }),
+    `Text safety: the icon, app name and tagline each stay completely inside their own half, at least 8% of the canvas width away from the vertical middle line and from the outer edges. Only the ${label} and the background cross the middle. Draw no divider or seam.`,
+    `Typography: ${STYLE_PRESETS[brief.stylePreset].typography}. Large and bold.`,
+    palette
+      ? `${paletteLine(palette)} App name in ${palette.ink}. The background is one continuous scene across both halves.`
+      : "Background: one continuous soft vertical gradient across both halves, built from the icon's main color, with at most one large soft shape in a lighter tint.",
+    "Nothing else in the image.",
   ].join("\n");
 }

@@ -12,6 +12,11 @@ import {
   type CategoryId,
   type StylePresetId,
 } from "@/lib/generation/presets";
+import {
+  DEFAULT_TEMPLATE,
+  templateFits,
+  type TemplateId,
+} from "@/lib/generation/templates";
 
 export type Slot =
   | { kind: "empty" }
@@ -33,6 +38,7 @@ export type WizardDraft = {
   presetOverride: StylePresetId | null;
   language: LanguageId;
   device: DeviceId;
+  template: TemplateId;
   shots: readonly [Slot, Slot, Slot];
   icon: Slot;
   error: string | null;
@@ -45,7 +51,7 @@ export type DraftEvent =
       fields: Partial<
         Pick<
           WizardDraft,
-          "appName" | "pitch" | "audience" | "language" | "device"
+          "appName" | "pitch" | "audience" | "language" | "device" | "template"
         >
       >;
     }
@@ -85,6 +91,7 @@ export const INITIAL_DRAFT: WizardDraft = {
   presetOverride: null,
   language: DEFAULT_LANGUAGE,
   device: DEFAULT_DEVICE,
+  template: DEFAULT_TEMPLATE,
   shots: [EMPTY, EMPTY, EMPTY],
   icon: EMPTY,
   error: null,
@@ -106,6 +113,10 @@ const APP_STEP_FIELDS = briefFieldsSchema.pick({
 export function effectivePreset(draft: WizardDraft): StylePresetId | "" {
   if (draft.presetOverride) return draft.presetOverride;
   return draft.category ? CATEGORY_DEFAULT_PRESET[draft.category] : "";
+}
+
+export function effectiveTemplate(draft: WizardDraft): TemplateId {
+  return templateFits(draft) ? draft.template : DEFAULT_TEMPLATE;
 }
 
 function uploadsProblem(draft: WizardDraft): string | null {
@@ -183,6 +194,7 @@ function submit(draft: WizardDraft): DraftUpdate {
   const brief = briefSchema.safeParse({
     ...draft,
     stylePreset: effectivePreset(draft),
+    template: effectiveTemplate(draft),
     referenceScreenshots: draft.shots.map(fileOf),
     appIcon: fileOf(draft.icon),
   });

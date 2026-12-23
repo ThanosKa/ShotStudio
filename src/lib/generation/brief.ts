@@ -2,6 +2,7 @@ import { z } from "zod";
 import { DEFAULT_DEVICE, DEVICE_IDS } from "./devices";
 import { DEFAULT_LANGUAGE, LANGUAGE_IDS } from "./languages";
 import { CATEGORY_IDS, STYLE_PRESET_IDS } from "./presets";
+import { DEFAULT_TEMPLATE, TEMPLATE_IDS, templateFits } from "./templates";
 
 export const APP_NAME_MAX_CHARS = 60;
 export const PITCH_MIN_CHARS = 10;
@@ -21,6 +22,9 @@ export const BRIEF_MESSAGES = {
   stylePreset: "Please select a style preset.",
   language: "Choose a supported language.",
   device: "Choose iPhone, iPhone Duo or iPad.",
+  template: "Choose the Classic or Split iPhone template.",
+  templateDevice:
+    "Split iPhone only works with iPhone. Choose Classic for this device.",
   screenshot: (index: number) => `Please upload screenshot ${index + 1}.`,
   screenshotType: "Screenshots must be JPEG or PNG.",
   screenshotTooLarge: "Screenshot too large after compression.",
@@ -56,6 +60,9 @@ export const briefFieldsSchema = z.object({
     .enum(LANGUAGE_IDS, BRIEF_MESSAGES.language)
     .default(DEFAULT_LANGUAGE),
   device: z.enum(DEVICE_IDS, BRIEF_MESSAGES.device).default(DEFAULT_DEVICE),
+  template: z
+    .enum(TEMPLATE_IDS, BRIEF_MESSAGES.template)
+    .default(DEFAULT_TEMPLATE),
 });
 
 export const briefSchema = briefFieldsSchema.extend({
@@ -97,6 +104,7 @@ export function encodeBrief(brief: Brief): FormData {
   body.append("stylePreset", brief.stylePreset);
   body.append("language", brief.language);
   body.append("device", brief.device);
+  body.append("template", brief.template);
   brief.referenceScreenshots.forEach((shot, i) => {
     body.append(`screenshot_${i}`, shot, shot.name);
   });
@@ -116,11 +124,15 @@ export function decodeBrief(
     stylePreset: body.get("stylePreset"),
     language: body.get("language") ?? undefined,
     device: body.get("device") ?? undefined,
+    template: body.get("template") ?? undefined,
     referenceScreenshots: [0, 1, 2].map((i) => body.get(`screenshot_${i}`)),
     appIcon: body.get("app_icon"),
   });
   if (!parsed.success) {
     return { ok: false, message: firstProblem(parsed.error) };
+  }
+  if (!templateFits(parsed.data)) {
+    return { ok: false, message: BRIEF_MESSAGES.templateDevice };
   }
   const problem = imageProblem(parsed.data);
   if (problem) return { ok: false, message: problem };

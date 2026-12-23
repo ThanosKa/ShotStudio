@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { logger } from "@/lib/logger";
-import { sampleIconPixels, upscaleShot } from "./upscale.worker";
+import { sampleIconPixels, upscaleHalves, upscaleShot } from "./upscale.worker";
 
 const calls = vi.hoisted(() => ({
   input: [] as Uint8Array[],
@@ -13,6 +13,14 @@ const calls = vi.hoisted(() => ({
 vi.mock("cloudflare:workers", () => ({
   env: {
     IMAGES: {
+      async info() {
+        return {
+          format: "image/png",
+          fileSize: 3,
+          width: 1408,
+          height: 1536,
+        };
+      },
       input(stream: ReadableStream<Uint8Array>) {
         const chain = {
           transform(options: unknown) {
@@ -90,6 +98,34 @@ describe("upscaleShot (Worker runtime)", () => {
       { width: 2064, height: 2752, fit: "cover" },
     ]);
     expect(calls.output).toEqual([{ format: "image/png" }]);
+  });
+});
+
+describe("upscaleHalves (Worker runtime)", () => {
+  beforeEach(() => {
+    calls.input.length = 0;
+    calls.transform.length = 0;
+    calls.output.length = 0;
+    calls.failWith = null;
+  });
+
+  test("trims the other half away before enlarging each one", async () => {
+    const halves = await upscaleHalves({
+      b64: Buffer.from([9, 8, 7]).toString("base64"),
+      width: 1290,
+      height: 2796,
+    });
+
+    const size = { width: 1290, height: 2796, fit: "cover" };
+    expect(halves).toHaveLength(2);
+    expect(calls.input).toEqual([
+      new Uint8Array([9, 8, 7]),
+      new Uint8Array([9, 8, 7]),
+    ]);
+    expect(calls.transform).toEqual([
+      { trim: { right: 704 }, ...size },
+      { trim: { left: 704 }, ...size },
+    ]);
   });
 });
 

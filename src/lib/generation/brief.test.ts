@@ -14,6 +14,7 @@ function brief(overrides: Partial<Brief> = {}): Brief {
     stylePreset: "professional",
     language: "el",
     device: "ipad",
+    template: "classic",
     referenceScreenshots: [
       file("a.png"),
       file("b.jpg", "image/jpeg"),
@@ -69,6 +70,7 @@ describe("encodeBrief", () => {
       ["stylePreset", "professional"],
       ["language", "el"],
       ["device", "ipad"],
+      ["template", "classic"],
       ["screenshot_0", "File(a.png, image/png)"],
       ["screenshot_1", "File(b.jpg, image/jpeg)"],
       ["screenshot_2", "File(c.png, image/png)"],
@@ -112,12 +114,29 @@ describe("decodeBrief", () => {
     });
   });
 
-  it("defaults to English and iPhone", () => {
-    const decoded = decodeBrief(body({ language: null, device: null }));
+  it("accepts Split iPhone for iPhone and refuses it for other Devices", () => {
+    const iphone = decodeBrief(
+      encodeBrief(brief({ template: "split", device: "iphone" })),
+    );
+    expect(iphone.ok && iphone.brief.template).toBe("split");
+    for (const device of ["ipad", "iphone_duo"] as const) {
+      expect(
+        messageFor(encodeBrief(brief({ template: "split", device }))),
+      ).toBe(
+        "Split iPhone only works with iPhone. Choose Classic for this device.",
+      );
+    }
+  });
+
+  it("defaults to English, iPhone and Classic", () => {
+    const decoded = decodeBrief(
+      body({ language: null, device: null, template: null }),
+    );
 
     expect(decoded.ok && decoded.brief).toMatchObject({
       language: "en",
       device: "iphone",
+      template: "classic",
     });
   });
 
@@ -193,6 +212,12 @@ describe("decodeBrief", () => {
       { device: "watch" },
       {},
       "Choose iPhone, iPhone Duo or iPad.",
+    ],
+    [
+      "an unknown Template",
+      { template: "collage" },
+      {},
+      "Choose the Classic or Split iPhone template.",
     ],
     [
       "no screenshot_0",

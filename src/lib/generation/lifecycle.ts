@@ -151,6 +151,7 @@ async function runGenerationToEnd({
     stylePreset: brief.stylePreset,
     language: brief.language,
     device: brief.device,
+    template: brief.template,
   });
 
   let generationId: string;

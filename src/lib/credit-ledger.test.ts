@@ -28,6 +28,7 @@ function inputFor(userId: string) {
       stylePreset: "friendly",
       language: "en",
       device: "iphone",
+      template: "classic",
       referenceScreenshots: [makeFile(), makeFile(), makeFile()],
       appIcon: new File([Buffer.from(ONE_PX_PNG_B64, "base64")], "icon.png", {
         type: "image/png",

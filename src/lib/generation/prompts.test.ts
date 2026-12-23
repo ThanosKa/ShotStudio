@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { BriefFields } from "./brief";
-import { buildBrandHeroPrompt, buildPrompt } from "./prompts";
+import { buildBrandHeroPrompt, buildPrompt, buildSplitPrompt } from "./prompts";
 
 const brief: BriefFields = {
   appName: "Sweypee",
@@ -9,6 +9,7 @@ const brief: BriefFields = {
   stylePreset: "friendly",
   language: "el",
   device: "iphone",
+  template: "classic",
 };
 
 describe("buildBrandHeroPrompt", () => {
@@ -19,6 +20,25 @@ describe("buildBrandHeroPrompt", () => {
     expect(prompt).toContain("tagline in Greek");
     expect(prompt).toContain("Greek alphabet");
     expect(prompt).not.toMatch(/iPhone|iPad/);
+  });
+});
+
+describe("buildSplitPrompt", () => {
+  test("asks for one phone across the middle, with the name and the tagline in their own halves", () => {
+    const prompt = buildSplitPrompt({
+      brief,
+      palette: { background: "#111111", ink: "#FFFFFF", accent: "#FF5A36" },
+    });
+    expect(prompt).toContain("cut exactly down the vertical middle");
+    expect(prompt).toContain("crossing the vertical middle line");
+    expect(prompt).toContain('the app name "Sweypee"');
+    expect(prompt).toContain("tagline in Greek");
+    expect(prompt).toContain("two or three lines");
+    expect(prompt).toContain("#111111");
+  });
+
+  test("falls back to the icon's color without a Set Palette", () => {
+    expect(buildSplitPrompt({ brief })).toContain("the icon's main color");
   });
 });
 

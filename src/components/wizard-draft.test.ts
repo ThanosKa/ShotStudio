@@ -323,6 +323,7 @@ describe("submitting", () => {
       stylePreset: "professional",
       language: "en",
       device: "iphone",
+      template: "classic",
     });
     expect(send.brief.referenceScreenshots.map((f) => f.name)).toEqual([
       "0.jpg",
@@ -330,6 +331,22 @@ describe("submitting", () => {
       "2.jpg",
     ]);
     expect(send.brief.appIcon.name).toBe("icon.jpg");
+  });
+
+  it("sends Split iPhone for iPhone and Classic once the Device can't have it", () => {
+    const sent = (fields: Partial<WizardDraft>) => {
+      const send = run([
+        ...APP_DETAILS,
+        ...ALL_UPLOADS,
+        { kind: "edited", fields: { template: "split" } },
+        { kind: "edited", fields },
+        { kind: "submitted" },
+      ]).effects.find((e) => e.kind === "send");
+      return send?.kind === "send" ? send.brief.template : null;
+    };
+
+    expect(sent({ device: "iphone" })).toBe("split");
+    expect(sent({ device: "ipad" })).toBe("classic");
   });
 
   it("sends a chosen preset until the category changes", () => {
