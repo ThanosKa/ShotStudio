@@ -1,0 +1,66 @@
+---
+title: "Panoramic App Store screenshots: a how-to"
+description: "How to make connected App Store screenshots: canvas sizes for two or three slices, what to keep off the seam, and how to check it in search."
+publishedAt: "2026-12-23"
+updatedAt: "2026-12-23"
+---
+
+A panoramic (or connected) App Store screenshot set is one wide image cut into separate screenshots, so a phone or a background runs from one into the next. To make two iPhone screenshots this way, design on a **2580×2796** canvas and cut it down the middle into two **1290×2796** files.
+
+App Store Connect has no panorama slot. You upload each slice as an ordinary screenshot, in order.
+
+## Canvas sizes
+
+<div className="mt-6 overflow-x-auto">
+<table className="w-full border-collapse text-left text-body-lg">
+<thead>
+<tr>
+<th className="border-b py-3 pr-4 font-semibold">Each screenshot</th>
+<th className="border-b py-3 pr-4 font-semibold">Canvas for 2</th>
+<th className="border-b py-3 pr-4 font-semibold">Canvas for 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">1290×2796 (iPhone)</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">2580×2796</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">3870×2796</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">1320×2868 (iPhone)</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">2640×2868</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">3960×2868</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">2064×2752 (iPad 13&quot;)</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">4128×2752</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">6192×2752</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+The height stays the same and the width is one screenshot times the number of slices. Every slice has to match one of [Apple's listed screenshot sizes](/blog/app-store-screenshot-sizes-2026) exactly, so cut at exact pixel positions and don't resize afterwards.
+
+## The seam is a gap, not a line
+
+The App Store shows each screenshot as its own card with space between them. So design each half to work alone:
+
+- Let only the background and large shapes, such as a phone body, cross the cut.
+- Keep the headline, the app name, the icon and any small UI text fully inside one half. A margin of about 8% of the two-screenshot canvas from the middle is a safe starting point.
+- Don't draw a divider or a border along the cut.
+- Read the first slice on its own. If it makes no sense without the second, rework it.
+
+## Check it where people see it
+
+Apple's [product page guide](https://developer.apple.com/app-store/product-page/) says that, depending on orientation, "the first one to three images will appear in search results when no app preview is available". A panorama in slots 1 and 2 is therefore seen side by side, small, before anyone opens your page. Drop your slices into the free [App Store search preview](/tools/app-store-search-preview) and look at whether the two halves read as one picture and the headline is still legible.
+
+## Two ways to make one
+
+**By hand.** In any design editor, make the wide canvas, place the background and the phone so it crosses the middle, then export the two halves as separate frames at exact sizes. This gives you full control over every pixel.
+
+**With ShotStudio.** Pick the **Split iPhone** template. It generates one wide image from your app icon and first screenshot, with one large tilted iPhone across the middle, the icon and app name on the left and the headline on the right, then cuts it exactly down the middle. Your second and third screenshots become images 3 and 4 of the set. A set costs one credit, from [$7 for two sets](/pricing). Split iPhone is for iPhone only, not iPad or iPhone Duo. The images are rendered by an AI model, so check the screen text and the seam before you upload.
+
+## When to skip it
+
+Skip the panorama if each of your first screenshots needs its own message: a connected pair spends two slots on one idea. If you are not sure, Apple's product page optimization lets you test a connected set against a regular one with real visitors.

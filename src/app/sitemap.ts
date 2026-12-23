@@ -6,15 +6,15 @@ import { getAllPostMetas } from "@/lib/blog";
 import { isCategoryPruned, isCompetitorPruned } from "@/lib/marketing/pruned";
 
 const REVISED = {
-  home: "2026-12-06",
-  pricing: "2026-12-02",
+  home: "2026-12-23",
+  pricing: "2026-12-23",
   screenshotsForHub: "2026-11-13",
-  alternativesHub: "2026-11-25",
-  blogHub: "2026-11-13",
+  alternativesHub: "2026-12-23",
+  blogHub: "2026-12-23",
   privacy: "2026-07-29",
   terms: "2026-07-29",
   sizeChecker: "2026-11-18",
-  searchPreview: "2026-12-21",
+  searchPreview: "2026-12-23",
 } as const;
 
 function revisedAt(iso: string | undefined): Date {

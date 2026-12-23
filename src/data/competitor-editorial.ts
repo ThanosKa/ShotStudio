@@ -21,7 +21,7 @@ export const COMPETITOR_EDITORIAL = {
     switchSteps: [
       "Keep the three source screens you were about to drop into a template, plus your app icon — same PNGs, no re-export needed.",
       "Paste your app name and the one-line pitch you already wrote for the App Store description; ShotStudio writes the headline from it.",
-      "Generate and download the set of four PNGs in one ZIP. No template picking, no dragging.",
+      "Generate and download the set of four PNGs in one ZIP. No layout work, no dragging.",
     ],
     categorySlugs: [
       "productivity-apps",

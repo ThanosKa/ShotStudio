@@ -32,7 +32,7 @@ function packSections(): string {
 export function renderPricingMd(): string {
   return `# Pricing — ShotStudio
 
-ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit = 1 generation set = ${SET_SIZE} polished App Store images at ${deviceSizes()} (a brand image made from the app icon, plus one per source screen the user uploads).
+ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit = 1 generation set = ${SET_SIZE} polished App Store images at ${deviceSizes()} (a brand image made from the app icon, plus one per source screen the user uploads). With the Split iPhone template (iPhone only), the first two images are instead one iPhone split across both.
 
 ${packSections()}
 
