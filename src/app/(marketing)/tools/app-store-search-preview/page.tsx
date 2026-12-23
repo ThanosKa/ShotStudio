@@ -93,8 +93,15 @@ export default function SearchPreviewToolPage() {
             className={linkClass}
           >
             App Store screenshot sizes 2026 guide
+          </Link>
+          , how to make{" "}
+          <Link
+            href="/blog/panoramic-app-store-screenshots"
+            className={linkClass}
+          >
+            panoramic screenshots
           </Link>{" "}
-          or see the{" "}
+          that join across two images, or see the{" "}
           <Link href="/pricing" className={linkClass}>
             ShotStudio pricing page
           </Link>

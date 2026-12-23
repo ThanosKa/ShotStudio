@@ -63,7 +63,7 @@ Last updated: 2026-07-29. Canonical domain: https://shotstudio.dev
 ## What it does
 
 - **Input:** ${SHOTS_PER_SET} raw mobile screenshots (PNG or JPEG), an app name, a one-sentence pitch, and an iOS App Store category.
-- **Output:** ${SET_SIZE} PNGs at ${deviceList((d) => (d.id === "iphone" ? `${d.size} (one of Apple's accepted 6.9" iPhone sizes)` : `${d.size} for ${d.label}`))} — sRGB, no transparency, no watermark. A brand image, then one polished shot per uploaded source screen.
+- **Output:** ${SET_SIZE} PNGs at ${deviceList((d) => (d.id === "iphone" ? `${d.size} (one of Apple's accepted 6.9" iPhone sizes)` : `${d.size} for ${d.label}`))} — sRGB, no transparency, no watermark. A brand image, then one polished shot per uploaded source screen. With the Split iPhone template (iPhone only), the first two images are instead one iPhone split across both.
 - **Speed:** about 1 minute per set.
 - **Headline copy** is AI-written from the user's pitch and target audience — the user does not write the marketing copy.
 - **Style:** ${STYLE_PRESET_NAMES.length} personality presets (${STYLE_PRESET_NAMES.join(", ")}) controlling typography and headline voice only. Auto-picked from the app's category; the user can override.
@@ -129,6 +129,7 @@ ${competitorPageLines()}
 - Blog: https://shotstudio.dev/blog
 - App Store screenshot sizes 2026: https://shotstudio.dev/blog/app-store-screenshot-sizes-2026
 - Best App Store screenshot generators 2026: https://shotstudio.dev/blog/best-app-store-screenshot-generators-2026
+- Panoramic App Store screenshots: https://shotstudio.dev/blog/panoramic-app-store-screenshots
 - Privacy: https://shotstudio.dev/privacy
 - Terms: https://shotstudio.dev/terms
 - Sign up: https://shotstudio.dev/sign-up

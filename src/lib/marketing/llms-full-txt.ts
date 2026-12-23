@@ -84,7 +84,7 @@ Rules that apply to every pack:
 
 - **One-time payment.** ShotStudio has no subscription tier, no monthly plan, and no annual plan. There is no recurring charge anywhere in the product.
 - **Credits never expire.** A credit bought today is still usable years later.
-- **1 credit = 1 generation set = ${SET_SIZE} finished images**: a brand image, then one polished shot per uploaded source screen.
+- **1 credit = 1 generation set = ${SET_SIZE} finished images**: a brand image, then one polished shot per uploaded source screen. With the Split iPhone template (iPhone only), the first two images are instead one iPhone split across both.
 - **One credit per set.** Every new set of ${numberWord(SET_SIZE)} costs one credit; there is no free per-shot re-roll.
 - **No free tier and no free trial.** The ${ENTRY_PACK.price} ${ENTRY_PACK.name} pack is the entry point.
 - **Automatic credit refund on failure.** If generation cannot produce ${numberWord(SET_SIZE)} valid images after the retry and fallback path, the credit is returned to the balance automatically — no support ticket. Cash refunds are not offered; credit refunds are.
@@ -222,6 +222,7 @@ Hub: https://shotstudio.dev/screenshots-for
 
 - **App Store screenshot sizes 2026: the full spec.** The required 1290×2796 spec, why Apple chose it, the failure modes that get listings rejected, and what iPad/Watch/Mac actually require. https://shotstudio.dev/blog/app-store-screenshot-sizes-2026
 - **Best App Store screenshot generators (2026).** Side-by-side of AppMockUp, Previewed, Rotato, Shotbot, Screenshots.pro, AppLaunchpad and ShotStudio, including where each one is the wrong choice. https://shotstudio.dev/blog/best-app-store-screenshot-generators-2026
+- **Panoramic App Store screenshots: a how-to.** Canvas sizes for cutting one image into two or three screenshots, what to keep off the seam, and the Split iPhone template. https://shotstudio.dev/blog/panoramic-app-store-screenshots
 
 ---
 

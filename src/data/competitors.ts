@@ -84,7 +84,7 @@ export const COMPETITORS = definePages([
   },
   {
     slug: "appmockup",
-    revised: "2026-12-06",
+    revised: "2026-12-23",
     snippet: {
       title: `AppMockUp alternatives — ShotStudio, ${ENTRY_PACK.price} one-time`,
       description: `AppMockUp Studio is free but you still edit templates by hand. ShotStudio generates ${SHOTS} polished ${deviceSize("iphone")} App Store shots from ${SHOTS} uploads. ${ENTRY_PACK.price} once.`,

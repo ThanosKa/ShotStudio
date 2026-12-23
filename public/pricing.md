@@ -1,6 +1,6 @@
 # Pricing — ShotStudio
 
-ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit = 1 generation set = 4 polished App Store images at 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad (a brand image made from the app icon, plus one per source screen the user uploads).
+ShotStudio sells **one-time credit packs**. There is no subscription. 1 credit = 1 generation set = 4 polished App Store images at 1290×2796 for iPhone, 2007×2853 for iPhone Duo or 2064×2752 for iPad (a brand image made from the app icon, plus one per source screen the user uploads). With the Split iPhone template (iPhone only), the first two images are instead one iPhone split across both.
 
 ## Starter
 - Price: $7 USD (one-time)

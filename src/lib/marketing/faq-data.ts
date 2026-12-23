@@ -22,6 +22,10 @@ export const FAQS: Faq[] = [
     a: "It redraws them from your uploads. An image model (OpenAI's, through OpenRouter) renders each finished image, screen included, and every shot's prompt tells it to reproduce your screenshot exactly as captured: same layout, text, colors, photos and status bar, with no other UI in the image. The result stays close to your app, but it is not a paste of your pixels, so small text or fine detail can come out slightly different. Check every image before you upload it to App Store Connect. A new set costs one credit.",
   },
   {
+    q: "Can one iPhone run across two screenshots?",
+    a: "Yes. Pick the Split iPhone template: one wide image with a large iPhone across the middle is cut in half to make images 1 and 2, with your app icon and name on the left and the headline on the right. Your second and third screenshots become images 3 and 4. It is for iPhone only and still costs one credit.",
+  },
+  {
     q: "What sizes do I get?",
     a: "Four PNGs at 1290×2796, one of Apple's accepted 6.9\" iPhone sizes, 2007×2853 for iPhone Duo, or 2064×2752 for iPad, portrait — sRGB, no transparency, no watermark.",
   },
