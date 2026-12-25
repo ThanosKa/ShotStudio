@@ -46,7 +46,7 @@ jobs:
 
   full:
     name: Full checks
-    if: ${{ github.base_ref == 'main' }}
+    if: ${{ (github.base_ref == 'main' || github.base_ref == 'dev') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
