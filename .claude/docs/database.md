@@ -21,4 +21,4 @@
 
 ## Tests
 
-`vitest.setup.ts` mocks `@/lib/db`, so anything importing it gets a fresh PGlite instance per test with all `drizzle/*.sql` migrations applied. It also mocks `@/lib/openrouter` to return a 1×1 PNG; override it with `vi.mocked(generateImage)` to simulate failures.
+`vitest.setup.ts` mocks `@/lib/db`, so anything importing it gets a fresh PGlite instance per test, opened on first use. `vitest.global-setup.ts` applies every `drizzle/*.sql` migration once per run, and each instance loads that snapshot. It also mocks `@/lib/openrouter` to return a 1×1 PNG; override it with `vi.mocked(generateImage)` to simulate failures.

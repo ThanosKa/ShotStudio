@@ -4,9 +4,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import * as schema from "./schema";
 
-export async function createTestDb() {
+export async function dumpMigratedDatabase() {
   const client = new PGlite();
-  const db = drizzle(client, { schema });
 
   const dir = join(process.cwd(), "drizzle");
   const files = readdirSync(dir)
@@ -22,7 +21,12 @@ export async function createTestDb() {
     }
   }
 
-  return { db, client };
+  const dump = await client.dumpDataDir("none");
+  await client.close();
+  return dump;
 }
 
-export type TestDb = Awaited<ReturnType<typeof createTestDb>>["db"];
+export function openTestDb(migratedDatabase: Blob) {
+  const client = new PGlite({ loadDataDir: migratedDatabase });
+  return { db: drizzle(client, { schema }), client };
+}
