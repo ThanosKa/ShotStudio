@@ -21,7 +21,7 @@ jobs:
   fast:
     name: Lint, format, types
     if: ${{ github.base_ref == 'dev' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
 
     steps:
@@ -44,10 +44,11 @@ jobs:
       - name: Lint, format and types, at the same time
         run: pnpm run --no-bail "/^(lint|format:check|typecheck)$/"
 
+  # The full check is two jobs on two machines at the same time (free for a public repository).
   full:
-    name: Full checks
+    name: Lint, format, types and tests
     if: ${{ github.base_ref == 'main' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
 
     # Placeholder values so `next build` can evaluate modules that read env
@@ -88,9 +89,50 @@ jobs:
       - name: Lint, format, types and tests, at the same time
         run: pnpm run --no-bail "/^(lint|format:check|typecheck|test)$/"
 
+  build:
+    name: Next build and Worker build
+    if: ${{ github.base_ref == 'main' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+
+    # Placeholder values so `next build` can evaluate modules that read env
+    # vars at import time. Not real credentials; CI uses no secrets.
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      LOG_LEVEL: warn
+      # Well-formed dummy key (base64 of "example.clerk.accounts.dev$").
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_ZXhhbXBsZS5jbGVyay5hY2NvdW50cy5kZXYk
+      CLERK_SECRET_KEY: sk_test_ci_placeholder
+      CLERK_WEBHOOK_SIGNING_SECRET: whsec_ci_placeholder
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      STRIPE_SECRET_KEY: sk_test_ci_placeholder
+      STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+      RESEND_API_KEY: re_ci_placeholder
+      RESEND_FROM_EMAIL: ci@example.com
+      UPSTASH_REDIS_REST_URL: https://ci-placeholder.upstash.io
+      UPSTASH_REDIS_REST_TOKEN: ci-placeholder-token
+      OPENROUTER_API_KEY: sk-or-ci-placeholder
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # pnpm version comes from `packageManager` in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       # The Worker build is what production runs. It builds cleanly even when
       # sharp leaks into it or the Clerk key is missing, so check the bundle too.
-      # CHECK_BUILD skips the type check inside next build: the step above already ran it.
+      # CHECK_BUILD skips the type check inside next build: the job above runs it.
       - name: Next build and Worker build, at the same time
         run: pnpm run --no-bail "/^(build|build:vinext)$/"
         env:
