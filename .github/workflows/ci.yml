@@ -4,6 +4,7 @@ name: CI
 # PR into main: the full job (every check, both builds, the Worker bundle check).
 # Merges run nothing here; a push to main only deploys (deploy.yml).
 # `pnpm check` runs locally before every push through .githooks/pre-push.
+# No pnpm cache: a new PR starts without one, so every run paid to save it and none got it back.
 on:
   pull_request:
     branches: [main, dev]
@@ -35,19 +36,13 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Format check
-        run: pnpm format:check
-
-      - name: Type check
-        run: pnpm typecheck
+      - name: Lint, format and types, at the same time
+        run: pnpm run --no-bail "/^(lint|format:check|typecheck)$/"
 
   full:
     name: Full checks
@@ -85,31 +80,21 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Format check
-        run: pnpm format:check
-
-      - name: Type check
-        run: pnpm typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
+      - name: Lint, format, types and tests, at the same time
+        run: pnpm run --no-bail "/^(lint|format:check|typecheck|test)$/"
 
       # The Worker build is what production runs. It builds cleanly even when
       # sharp leaks into it or the Clerk key is missing, so check the bundle too.
-      - name: Worker build
-        run: pnpm build:vinext
+      # CHECK_BUILD skips the type check inside next build: the step above already ran it.
+      - name: Next build and Worker build, at the same time
+        run: pnpm run --no-bail "/^(build|build:vinext)$/"
         env:
+          CHECK_BUILD: "true"
           CLOUDFLARE_VITE_FORCE_LOCAL: "true"
 
       - name: Check Worker bundle
