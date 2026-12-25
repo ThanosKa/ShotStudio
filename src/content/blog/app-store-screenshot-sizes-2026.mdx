@@ -1,12 +1,12 @@
 ---
 title: "App Store screenshot sizes 2026: the full spec"
-description: "Every App Store screenshot size Apple lists in November 2026 for iPhone, iPad, Mac, TV, Vision Pro and Watch, which are required, and what gets rejected."
+description: "Every App Store screenshot size Apple lists for iPhone, iPad, Mac, TV, Vision Pro and Watch, which are required, plus app preview video sizes."
 publishedAt: "2026-05-10"
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-25"
 heroImage: "/blog/screenshot-sizes-hero.png"
 ---
 
-The App Store screenshot sizes you need for iPhone in 2026: one portrait set at **1290×2796** (or 1260×2736 or 1320×2868) for the large Dynamic Island display, which App Store Connect scales down for smaller iPhones; Apple's page also marks the medium display (**1179×2556** or 1206×2622) as the required class, so check your version page before you submit. Files are PNG or JPEG, no transparency, 1 to 10 per device size, and the pixel size has to match one of Apple's listed sizes exactly. 1290×2796 is the most common because most templates and tools (ShotStudio included) export it; want to check a file? Use the [App Store screenshot size checker](/tools/app-store-screenshot-sizes).
+The App Store screenshot sizes you need for iPhone in 2026: one portrait set at **1290×2796** (or 1260×2736 or 1320×2868) for the large Dynamic Island display, which App Store Connect scales down for smaller iPhones; Apple's page also marks the medium display (**1179×2556** or 1206×2622) as the required class, so check your version page before you submit. Files are PNG or JPEG, no transparency, 1 to 10 per device size, and the pixel size has to match one of Apple's listed sizes exactly. 1290×2796 is the most common because most templates and tools (ShotStudio included) export it; want to check a file? Use the [App Store screenshot size checker](/tools/app-store-screenshot-sizes). App preview videos use different sizes: **886×1920** portrait for most iPhones, listed further down.
 
 Apple updated its screenshot specification in October 2026: the page now drops the inch labels, adds a "Required device sizes" section, and lists the new iPhone Duo. This post walks through the current page, with every size for every Apple device below, and the failure modes we see most.
 
@@ -130,9 +130,9 @@ iPhone Duo is new: Apple says *"Starting in April 2027, screenshots will be requ
 
 You can check any file against every iPhone and iPad class, iPhone Duo's outer and inner displays included, with the [screenshot size checker](/tools/app-store-screenshot-sizes), which can also pad or crop a screenshot to 1398×2034 or 2007×2853.
 
-## The failure modes I see most often
+## Common failure modes
 
-These are the reasons indie iOS apps get rejected or rendered weirdly on the carousel:
+These get an upload rejected or make a set render weirdly on the carousel:
 
 - **A size from the wrong row.** 1284×2778 is a valid Face ID large-display (6.5") size, but it is not a Dynamic Island large-display (6.9") size. Drop it into the wrong slot in App Store Connect and the upload fails. Match the file to the display slot you're filling.
 - **PNG with transparency baked in.** Even one alpha-channel pixel kills the upload. Flatten to a solid background before exporting.
@@ -142,7 +142,7 @@ These are the reasons indie iOS apps get rejected or rendered weirdly on the car
 
 ## What you actually need to ship
 
-One to ten screenshots per device size. Most indies ship three. The order matters more than people realize: Apple's [product page guide](https://developer.apple.com/app-store/product-page/) says that, depending on orientation, *"the first one to three images will appear in search results when no app preview is available"*, so your first shots have to sell the app before anyone opens your page. Running one image across your first two is covered in [panoramic App Store screenshots](/blog/panoramic-app-store-screenshots).
+One to ten screenshots per device size. The order matters more than people realize: Apple's [product page guide](https://developer.apple.com/app-store/product-page/) says that, depending on orientation, *"the first one to three images will appear in search results when no app preview is available"*, so your first shots have to sell the app before anyone opens your page. Running one image across your first two is covered in [panoramic App Store screenshots](/blog/panoramic-app-store-screenshots).
 
 The safe default for what each shot should *do* is: **shot 1 sells the outcome, shot 2 shows the workflow, shot 3 shows the differentiator**. What that means in practice changes per vertical — compare [fitness app screenshots](/screenshots-for/fitness-apps), where shot 1 has to imply momentum, with [finance app screenshots](/screenshots-for/finance-apps), where shot 1 is one number large enough to read across the room, or [VPN app screenshots](/screenshots-for/vpn-apps), where shot 1 has to prove the connection is safe before anyone reads a word.
 
@@ -150,7 +150,7 @@ The safe default for what each shot should *do* is: **shot 1 sells the outcome, 
 
 You can hand-build screenshots in Figma using community templates — most of them are at 1290×2796 by default. The downside is you'll spend a Saturday on it and the result still looks like a Figma template.
 
-The faster option is [ShotStudio](/) — three raw simulator screenshots in, a brand image and three polished shots back (1290×2796 for iPhone, 2007×2853 for iPhone Duo, 2064×2752 for iPad), in under a minute. It pre-selects a personality preset (Friendly, Professional, Minimal, or Bold) from your category and writes the headline from your one-line app pitch. The background and accent colors are taken from your app icon, so all four images read as one series. $7 one-time, never stored, auto-refund if a generation fails. If you want to see it applied to your category, browse the [persona pages](/screenshots-for) — fitness, finance, VPN, running and more, each with the dos and don'ts that matter for that audience.
+The faster option is [ShotStudio](/) — your app icon and three raw screenshots in, a brand image and three polished shots back (1290×2796 for iPhone, 2007×2853 for iPhone Duo, 2064×2752 for iPad), in under a minute. It pre-selects a personality preset (Friendly, Professional, Minimal, or Bold) from your category and writes the headline from your one-line app pitch. The background and accent colors are taken from your app icon, so all four images read as one series. $7 one-time, never stored, auto-refund if a generation fails. If you want to see it applied to your category, browse the [persona pages](/screenshots-for) — fitness, finance, VPN, running and more, each with the dos and don'ts that matter for that audience.
 
 ## iPad, Mac, Apple TV, Vision Pro and Apple Watch sizes
 
@@ -211,6 +211,70 @@ From the same Apple page, as of 2026-11-11. Each platform needs its own upload i
 </div>
 
 ShotStudio outputs 1290×2796 for iPhone, 2007×2853 for iPhone Duo and 2064×2752 for iPad; you choose one device per set. Mac and Google Play export are not supported.
+
+## App preview video sizes
+
+An app preview is a short video, not a screenshot, and it does not use the screenshot sizes. For iPhone, export **886×1920** portrait or 1920×886 landscape; only the Home Button models differ. From Apple's [app preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications), read on 2026-12-25:
+
+<div className="mt-6 overflow-x-auto">
+<table className="w-full border-collapse text-left text-body-lg">
+<thead>
+<tr>
+<th className="border-b py-3 pr-4 font-semibold">Device</th>
+<th className="border-b py-3 pr-4 font-semibold">App preview size (portrait)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPhone with Dynamic Island (large and medium display)</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">886×1920</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPhone with Face ID (large and medium display)</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">886×1920</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPhone Duo</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">886×1920</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPhone with Home Button, 5.5" and 4" displays</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">1080×1920</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPhone with Home Button, 4.7" display</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">750×1334</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPad 13", 11" and 10.5"</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">1200×1600</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPad 12.9"</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">1200×1600 or 900×1200</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">iPad 9.7"</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">900×1200</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">Mac and Apple TV</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">1920×1080 (landscape only)</td>
+</tr>
+<tr>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">Apple Vision Pro</td>
+<td className="border-b py-3 pr-4 align-top text-muted-foreground">3840×2160 (landscape only)</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+iPhone and iPad previews can also be landscape, with the two numbers swapped. Previews are optional. The other limits from the same page:
+
+- Up to three app previews per device size and language.
+- 15 to 30 seconds long, 500 MB at most, 30 frames per second at most.
+- H.264 in .mov, .m4v or .mp4, or ProRes 422 HQ in .mov.
+- They appear before your screenshots. A preview with a different aspect ratio from your screenshots goes to the "A Closer Look" section instead.
 
 ## TL;DR
 

@@ -228,7 +228,7 @@ export default async function CategoryPage({
             {
               n: "01",
               title: "Upload your icon and three screenshots",
-              body: "Hero feature, differentiator, one more. PNG or JPEG. Never written to disk.",
+              body: "Hero feature, differentiator, one more. PNG or JPEG. ShotStudio does not save them.",
             },
             {
               n: "02",
