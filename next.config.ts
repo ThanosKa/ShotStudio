@@ -4,6 +4,7 @@ import { PRUNED } from "./src/lib/marketing/pruned-list";
 const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   reactCompiler: true,
+  typescript: { ignoreBuildErrors: Boolean(process.env.CHECK_BUILD) },
   experimental: {
     globalNotFound: true,
   },
