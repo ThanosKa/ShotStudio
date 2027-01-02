@@ -1,5 +1,6 @@
-import { beforeEach, vi } from "vitest";
-import { createTestDb, type TestDb } from "./src/lib/db/test-db";
+import { readFileSync } from "node:fs";
+import { afterEach, inject, vi } from "vitest";
+import { openTestDb } from "./src/lib/db/test-db";
 import * as schema from "./src/lib/db/schema";
 
 process.env.STRIPE_PRICE_STARTER ??= "price_test_starter";
@@ -8,11 +9,18 @@ process.env.STRIPE_PRICE_STUDIO ??= "price_test_studio";
 
 delete process.env.CLERK_SECRET_KEY;
 
-let currentDb: TestDb;
+let migratedDatabase: Blob | undefined;
+let current: ReturnType<typeof openTestDb> | undefined;
+
+function currentDb() {
+  migratedDatabase ??= new Blob([readFileSync(inject("migratedDatabasePath"))]);
+  current ??= openTestDb(migratedDatabase);
+  return current.db;
+}
 
 vi.mock("@/lib/db", () => ({
   get db() {
-    return currentDb;
+    return currentDb();
   },
   schema,
   keepRequestAliveUntil: vi.fn(),
@@ -25,7 +33,8 @@ vi.mock("@/lib/openrouter", () => ({
   generateImage: vi.fn(async () => ONE_PX_PNG_B64),
 }));
 
-beforeEach(async () => {
-  const { db } = await createTestDb();
-  currentDb = db;
+afterEach(async () => {
+  const used = current;
+  current = undefined;
+  await used?.client.close();
 });
